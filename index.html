@@ -6,7 +6,7 @@
 <title>تحديات سين جيم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@700;800;900&family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: ليلة مباراة: بث تلفزيوني، الفريقين وجه لوجه
    IDEA: الصور هي البطل: مواجهة بين الفريقين في البداية، وبطاقات لاعبين طويلة جنب اللوحة
@@ -538,6 +538,9 @@ body{background:radial-gradient(circle at 50% 0,#8a4433 0,transparent 60%),radia
 @media(max-width:1000px){#pk1{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){#pk1{grid-template-columns:repeat(2,minmax(0,1fr))}.picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}#pk1 .pk:nth-child(1),#pk1 .pk:nth-child(2){grid-column:span 1;grid-row:span 1;aspect-ratio:3/4}#pk1 .pk:nth-child(1) .lbl,#pk1 .pk:nth-child(2) .lbl{font-size:21px;padding:40px 8px 12px}}
 .grp{margin:40px 0 34px}
+
+/* أسماء الفرق بخط نقاطه واضحة (الزير) */
+.pol figcaption,.tcardIn input,.tc .nm,.hit .who,.endc .w,#turn,.aw button,.endc li span:first-child,.tn0,.tn1{font-family:Cairo,"Baloo Bhaijaan 2",sans-serif!important;font-weight:900!important}
 </style>
 </head>
 <body>
@@ -765,7 +768,7 @@ function art(c,i){
 }
 
 /* ---- البداية ---- */
-const nm=store.get('sj_names3',DEF_NAMES);$('n0').value=nm[0];$('n1').value=nm[1];
+const nm=store.get('sj_names3',DEF_NAMES).map(x=>String(x).replace('الزبر','الزير'));store.set('sj_names3',nm);$('n0').value=nm[0];$('n1').value=nm[1];
 function syncNames(){document.querySelectorAll('.tn0').forEach(e=>e.textContent=$('n0').value.trim()||DEF_NAMES[0]);document.querySelectorAll('.tn1').forEach(e=>e.textContent=$('n1').value.trim()||DEF_NAMES[1])}
 syncNames();
 for(const id of ['n0','n1'])$(id).addEventListener('input',()=>{syncNames();store.set('sj_names3',[$('n0').value.trim()||DEF_NAMES[0],$('n1').value.trim()||DEF_NAMES[1]])});
