@@ -720,8 +720,8 @@ const MAPS=window.SJ_MAPS||{};
 const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
 const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TEAMIMG||[])[1]||'teams/team-left.jpg'];
-const TEAM_POS=['48% 55%','0% 55%'];
-const AV_POS=['45% 45%','80% 72%'];
+const TEAM_POS=['50% 50%','0% 0%'];
+const AV_POS=['45% 45%','74% 70%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('.av[data-av]').forEach(e=>{const i=+e.dataset.av;e.style.backgroundImage=`url("${TEAM_IMG[i]}")`;e.style.backgroundPosition=AV_POS[i]});
 document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
