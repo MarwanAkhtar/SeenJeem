@@ -518,6 +518,26 @@ header,main{position:relative;z-index:1}
 .floaties i{color:rgba(246,239,230,.2)}
 body{background:radial-gradient(circle at 50% 0,#8a4433 0,transparent 60%),radial-gradient(circle,rgba(255,255,255,.08) 1.5px,transparent 2px) 0 0/26px 26px,linear-gradient(180deg,#3a1912,#1a0907) fixed}
 #intro{background:radial-gradient(circle at 50% 45%,#7a3a2c 0,#3a1912 45%,#1a0907 100%)}
+
+/* ترتيب الفئات: جدار بطاقات لعب */
+.picker{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:26px 20px;padding:10px 6px 20px;grid-auto-flow:dense}
+#pk1{grid-template-columns:repeat(6,minmax(0,1fr))}
+#pk1 .pk:nth-child(1),#pk1 .pk:nth-child(2){grid-column:span 2;grid-row:span 2}
+#pk1 .pk:nth-child(1) .lbl,#pk1 .pk:nth-child(2) .lbl{font-size:30px;padding:46px 10px 14px}
+.pk{aspect-ratio:3/4;border-radius:20px;border:0;box-shadow:0 0 0 5px var(--cream),0 0 0 9px var(--cc),0 16px 30px rgba(0,0,0,.45);--r:0deg;--y:0px;transform:translateY(var(--y)) rotate(var(--r));animation:deal .7s var(--spring) both;animation-delay:calc(var(--i,0)*45ms)}
+#pk1 .pk:nth-child(1),#pk1 .pk:nth-child(2){aspect-ratio:auto}
+.pk:nth-child(5n+1){--r:-3deg}.pk:nth-child(5n+2){--r:2deg;--y:10px}.pk:nth-child(5n+3){--r:-1deg;--y:-6px}.pk:nth-child(5n+4){--r:3deg;--y:8px}.pk:nth-child(5n){--r:-2deg;--y:-4px}
+@keyframes deal{from{opacity:0;transform:translate(0,-60vh) rotate(-40deg) scale(.4)}}
+.pk:nth-child(odd):hover:not(:disabled),.pk:nth-child(even):hover:not(:disabled){transform:translateY(-12px) rotate(0) scale(1.07);box-shadow:0 0 0 5px var(--cream),0 0 0 9px var(--cc),0 0 40px var(--cc),0 24px 40px rgba(0,0,0,.5);z-index:3}
+.pk .lbl{background:linear-gradient(0deg,var(--cc) 0,color-mix(in srgb,var(--cc) 85%,transparent) 55%,transparent);font-weight:800;font-size:21px;text-shadow:0 2px 0 rgba(0,0,0,.35);padding:40px 8px 12px}
+.pk small{background:var(--cream);color:var(--on);font-weight:800;font-size:12px;padding:2px 9px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.pk[aria-pressed=true]{transform:translateY(-8px) rotate(0) scale(1.05);box-shadow:0 0 0 5px var(--gold),0 0 0 10px var(--cc),0 0 50px rgba(255,217,160,.55),0 20px 40px rgba(0,0,0,.5)}
+.pk[aria-pressed=true]::before{background:rgba(18,7,6,.45)}
+.pk .badge{width:76px;height:76px;margin:-52px 0 0 -38px;font-size:44px;font-weight:800;box-shadow:0 6px 0 #b08a55,0 0 0 6px rgba(26,9,7,.6);animation:stamp .45s var(--spring) both}
+@keyframes stamp{from{opacity:0;transform:scale(2.4) rotate(-25deg)}}
+@media(max-width:1000px){#pk1{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){#pk1{grid-template-columns:repeat(2,minmax(0,1fr))}.picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}#pk1 .pk:nth-child(1),#pk1 .pk:nth-child(2){grid-column:span 1;grid-row:span 1;aspect-ratio:3/4}#pk1 .pk:nth-child(1) .lbl,#pk1 .pk:nth-child(2) .lbl{font-size:21px;padding:40px 8px 12px}}
+.grp{margin:40px 0 34px}
 </style>
 </head>
 <body>
@@ -642,7 +662,7 @@ const AV_POS=['56% 46%','80% 72%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
 const flagSrc=c=>(window.SJ_FLAGS&&window.SJ_FLAGS[c])||`flags/${encodeURIComponent(c)}.svg`;
-const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=1&&x.l<=3)}));
+const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,cc:c.c,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=1&&x.l<=3)}));
 const byName=n=>CATS.find(c=>c.n===n);
 const DESC={
 'حروف':'خلية فيها حروف. تختارون حرف، ويطلع سؤال جوابه يبدأ بهذا الحرف. اللي يجاوب صح تتلون خانة الحرف بلونه.',
@@ -685,7 +705,7 @@ const HQ={};
 const addHQ=(L,o)=>{if(LETTERS.includes(L))(HQ[L]=HQ[L]||[]).push(o)};
 (byName(HCAT)||{q:[]}).q.forEach((x,i)=>{const m=x.q.match(/^يبدأ بحرف «(.)»\s*:\s*(.*)$/);if(m)addHQ(m[1],{key:HCAT,i,l:x.l,clue:m[2],a:x.a})});
 (window.SJ_LETTERS||'').trim().split('\n').forEach((ln,i)=>{const p=ln.split('|');if(p.length>=4&&p[2].trim())addHQ(p[0].trim(),{key:LCAT,i,l:+p[1]||2,clue:p[2].trim(),a:p[3].trim()})});
-CATS.unshift({n:LCAT,hex:true,w:false,q:[]});
+CATS.unshift({n:LCAT,hex:true,cc:'#d98b5c',w:false,q:[]});
 const hexLeft=()=>LETTERS.reduce((a,L)=>a+(HQ[L]||[]).filter(o=>!(used[o.key]||[]).includes(o.i)).length,0);
 function hexArt(){
   const P=(cx,cy,r)=>Array.from({length:6},(_,k)=>{const a=Math.PI/180*(60*k-30);return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
@@ -762,7 +782,7 @@ const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return 
 let firstPick=true;
 function renderPick(){
   let i=0;
-  const tileHTML=c=>{const k=pick.indexOf(c.n);return `<button class="pk" style="--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small>${c.hex?hexLeft():leftQ(c)}</small>${infoI(c.n)}</button>`};
+  const tileHTML=c=>{const k=pick.indexOf(c.n);return `<button class="pk" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small>${c.hex?hexLeft():leftQ(c)}</small>${infoI(c.n)}</button>`};
   $('pk1').innerHTML=FAV.map(byName).filter(Boolean).map(tileHTML).join('');
   $('pk2').innerHTML=CATS.filter(c=>!FAV.includes(c.n)).map(tileHTML).join('');
   firstPick=false;
