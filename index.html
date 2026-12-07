@@ -582,6 +582,13 @@ body.ingame .ov{padding-top:96px}
 @media(max-width:1300px){.arena{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){body.ingame .tc{display:none}.hteams{grid-template-columns:1fr}.hvs{text-align:center}}
 @media(max-width:640px){.hbtns button{min-height:34px;padding:4px 10px;font-size:13px;white-space:nowrap}.logo{font-size:22px}}
+
+/* فئاتك أصغر */
+#pk1,.picker{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))!important;gap:22px 16px}
+#pk1 .pk:nth-child(1),#pk1 .pk:nth-child(2){grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4!important}
+#pk1 .pk:nth-child(1) .lbl,#pk1 .pk:nth-child(2) .lbl{font-size:18px!important;padding:34px 6px 10px!important}
+.pk .lbl{font-size:18px;padding:34px 6px 10px}
+@media(max-width:640px){#pk1,.picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px}.pk .lbl,#pk1 .pk .lbl{font-size:14px!important}.pk small{font-size:10px}.pk .info-i{width:22px;height:22px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -713,8 +720,8 @@ const MAPS=window.SJ_MAPS||{};
 const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
 const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TEAMIMG||[])[1]||'teams/team-left.jpg'];
-const TEAM_POS=['56% 48%','0% 55%'];
-const AV_POS=['56% 46%','80% 72%'];
+const TEAM_POS=['48% 55%','0% 55%'];
+const AV_POS=['45% 45%','80% 72%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('.av[data-av]').forEach(e=>{const i=+e.dataset.av;e.style.backgroundImage=`url("${TEAM_IMG[i]}")`;e.style.backgroundPosition=AV_POS[i]});
 document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
