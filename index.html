@@ -470,6 +470,15 @@ grid-area:1/1;align-self:center;animation:card 2.2s var(--spring) both;filter:no
 .tile .info-i{top:6px;inset-inline-start:6px;width:24px;height:24px;font-size:15px}
 .tip{position:fixed;z-index:40;max-width:280px;background:var(--cream);color:var(--on);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5;font-weight:600;box-shadow:0 6px 0 rgba(0,0,0,.3),0 20px 40px rgba(0,0,0,.5);pointer-events:none;animation:pop .25s var(--spring) both}
 .tip b{display:block;font-family:var(--disp);font-weight:800;font-size:18px;margin-bottom:2px}
+
+/* الصور أعرض عشان يبان الشخصين في صورة اليسار */
+.pol img{aspect-ratio:4/3}
+.tc .ph{aspect-ratio:4/3}
+.arena{grid-template-columns:minmax(200px,270px) minmax(0,1fr) minmax(200px,270px)}
+.hit img{z-index:2}.hit .txt{z-index:3}
+.pol{width:min(100%,30vw,520px)}
+.hit img{aspect-ratio:4/3;width:min(72vw,760px)}
+@media (max-aspect-ratio:1/1){.pol img{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -483,7 +492,7 @@ grid-area:1/1;align-self:center;animation:card 2.2s var(--spring) both;filter:no
   <div class="stage">
     <figure class="pol pr" style="--c:var(--a)"><img data-team="0" alt=""><figcaption class="tn0"></figcaption></figure>
     <div class="center">
-      <div class="marquee" id="marquee"><h1 class="logo3d"><span>سين</span><span>جيم</span></h1><p class="sub">تحديات الشباب</p></div>
+      <div class="marquee" id="marquee"><h1 class="logo3d"><span>سين</span><span>جيم</span></h1></div>
       <button id="go" class="cta big">يلّا نلعب!</button>
       <button class="small hide" id="resumeI">كمّل اللعبة السابقة</button>
     </div>
@@ -589,8 +598,8 @@ const MAPS=window.SJ_MAPS||{};
 const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
 const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TEAMIMG||[])[1]||'teams/team-left.jpg'];
-const TEAM_POS=['56% 48%','50% 58%'];
-const AV_POS=['56% 46%','51% 60%'];
+const TEAM_POS=['56% 48%','50% 55%'];
+const AV_POS=['56% 46%','80% 72%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
 const flagSrc=c=>(window.SJ_FLAGS&&window.SJ_FLAGS[c])||`flags/${encodeURIComponent(c)}.svg`;
