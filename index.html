@@ -221,6 +221,7 @@ box-shadow:0 0 0 2px var(--line),0 40px 100px rgba(0,0,0,.7);animation:cardIn .6
 @keyframes flagIn{from{opacity:0;transform:rotateY(-90deg) scale(.6)}}
 .img img{width:100%;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .img svg{width:100%;height:260px}
+.img svg.cmap{height:300px;border-radius:14px;background:#cfe3ee}.cmap path{vector-effect:non-scaling-stroke}
 .word{font-family:var(--disp);font-size:clamp(46px,8vw,84px);color:var(--sil);margin:0;line-height:1.2;animation:pop .45s var(--spring) both}
 .timer{display:flex;align-items:center;gap:14px}
 .ring{position:relative;width:86px;height:86px}
@@ -844,7 +845,7 @@ function step(){
 const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const TCONF=[['#e9e5e0','#a9a39d','#fff'],['#d98b5c','#f0b48c','#fff']];
 
-function mapSvg(id){const d=(window.SJ_MAPS||{})[id];return d?`<svg data-fit aria-hidden="true"><path d="${d}" fill="#2b6fd6" stroke="#163250" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`:''}
+function mapSvg(id){const M=window.SJ_MAPS||{},BB=window.SJ_BB||{},R=window.SJ_REG||{},VB=window.SJ_VB||{};if(!M[id])return '';const v=VB[R[id]]||VB.as,t=BB[id];if(!v||!t)return `<svg data-fit aria-hidden="true"><path d="${M[id]}" fill="#e4572e"/></svg>`;const[x,y,w,h]=v;let o='';for(const k in M){if(k===id)continue;const b=BB[k];if(!b||b[0]>x+w||b[2]<x||b[1]>y+h||b[3]<y)continue;o+=`<path d="${M[k]}"/>`}const sm=Math.max(t[2]-t[0],t[3]-t[1])<w*.035,cx=(t[0]+t[2])/2,cy=(t[1]+t[3])/2;return `<svg class="cmap" viewBox="${x} ${y} ${w} ${h}" aria-hidden="true"><rect x="-50" y="-50" width="1100" height="800" fill="#cfe3ee"/><g fill="#fff" stroke="#9aa4b1" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round">${o}</g><path d="${M[id]}" fill="#e4572e" stroke="#7a2210" stroke-width="1" vector-effect="non-scaling-stroke"/>${sm?`<circle cx="${cx}" cy="${cy}" r="${w*.03}" fill="none" stroke="#e4572e" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`:''}</svg>`}
 function fit(root){root.querySelectorAll('svg[data-fit]').forEach(s=>{try{const b=s.querySelector('path').getBBox(),p=Math.max(b.width,b.height)*.06;s.setAttribute('viewBox',`${b.x-p} ${b.y-p} ${b.width+2*p} ${b.height+2*p}`)}catch(e){}})}
 function art(c,i){
   const st=` style="--i:${i||0}"`;
