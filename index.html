@@ -48,7 +48,7 @@ background:linear-gradient(180deg,#fff 0,#d9d5d0 45%,#9b958f 100%);box-shadow:in
 @keyframes inL{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
 .duel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.08) brightness(.8);animation:kb 16s ease-in-out infinite alternate}
 .duel .l img{animation-delay:-8s}
-@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-1.5%,-1%)}}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.09) translate(-1%,-.6%)}}
 .duel figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,7,6,.95) 0,rgba(18,7,6,.2) 45%,rgba(18,7,6,.45) 100%)}
 .duel .r::after{background:linear-gradient(0deg,rgba(18,7,6,.95) 0,rgba(18,7,6,.15) 45%,rgba(18,7,6,.45) 100%),linear-gradient(270deg,transparent 60%,rgba(18,7,6,.7))}
 .duel .l::after{background:linear-gradient(0deg,rgba(18,7,6,.95) 0,rgba(18,7,6,.15) 45%,rgba(18,7,6,.45) 100%),linear-gradient(90deg,transparent 60%,rgba(18,7,6,.7))}
@@ -334,6 +334,15 @@ background:linear-gradient(180deg,#ece8e3,#a7a19b);color:var(--on);font-family:v
 @keyframes pathGlow{50%{transform:scale(1.12);filter:brightness(1.3)}}
 @media(max-width:1300px){.tc .nm{position:absolute;text-align:center;padding:0}}
 @media(max-width:640px){.hex{--w:clamp(48px,15vw,70px);border-width:8px;padding:calc(var(--w)*.3) calc(var(--w)*.4)}}
+
+/* الحروف داخل السؤال */
+.hexpick{display:flex;justify-content:center;width:100%}
+.hexpick .hex{--w:clamp(44px,6.2vw,84px);border:0;padding:calc(var(--w)*.25) calc(var(--w)*.4);background:radial-gradient(ellipse at center,#2e140f,transparent 70%);box-shadow:none}
+.hx.chosen{animation:chosen .65s var(--spring) both!important;z-index:3}
+@keyframes chosen{40%{transform:scale(1.35)}100%{transform:scale(1.2);filter:brightness(1.4)}}
+.hx.w0:disabled,.hx.w1:disabled{opacity:.95}
+.bigL{display:grid;place-items:center;margin:0 auto 10px;width:1.9em;height:2.2em;font-size:1.4em;color:var(--on);background:linear-gradient(180deg,#fff,#a7a19b);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:spinIn .7s var(--spring) both}
+.qt .bigL{line-height:1}
 </style>
 </head>
 <body>
@@ -350,7 +359,7 @@ background:linear-gradient(180deg,#ece8e3,#a7a19b);color:var(--on);font-family:v
     <div class="kick">تحديات</div>
     <h1 class="title"><span>سين</span><span>جيم</span></h1>
     <div class="vs">ضد</div>
-    <div class="modes"><button id="go" class="cta">لوحة سين جيم</button><button id="goH" class="cta alt">لعبة الحروف</button></div>
+    <div class="modes"><button id="go" class="cta">يلّا نلعب</button></div>
     <button class="small hide" id="resumeI">كمّل اللعبة السابقة</button>
   </div>
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
@@ -392,7 +401,6 @@ background:linear-gradient(180deg,#ece8e3,#a7a19b);color:var(--on);font-family:v
     <div class="mid">
       <div class="turnbar">الدور على <b id="turn"></b></div>
       <div class="board" id="board"></div>
-      <div class="hexwrap hide" id="hexwrap"><p class="mute hexnote" id="hexnote"></p><div class="hex" id="hex"></div></div>
       <div class="foot"><button id="swap">بدّل الدور</button><button id="undo" disabled>تراجع عن آخر سؤال</button></div>
     </div>
     <aside class="tc" id="t1" style="--c:var(--b)"><div class="ph"><img data-team="1" alt=""><span class="rib">دورهم</span><span class="nm"></span></div><div class="info"><span class="pt"></span><div class="adj"><button data-t="1" data-d="1" aria-label="زيادة">+</button><button data-t="1" data-d="-1" aria-label="خصم">−</button></div></div></aside>
@@ -416,6 +424,7 @@ background:linear-gradient(180deg,#ece8e3,#a7a19b);color:var(--on);font-family:v
   <div class="qc" id="qc">
     <div class="qh"><span class="cat" id="qCat"></span><span class="pts" id="qPts"></span></div>
     <div class="qbody">
+      <div class="hexpick hide" id="hexpick"><div class="hex" id="hex"></div></div>
       <div class="img hide" id="qImg"></div>
       <p class="qt" id="qt"></p>
       <div id="wordBox" class="hide" style="display:flex;flex-direction:column;align-items:center;gap:10px">
@@ -447,26 +456,38 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VALS=[200,400,600];
-const FAV=['أعلام','خرايط','جغرافيا','دول وعواصم','حروف عامة','ولا كلمة عامة','ولا كلمة رياضة','ألغاز','The Office'];
+const FAV=['حروف','أعلام','خرايط','جغرافيا','دول وعواصم','حروف عامة','ولا كلمة عامة','ولا كلمة رياضة','ألغاز','The Office'];
 const MAPS=window.SJ_MAPS||{};
 const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
 const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TEAMIMG||[])[1]||'teams/team-left.jpg'];
-const TEAM_POS=['52% 62%','57% 64%'];
-const AV_POS=['54% 62%','57% 66%'];
+const TEAM_POS=['56% 48%','50% 58%'];
+const AV_POS=['56% 46%','51% 60%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
 const flagSrc=c=>(window.SJ_FLAGS&&window.SJ_FLAGS[c])||`flags/${encodeURIComponent(c)}.svg`;
 const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=1&&x.l<=3)}));
 const byName=n=>CATS.find(c=>c.n===n);
-let used=store.get('sj2_used',{}),pick=[],S=null,timer=null,left=0,cur=null,justDone=null,mode='board';
+let used=store.get('sj2_used',{}),pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
 
-/* ---- بنك الحروف: من فئة «حروف عامة» ---- */
-const HCAT='حروف عامة';
+/* ---- بنك الحروف: letters.js + فئة «حروف عامة» ---- */
+const HCAT='حروف عامة',LCAT='حروف';
 const LETTERS='أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
 const HQ={};
-(byName(HCAT)||{q:[]}).q.forEach((x,i)=>{const m=x.q.match(/^يبدأ بحرف «(.)»\s*:\s*(.*)$/);if(m){(HQ[m[1]]=HQ[m[1]]||[]).push({i,clue:m[2],a:x.a})}});
-
+const addHQ=(L,o)=>{if(LETTERS.includes(L))(HQ[L]=HQ[L]||[]).push(o)};
+(byName(HCAT)||{q:[]}).q.forEach((x,i)=>{const m=x.q.match(/^يبدأ بحرف «(.)»\s*:\s*(.*)$/);if(m)addHQ(m[1],{key:HCAT,i,l:x.l,clue:m[2],a:x.a})});
+(window.SJ_LETTERS||'').trim().split('\n').forEach((ln,i)=>{const p=ln.split('|');if(p.length>=4&&p[2].trim())addHQ(p[0].trim(),{key:LCAT,i,l:+p[1]||2,clue:p[2].trim(),a:p[3].trim()})});
+CATS.unshift({n:LCAT,hex:true,w:false,q:[]});
+const hexLeft=()=>LETTERS.reduce((a,L)=>a+(HQ[L]||[]).filter(o=>!(used[o.key]||[]).includes(o.i)).length,0);
+function hexArt(){
+  const P=(cx,cy,r)=>Array.from({length:6},(_,k)=>{const a=Math.PI/180*(60*k-30);return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
+  const hx=S&&S.hex&&!$('game').classList.contains('hide')?S.hex:null,F=['#e9e5e0','#d98b5c'];
+  const pos=[[44,46],[80,46],[116,46],[26,77],[62,77],[98,77],[134,77],[44,108],[80,108],[116,108],[62,139],[98,139]];
+  const L=hx?hx.slice(0,12):'أ ب ت ج ح د ر س ع ق م ن'.split(' ').map(L=>({L,w:null}));
+  const demo=[null,0,null,null,1,null,0,1,null,null,0,null];
+  return `<rect width="160" height="160" fill="#2a120e"/><circle cx="128" cy="138" r="60" fill="#3b1a14"/>`+pos.map(([x,y],k)=>{const c=L[k]||{L:'',w:null},w=hx?c.w:demo[k];
+    return `<polygon points="${P(x,y,19)}" fill="${w===0||w===1?F[w]:'#6e3a2e'}" stroke="#120706" stroke-width="2.5"/><text x="${x}" y="${y+7}" font-family="Lalezar,sans-serif" font-size="19" text-anchor="middle" fill="${w===0?'#1d0d0a':'#fff'}">${c.L}</text>`}).join('');
+}
 /* ---- لقطة النقاط ---- */
 let hitT=0;
 function hit(i,label){
@@ -502,6 +523,7 @@ function fit(root){root.querySelectorAll('svg[data-fit]').forEach(s=>{try{const 
 function art(c,i){
   const st=` style="--i:${i||0}"`;
   if(c.n==='أعلام')return `<div class="art"${st}><div class="fl">${['sa','jp','br','ca'].map(f=>`<img src="${flagSrc(f)}" alt="">`).join('')}</div></div>`;
+  if(c.hex)return `<div class="art ill hexart"${st}><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hexArt()}</svg></div>`;
   const s=(window.SJ_ART||{})[c.n];
   return s?`<div class="art ill"${st}><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg></div>`:`<div class="art"${st}></div>`;
 }
@@ -512,25 +534,19 @@ function syncNames(){document.querySelectorAll('.tn0').forEach(e=>e.textContent=
 syncNames();
 for(const id of ['n0','n1'])$(id).addEventListener('input',()=>{syncNames();store.set('sj_names3',[$('n0').value.trim()||DEF_NAMES[0],$('n1').value.trim()||DEF_NAMES[1]])});
 $('secs').value=store.get('sj_secs',60);
-{const names=[...CATS.map(c=>c.n),'لعبة الحروف'];const h=names.map(n=>`<span>${esc(n)}</span><b>✦</b>`).join('');$('tick').innerHTML=h+h}
+{const names=CATS.map(c=>c.n);const h=names.map(n=>`<span>${esc(n)}</span><b>✦</b>`).join('');$('tick').innerHTML=h+h}
 function leaveIntro(){const it=$('intro');if(it.classList.contains('hide'))return;if(RM){it.classList.add('hide');return}it.classList.add('leave');setTimeout(()=>{it.classList.add('hide');it.classList.remove('leave')},800)}
-function toIntro(){closeQ();const it=$('intro');it.classList.remove('hide','leave');const g=store.get('sj2_game',null);$('resumeI').classList.toggle('hide',!(g&&(g.cats||g.hex)));syncNames();scrollTo(0,0)}
-$('go').onclick=()=>{mode='board';doShow('setup');leaveIntro()};
-$('goH').onclick=()=>{mode='hex';doShow('setup');leaveIntro()};
-$('resumeI').onclick=()=>{S=store.get('sj2_game',null);if(S&&(S.cats||S.hex)){boardIntro=true;doShow('game');renderGame();leaveIntro()}};
+function toIntro(){closeQ();const it=$('intro');it.classList.remove('hide','leave');const g=store.get('sj2_game',null);$('resumeI').classList.toggle('hide',!(g&&g.cats));syncNames();scrollTo(0,0)}
+$('go').onclick=()=>{doShow('setup');leaveIntro()};
+$('resumeI').onclick=()=>{S=store.get('sj2_game',null);if(S&&S.cats){boardIntro=true;doShow('game');renderGame();leaveIntro()}};
 $('home').onclick=toIntro;$('toIntro').onclick=toIntro;
 
 /* ---- الإعداد ---- */
-const leftQ=c=>{const u=new Set(used[c.n]||[]);return c.q.filter((_,i)=>!u.has(i)).length};
+const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return c.q.filter((_,i)=>!u.has(i)).length};
 let firstPick=true;
 function renderPick(){
-  const hex=mode==='hex';
-  $('setupH').textContent=hex?'لعبة الحروف':'لعبة جديدة';
-  $('setupP').textContent=hex?'خلية فيها 25 حرف. اختاروا حرف، يطلع سؤال جوابه يبدأ بهذا الحرف، واللي يجاوب صح تتلون الخانة بلونه. أول فريق يوصل بين ضلعيه يفوز.':'غيّروا أسماء الفريقين لو تبون، واختاروا 6 فئات.';
-  $('catsWrap').classList.toggle('hide',hex);$('rnd').classList.toggle('hide',hex);$('dots').classList.toggle('hide',hex);
-  if(hex){$('cnt').textContent='';$('start').disabled=false;return}
   let i=0;
-  const tileHTML=c=>{const k=pick.indexOf(c.n);return `<button class="pk" style="--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small>${leftQ(c)}</small></button>`};
+  const tileHTML=c=>{const k=pick.indexOf(c.n);return `<button class="pk" style="--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small>${c.hex?hexLeft():leftQ(c)}</small></button>`};
   $('pk1').innerHTML=FAV.map(byName).filter(Boolean).map(tileHTML).join('');
   $('pk2').innerHTML=CATS.filter(c=>!FAV.includes(c.n)).map(tileHTML).join('');
   firstPick=false;
@@ -556,15 +572,13 @@ $('start').onclick=()=>{
   const t=[$('n0').value.trim()||DEF_NAMES[0],$('n1').value.trim()||DEF_NAMES[1]];
   const secs=Math.min(300,Math.max(10,+$('secs').value||60));
   store.set('sj_names3',t);store.set('sj_secs',secs);
-  if(mode==='hex'){
-    const ok=LETTERS.filter(L=>(HQ[L]||[]).length).sort(()=>Math.random()-.5).slice(0,25);
-    S={mode:'hex',teams:t.map(n=>({n,s:0})),hex:ok.map(L=>({L,w:null})),turn:0,secs,hist:[],win:null};
-  }else{
-    if(pick.length!==6)return;
-    const cats=pick.map(n=>{const c=byName(n),cells=[];VALS.forEach((v,li)=>choose(c,li+1).forEach(qi=>cells.push({v,qi,w:null})));return{n,cells}});
-    store.set('sj2_used',used);
-    S={mode:'board',teams:t.map(n=>({n,s:0})),cats,turn:0,secs,hist:[]};
-  }
+  if(pick.length!==6)return;
+  const cats=pick.map(n=>{const c=byName(n),cells=[];
+    if(c.hex){VALS.forEach(v=>{cells.push({v,w:null},{v,w:null})});return{n,cells}}
+    VALS.forEach((v,li)=>choose(c,li+1).forEach(qi=>cells.push({v,qi,w:null})));return{n,cells}});
+  store.set('sj2_used',used);
+  const hx=pick.includes(LCAT)?LETTERS.filter(L=>(HQ[L]||[]).length).sort(()=>Math.random()-.5).slice(0,25).map(L=>({L,w:null})):null;
+  S={mode:'board',teams:t.map(n=>({n,s:0})),cats,hex:hx,turn:0,secs,hist:[]};
   save();boardIntro=true;show('game');renderGame();
 };
 $('resume').onclick=$('resumeI').onclick;
@@ -575,7 +589,7 @@ function show(id){
 function doShow(id){
   for(const s of ['setup','game','end']){const el=$(s);const on=s===id;el.classList.toggle('hide',!on);if(on){el.classList.remove('screen');void el.offsetWidth;el.classList.add('screen')}}
   $('btnEnd').classList.toggle('hide',id!=='game');
-  if(id==='setup'){firstPick=true;renderPick();const g=store.get('sj2_game',null);$('resume').classList.toggle('hide',!(g&&(g.cats||g.hex)))}
+  if(id==='setup'){firstPick=true;renderPick();const g=store.get('sj2_game',null);$('resume').classList.toggle('hide',!(g&&g.cats))}
   scrollTo(0,0);
 }
 
@@ -593,10 +607,7 @@ function renderTeams(){
   $('undo').disabled=!S.hist.length;
 }
 function renderGame(){
-  const hex=S.mode==='hex';
-  $('board').classList.toggle('hide',hex);$('hexwrap').classList.toggle('hide',!hex);
   renderTeams();
-  if(hex){renderHex();boardIntro=false;justDone=null;return}
   $('board').innerHTML=S.cats.map((cat,ci)=>{
     const c=byName(cat.n);
     const side=k=>'<div class="side">'+[0,2,4].map((j,jj)=>{const x=j+k,cell=cat.cells[x];if(!cell)return'<span></span>';
@@ -610,35 +621,20 @@ function renderGame(){
 function countTo(el,a,b){const t0=performance.now(),d=700;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 $('board').onclick=e=>{const b=e.target.closest('.cell');if(b&&!b.disabled)openQ(+b.dataset.c,+b.dataset.x,b)};
 $('swap').onclick=()=>{S.turn=1-S.turn;save();renderTeams()};
-document.querySelectorAll('.adj button').forEach(b=>b.onclick=()=>{S.teams[+b.dataset.t].s+=(+b.dataset.d)*(S.mode==='hex'?1:100);save();renderTeams()});
+document.querySelectorAll('.adj button').forEach(b=>b.onclick=()=>{S.teams[+b.dataset.t].s+=(+b.dataset.d)*100;save();renderTeams()});
 
-/* ---- خلية الحروف ---- */
+/* ---- خلية الحروف (داخل فئة «حروف») ---- */
 const N=5;
-function nbrs(k){const r=Math.floor(k/N),c=k%N,o=r%2;
-  const d=o?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];
-  return d.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&a<N&&b>=0&&b<N).map(([a,b])=>a*N+b)}
-// الفريق الأول يوصل من اليمين لليسار، والثاني من فوق لتحت
-function winPath(t){
-  const own=k=>S.hex[k]&&S.hex[k].w===t;
-  const start=[],isEnd=k=>t===0?k%N===N-1:Math.floor(k/N)===N-1;
-  for(let j=0;j<N;j++){const k=t===0?j*N:j;if(own(k))start.push(k)}
-  const prev={},seen=new Set(start),q=[...start];
-  while(q.length){const k=q.shift();if(isEnd(k)){const p=[k];let x=k;while(prev[x]!==undefined){x=prev[x];p.push(x)}return p}
-    for(const n of nbrs(k))if(own(n)&&!seen.has(n)){seen.add(n);prev[n]=k;q.push(n)}}
-  return null;
-}
 function renderHex(){
-  $('hexnote').innerHTML=`<b style="color:var(--a)">${esc(S.teams[0].n)}</b> يوصل من اليمين لليسار · <b style="color:var(--b)">${esc(S.teams[1].n)}</b> يوصل من فوق لتحت`;
-  const wp=new Set(S.win?S.win.path:[]);let h='';
+  let h='';
   for(let r=0;r<N;r++){h+=`<div class="hrow${r%2?' odd':''}">`;
     for(let c=0;c<N;c++){const k=r*N+c,cell=S.hex[k];if(!cell){h+='<span class="hx" style="visibility:hidden"></span>';continue}
-      const cls=cell.w===0?' w0':cell.w===1?' w1':'';const jd=justDone&&justDone.k===k?' just':'';
-      h+=`<button class="hx${cls}${jd}${wp.has(k)?' path':''}${boardIntro?' in':''}" style="--i:${k}" data-k="${k}" ${cell.w!==null||S.win?'disabled':''} aria-label="حرف ${cell.L}"><span>${cell.L}</span></button>`}
+      const cls=cell.w===0?' w0':cell.w===1?' w1':'';
+      h+=`<button class="hx${cls} in" style="--i:${k}" data-k="${k}" ${cell.w!==null?'disabled':''} aria-label="حرف ${cell.L}"><span>${cell.L}</span></button>`}
     h+='</div>'}
   $('hex').innerHTML=h;
 }
-$('hex').onclick=e=>{const b=e.target.closest('.hx');if(b&&!b.disabled)openHex(+b.dataset.k,b)};
-
+$('hex').onclick=e=>{const b=e.target.closest('.hx');if(b&&!b.disabled&&cur&&cur.hexPick)pickLetter(+b.dataset.k,b)};
 /* ---- السؤال ---- */
 function prepOv(btn){
   const ov=$('ov'),qc=$('qc');
@@ -650,7 +646,10 @@ function prepOv(btn){
   left=S.secs;startT();
 }
 function openQ(ci,x,btn){
-  const cat=S.cats[ci],cell=cat.cells[x],c=byName(cat.n),q=c.q[cell.qi];cur={ci,x};
+  const cat=S.cats[ci],cell=cat.cells[x],c=byName(cat.n);
+  if(c.hex)return openHexCell(ci,x,btn);
+  const q=c.q[cell.qi];cur={ci,x};
+  $('hexpick').classList.add('hide');qMode(true);
   const u=new Set(used[c.n]||[]);u.add(cell.qi);used[c.n]=[...u];store.set('sj2_used',used);
   $('qCat').textContent=c.n;$('qPts').textContent=cell.v;
   const im=$('qImg'),[kind,code]=q.img.split(':');
@@ -665,16 +664,30 @@ function openQ(ci,x,btn){
   }
   cur.a=q.a;prepOv(btn);fit(im);
 }
-function openHex(k,btn){
+function qMode(on){for(const id of ['time','reveal','qA','who','award'])$(id).classList.toggle('hide',!on);$('qt').classList.remove('hide')}
+function openHexCell(ci,x,btn){
+  const cell=S.cats[ci].cells[x];cur={ci,x,hexPick:true};
+  $('qCat').textContent='حروف';$('qPts').textContent=cell.v;
+  $('qImg').innerHTML='';$('qImg').classList.add('hide');$('wordBox').classList.add('hide');
+  $('qt').textContent='اختاروا حرف من الخلية';renderHex();$('hexpick').classList.remove('hide');
+  prepOv(btn);stopT();qMode(false);
+}
+function pickLetter(k,btn){
   const L=S.hex[k].L,list=HQ[L]||[];if(!list.length)return;
-  let u=new Set(used[HCAT]||[]),av=list.filter(x=>!u.has(x.i));
-  if(!av.length){list.forEach(x=>u.delete(x.i));av=list.slice()}
-  const q=av[Math.floor(Math.random()*av.length)];u.add(q.i);used[HCAT]=[...u];store.set('sj2_used',used);
-  cur={k,a:q.a,L};
-  $('qCat').textContent='يبدأ بحرف';$('qPts').textContent=L;
-  $('qImg').innerHTML='';$('qImg').classList.add('hide');$('wordBox').classList.add('hide');$('reveal').classList.remove('hide');
-  $('qt').textContent=q.clue;$('who').textContent='مين جاوب صح؟';
-  prepOv(btn);
+  const lvl=VALS.indexOf(S.cats[cur.ci].cells[cur.x].v)+1;
+  const fresh=o=>!(used[o.key]||[]).includes(o.i);
+  let av=list.filter(o=>o.l===lvl&&fresh(o));
+  if(!av.length)av=list.filter(fresh);
+  if(!av.length){list.forEach(o=>{used[o.key]=(used[o.key]||[]).filter(i=>i!==o.i)});av=list.slice()}
+  const q=av[Math.floor(Math.random()*av.length)];used[q.key]=[...(used[q.key]||[]),q.i];store.set('sj2_used',used);
+  cur.hexPick=false;cur.k=k;cur.L=L;cur.a=q.a;
+  btn.classList.add('chosen');
+  setTimeout(()=>{
+    $('hexpick').classList.add('hide');
+    $('qCat').textContent='حروف · يبدأ بحرف «'+L+'»';
+    const qt=$('qt');qt.innerHTML=`<span class="bigL">${L}</span>${esc(q.clue)}`;qt.style.animation='none';void qt.offsetWidth;qt.style.animation='';
+    qMode(true);$('qA').textContent='';left=S.secs;startT();
+  },RM?0:650);
 }
 $('showWord').onclick=()=>{const h=$('word').classList.toggle('hide');$('showWord').textContent=h?'اعرض الكلمة (للشارح بس)':'خبّ الكلمة'};
 function paint(){$('qT').textContent=left;$('qRing').style.strokeDashoffset=(251.3*(1-left/S.secs)).toFixed(1);$('time').classList.toggle('out',left<=5);$('tToggle').textContent=timer?'أوقف':'شغّل'}
@@ -693,35 +706,28 @@ $('back').onclick=closeQ;
 $('award').onclick=e=>{
   const b=e.target.closest('button');if(!b||!cur)return;
   const i=+b.dataset.i;
-  if(S.mode==='hex'){
-    const k=cur.k,cell=S.hex[k];
-    S.hist.push({k,turn:S.turn,w:i});
-    if(i>=0){const[x,y]=center(b);burst(x,y,60,TCONF[i]);hit(i,cur.L);cell.w=i;S.teams[i].s+=1;const p=winPath(i);if(p)S.win={t:i,path:p}}
-    S.turn=1-S.turn;justDone={k};save();closeQ();
-    setTimeout(()=>{renderGame();if(S.win||S.hex.every(c=>c.w!==null))setTimeout(finish,RM?0:2600)},RM?0:200);
-    return;
-  }
+  if(cur.hexPick)return;
   const cell=S.cats[cur.ci].cells[cur.x];
   if(i>=0){const[x,y]=center(b);burst(x,y,60,TCONF[i]);hit(i,'+'+cell.v)}
   cell.w=i<0?-1:i;if(i>=0)S.teams[i].s+=cell.v;
+  if(cur.k!==undefined&&S.hex){cell.k=cur.k;S.hex[cur.k].w=i<0?-1:i}
   S.hist.push({ci:cur.ci,x:cur.x,turn:S.turn});S.turn=1-S.turn;justDone={ci:cur.ci,x:cur.x};save();closeQ();
   setTimeout(()=>{renderGame();if(S.cats.every(c=>c.cells.every(x=>x.w!==null)))setTimeout(finish,RM?0:2100)},RM?0:200);
 };
 $('undo').onclick=()=>{const h=S.hist.pop();if(!h)return;
-  if(S.mode==='hex'){const cell=S.hex[h.k];if(cell.w>=0)S.teams[cell.w].s-=1;cell.w=null;S.win=null}
-  else{const cell=S.cats[h.ci].cells[h.x];if(cell.w>=0)S.teams[cell.w].s-=cell.v;cell.w=null}
+  const cell=S.cats[h.ci].cells[h.x];if(cell.w>=0)S.teams[cell.w].s-=cell.v;cell.w=null;
+  if(cell.k!==undefined&&S.hex){S.hex[cell.k].w=null;delete cell.k}
   S.turn=h.turn;save();renderGame()};
 $('btnEnd').onclick=finish;
 function finish(){
   closeQ();
   let wi=-1;
-  if(S.mode==='hex'&&S.win)wi=S.win.t;
-  else if(S.teams[0].s!==S.teams[1].s)wi=S.teams[0].s>S.teams[1].s?0:1;
+  if(S.teams[0].s!==S.teams[1].s)wi=S.teams[0].s>S.teams[1].s?0:1;
   const r=[0,1].sort((a,b)=>(a===wi?-1:b===wi?1:S.teams[b].s-S.teams[a].s));
   $('endLab').textContent=wi<0?'النتيجة':'الفائز';
   $('winner').textContent=wi<0?'تعادل!':S.teams[wi].n;
   $('end').style.setProperty('--c',wi<0?'var(--sil)':TCOL[wi]);
-  const unit=S.mode==='hex'?' حرف':'';
+  const unit='';
   $('rank').innerHTML=r.map(i=>`<li style="color:${TCOL[i]}"><span>${esc(S.teams[i].n)}</span><span>${S.teams[i].s}${unit}</span></li>`).join('');
   $('endbg').innerHTML=(wi<0?[0,1]:[wi]).map(i=>`<img src="${TEAM_IMG[i]}" style="object-position:${TEAM_POS[i]}" alt="">`).join('');
   store.del('sj2_game');lastScores=[null,null];lastTurn=-1;show('end');
