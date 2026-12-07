@@ -615,6 +615,69 @@ body.ingame .ov{padding-top:96px}
 /* أداء: الحركات على كرت الشاشة */
 .rays,[class*=ray],.pol,.tcardIn,.hit img,#wph img{will-change:transform;backface-visibility:hidden}
 @media (max-width:900px){[style*="backdrop-filter"],.sb,#sb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* ===== خلفية هادية ===== */
+.rays,.bgfx .rays{animation:none!important;opacity:.28!important;background:repeating-conic-gradient(from 0deg,rgba(255,217,160,.07) 0 9deg,transparent 9deg 18deg)!important}
+#intro .rays{opacity:.45!important}
+.hit .shade,.endbg{animation-duration:120s!important;opacity:.6}
+.bulb{animation:bulbSoft 3.6s ease-in-out infinite!important;animation-delay:calc(var(--k)*-.3s)!important}
+@keyframes bulbSoft{0%,100%{opacity:1}50%{opacity:.55;box-shadow:0 0 6px 1px rgba(255,217,160,.5)}}
+.floaties i{animation-duration:14s!important}
+.bgfx .floaties i{color:rgba(246,239,230,.06)!important}
+.logo b{animation-duration:12s}
+.cta::after{animation-duration:7s}
+
+/* ===== شاشة السؤال الجديدة ===== */
+.ov{background:radial-gradient(circle at 50% 40%,rgba(58,25,18,.92),rgba(12,4,3,.96));backdrop-filter:blur(6px)}
+.ov{padding-top:84px}
+.qc{width:min(1120px,100%);max-height:calc(100svh - 98px);gap:0;padding:0;border-radius:28px;
+  background:radial-gradient(120% 70% at 50% 0,#4d2219 0,#2a120d 60%,#1d0b08 100%);
+  box-shadow:0 0 0 5px var(--cc,#6e3a2e),0 0 0 9px #140604,0 40px 100px rgba(0,0,0,.75)}
+.qh{position:relative;background:transparent;padding:18px clamp(18px,3vw,30px) 8px;justify-content:space-between;animation:none}
+.qh .cat{display:inline-flex;align-items:center;gap:8px;background:var(--cc,#6e3a2e);color:#fff;padding:6px 18px 4px;border-radius:999px;font-size:clamp(18px,2vw,24px);box-shadow:0 4px 0 rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.qh .pts{position:relative;background:linear-gradient(180deg,#ffe4a8,#e9b86a);color:#3a1f12;border-radius:999px;padding:8px 26px 4px;font-size:clamp(28px,3.2vw,40px);box-shadow:0 5px 0 #a87b3e,0 0 0 4px rgba(255,217,160,.18),0 10px 30px rgba(233,184,106,.25)}
+.qbody{padding:8px clamp(18px,3vw,34px) clamp(18px,3vw,26px);gap:14px}
+.qt{max-width:28ch;font-size:clamp(26px,3.3vw,42px);line-height:1.4;color:#2a120d;background:linear-gradient(180deg,#fbf6ef,#efe4d6);border-radius:24px;padding:clamp(16px,2.4vw,26px) clamp(18px,3vw,34px);box-shadow:0 6px 0 #b9a48b,0 18px 40px rgba(0,0,0,.35);width:100%}
+.qc:not(.hasImg) .qt{max-width:820px}
+.qt .bigL{color:#2a120d}
+.timer{gap:12px;background:rgba(0,0,0,.22);padding:6px 10px;border-radius:999px}
+.ring{width:72px;height:72px}.ring b{font-size:26px}
+.ring .bgc{stroke:rgba(255,255,255,.08)}.ring .fg{stroke:#e9b86a}
+.timer button{min-height:34px;font-size:13px;color:var(--cream)}
+#reveal{background:linear-gradient(180deg,#ffe4a8,#e9b86a);color:#3a1f12;box-shadow:0 6px 0 #a87b3e,0 14px 30px rgba(0,0,0,.35);min-width:220px}
+#reveal:active{transform:translateY(4px);box-shadow:0 2px 0 #a87b3e}
+.ans:not(:empty){background:rgba(110,190,120,.14);border:2px solid var(--ok);border-radius:18px;padding:6px 22px;max-width:100%}
+#who{margin:0;color:var(--cream);opacity:.85}
+.aw{gap:10px;flex-wrap:wrap;justify-content:center}
+#back{opacity:.7}
+/* صورة السؤال */
+.img.pi{padding:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff7ea,#e7d7c2);box-shadow:0 6px 0 #b9a48b,0 18px 40px rgba(0,0,0,.35)}
+.pic{width:100%;min-height:260px;display:grid;place-items:center}
+.pemo{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(90px,11vw,150px);line-height:1}
+.pemo span{display:inline-block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:emoIn .8s var(--spring) .3s both}
+.pemo span:nth-child(2){animation-delay:.45s;font-size:.8em}
+@keyframes emoIn{from{opacity:0;transform:scale(.3) rotate(-20deg)}}
+.pflag{padding:34px}
+.pflag img{width:min(320px,90%);border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.part{background:var(--cc,#6e3a2e)}
+.part .art{width:100%;height:280px;border-radius:0;box-shadow:none;animation:none}
+.part .art svg{width:100%;height:100%}
+.pph{margin:0;background:#1d0b08}
+.pph img{width:100%;height:320px;object-fit:contain;border-radius:0;box-shadow:none;display:block}
+/* عمودين لما فيه صورة */
+@media(min-width:860px){
+  .qc.hasImg .qbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:30px;row-gap:0;align-items:center;justify-items:center;align-content:start}
+  .qc.hasImg .qbody>:not(#qImg){margin-bottom:14px}
+  .qc.hasImg .qbody>*{grid-column:1}
+  .qc.hasImg #qImg{grid-column:2;grid-row:1/span 9;align-self:start;width:100%;margin-top:6px}
+  .qc.hasImg .qt{font-size:clamp(24px,2.6vw,36px)}
+  .qc.hasImg .img svg.cmap{height:380px}
+  .qc.hasImg .pph img{height:400px}
+  .qc.hasImg .pic{min-height:340px}
+  .qc.hasImg .part .art{height:380px}
+  .qc.hasImg .pemo{font-size:190px}
+}
+@media(max-width:640px){.pic{min-height:190px}.pemo{font-size:96px}.pph img{height:240px}.part .art{height:200px}.qt{font-size:24px;padding:14px 16px}}
 </style>
 </head>
 <body>
@@ -729,10 +792,11 @@ body.ingame .ov{padding-top:96px}
     </div>
   </div>
 </div>
-<script src="questions.js?v=5"></script>
+<script src="questions.js?v=6"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=5"></script>
 <script src="teams.js?v=5"></script>
+<script src="pics.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -996,6 +1060,40 @@ function prepOv(btn){
   const qa=$('qA');qa.textContent='';qa.classList.remove('show');
   left=S.secs;startT();
 }
+
+/* ---- صورة لكل سؤال ---- */
+const PB='(?:^|[\\s«»"\'(),،؛:.؟!\\-/])',PE='(?=$|[\\s«»"\'(),،؛:.؟!\\-/])';
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const mkRe=t=>new RegExp(PB+'(?:و|ف|ب|ل|ك)?(?:ال|لل)?'+reEsc(t.replace(/^ال/,''))+'(?:ة|ات|ان|ين|ها|ه)?'+PE);
+let PIC=null;
+function picData(){if(PIC)return PIC;const d=window.SJ_PIC;if(!d)return null;
+  PIC={cn:Object.entries(d.cn).sort((a,b)=>b[0].length-a[0].length).map(([n,c])=>[mkRe(n),c,n.replace(/^ال/,'')]),
+    e:d.e.map(([ks,em])=>[ks.map(k=>[mkRe(k),k.replace(/^ال/,'')]),em]),
+    w:d.w.map(([k,t])=>[mkRe(k),t,k.replace(/^ال/,'')]),
+    o:d.o.map(([ks,a,b])=>[ks.map(k=>[mkRe(k),k]),a,b])};return PIC}
+const WIMG=store.get('sj_wimg',{});
+async function wikiImg(ts){for(const t of ts){if(!t)continue;if(t in WIMG){if(WIMG[t])return WIMG[t];continue}
+  try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t));if(!r.ok){if(r.status===404){WIMG[t]='';store.set('sj_wimg',WIMG)}continue}
+    const j=await r.json(),o=j.originalimage,th=j.thumbnail&&j.thumbnail.source;
+    const u=o&&o.width<=1100?o.source:(th?th.replace(/\/\d+px-/,'/640px-'):'');WIMG[t]=u;store.set('sj_wimg',WIMG);if(u)return u}catch(e){}}return ''}
+function picFor(q,c){
+  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d)return{html:art(c)};
+  const inA=k=>an.includes(k);let wt=null,ix=1e9;
+  if(c.n==='The Office'){const noActor=/ممثل|ممثلة|أدى|أدت|أداها|يلعبها|تلعبها|لعب دور|لعبها/.test(q.q);
+    for(const[ks,a,b]of d.o)for(const[re,k]of ks){const m=qt.match(re);if(m&&!inA(k)&&m.index<ix){ix=m.index;wt=noActor?[a]:[a,b]}}}
+  if(!wt)for(const[re,t,k]of d.w){const m=qt.match(re);if(m&&!inA(k)&&m.index<ix){ix=m.index;wt=[t]}}
+  let fb='';
+  for(const[re,code,k]of d.cn){if(re.test(qt)&&!inA(k)){fb=`<div class="pic pflag"><img src="${flagSrc(code)}" alt=""></div>`;break}}
+  if(!fb){const em=[];for(const[ks,e]of d.e){if(em.length>=2)break;if(em.includes(e))continue;if(ks.some(([re,k])=>re.test(qt)&&!inA(k)))em.push(e)}
+    if(em.length)fb=`<div class="pic pemo">${em.map(e=>`<span>${e}</span>`).join('')}</div>`}
+  if(!fb)fb=`<div class="pic part">${art(c)}</div>`;
+  return{html:fb,wiki:wt};
+}
+function showPic(im,q,c){
+  const r=picFor(q,c),tok={};cur.pt=tok;im.innerHTML=r.html;im.classList.remove('hide');im.classList.add('pi');
+  if(r.wiki)wikiImg(r.wiki).then(u=>{if(!u||!cur||cur.pt!==tok)return;const g=new Image();g.onload=()=>{if(!cur||cur.pt!==tok)return;
+    im.innerHTML=`<figure class="pic pph"><img src="${u}" alt=""></figure>`;fit(im)};g.src=u});
+}
 function openQ(ci,x,btn){
   const cat=S.cats[ci],cell=cat.cells[x],c=byName(cat.n);
   if(c.hex)return openHexCell(ci,x,btn);
@@ -1004,9 +1102,11 @@ function openQ(ci,x,btn){
   const u=new Set(used[c.n]||[]);u.add(cell.qi);used[c.n]=[...u];store.set('sj2_used',used);
   $('qCat').textContent=c.n;$('qPts').textContent=cell.v;
   const im=$('qImg'),[kind,code]=q.img.split(':');
+  im.classList.remove('pi');
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
   else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide')}
+  else if(!c.w&&c.n!=='رتّب الحروف'){showPic(im,q,c)}
   else{im.innerHTML='';im.classList.add('hide')}
   if(c.w){
     $('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها!';$('word').textContent=q.q;$('word').classList.add('hide');
@@ -1014,7 +1114,7 @@ function openQ(ci,x,btn){
   }else{
     const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintT').classList.add('hide');$('hintT').textContent=rb?q.q:'';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
-  cur.a=q.a;prepOv(btn);fit(im);
+  cur.a=q.a;prepOv(btn);fit(im);$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
 }
 const BOARD_SVG='<svg viewBox="0 0 120 90" width="1em" height="1em" aria-hidden="true"><rect x="4" y="6" width="112" height="70" rx="4" fill="#fff" stroke="#9aa4b1" stroke-width="5"/><circle cx="16" cy="18" r="3.5" fill="#e53935"/><circle cx="16" cy="28" r="3.5" fill="#43a047"/><circle cx="16" cy="38" r="3.5" fill="#1e88e5"/><rect x="20" y="78" width="80" height="6" rx="2" fill="#cfd5dc"/><rect x="30" y="74" width="16" height="5" rx="2" fill="#e53935"/><rect x="56" y="74" width="16" height="5" rx="2" fill="#1e88e5"/></svg>';
 function rebusHTML(code){return '<div class="rebus">'+code.split('+').map(t=>`<span class="rbx">${t==='@board'?BOARD_SVG:esc(t)}</span>`).join('<b class="rbp">+</b>')+'</div>'}
@@ -1025,7 +1125,7 @@ function openHexCell(ci,x,btn){
   $('qCat').textContent='حروف';$('qPts').textContent=cell.v;
   $('qImg').innerHTML='';$('qImg').classList.add('hide');$('wordBox').classList.add('hide');
   $('qt').textContent='اختاروا حرف من الخلية';renderHex();$('hexpick').classList.remove('hide');
-  prepOv(btn);stopT();qMode(false);
+  prepOv(btn);stopT();qMode(false);$('qc').classList.remove('hasImg');
 }
 function pickLetter(k,btn){
   const L=S.hex[k].L,list=HQ[L]||[];if(!list.length)return;
@@ -1116,6 +1216,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeQ()});
 toIntro();
 }
 </script>
-<script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=5';document.head.append(m)},300))</script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=6';document.head.append(m)},300))</script>
 </body>
 </html>
