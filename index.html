@@ -589,6 +589,14 @@ body.ingame .ov{padding-top:96px}
 #pk1 .pk:nth-child(1) .lbl,#pk1 .pk:nth-child(2) .lbl{font-size:18px!important;padding:34px 6px 10px!important}
 .pk .lbl{font-size:18px;padding:34px 6px 10px}
 @media(max-width:640px){#pk1,.picker{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px}.pk .lbl,#pk1 .pk .lbl{font-size:14px!important}.pk small{font-size:10px}.pk .info-i{width:22px;height:22px;font-size:13px}}
+
+/* صور الفرق في اللعب: الصورة كاملة والاسم تحتها، عشان الوجوه تبان */
+.tc .ph{aspect-ratio:auto!important;min-height:0!important;overflow:hidden;background:rgba(18,7,6,.85)}
+.tc .ph img{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover}
+.tc .ph::after{display:none!important}
+.tc .nm{position:static!important;display:block;padding:8px 8px 6px!important;font-size:clamp(17px,1.5vw,24px)!important;background:rgba(18,7,6,.85)}
+.tc .rib{top:8px!important;right:8px;left:auto!important;transform:translateY(-30px) scale(.6);font-size:15px;padding:2px 12px 0}
+.tc.on .rib{transform:none!important}
 </style>
 </head>
 <body>
@@ -720,8 +728,8 @@ const MAPS=window.SJ_MAPS||{};
 const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
 const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TEAMIMG||[])[1]||'teams/team-left.jpg'];
-const TEAM_POS=['50% 50%','0% 0%'];
-const AV_POS=['45% 45%','74% 70%'];
+const TEAM_POS=['50% 50%','50% 0%'];
+const AV_POS=['35% 70%','82% 78%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('.av[data-av]').forEach(e=>{const i=+e.dataset.av;e.style.backgroundImage=`url("${TEAM_IMG[i]}")`;e.style.backgroundPosition=AV_POS[i]});
 document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
