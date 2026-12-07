@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@700;800;900&family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="teams/team-right.jpg?v=5" fetchpriority="high">
+<link rel="preload" as="image" href="teams/team-left.jpg?v=5" fetchpriority="high">
 <style>
 /* VOICE: ليلة مباراة: بث تلفزيوني، الفريقين وجه لوجه
    IDEA: الصور هي البطل: مواجهة بين الفريقين في البداية، وبطاقات لاعبين طويلة جنب اللوحة
@@ -608,6 +610,10 @@ body.ingame .ov{padding-top:96px}
 .hintB:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a443}
 .hintT{margin:8px auto 0;max-width:560px;text-align:center;font-weight:800;font-size:clamp(16px,2vw,21px);background:rgba(255,224,138,.15);border:2px dashed #ffe08a;color:#ffe9b0;border-radius:14px;padding:8px 14px}
 .hide.hintB,.hide.hintT{display:none}
+
+/* أداء: الحركات على كرت الشاشة */
+.rays,[class*=ray],.pol,.tcardIn,.hit img,#wph img{will-change:transform;backface-visibility:hidden}
+@media (max-width:900px){[style*="backdrop-filter"],.sb,#sb{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
 </head>
 <body>
@@ -724,7 +730,6 @@ body.ingame .ov{padding-top:96px}
 </div>
 <script src="questions.js?v=5"></script>
 <script src="letters.js?v=5"></script>
-<script src="maps.js?v=5"></script>
 <script src="art.js?v=5"></script>
 <script src="teams.js?v=5"></script>
 <script>
@@ -736,7 +741,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VALS=[200,400,600];
 const FAV=['حروف','تحدي الصور','أعلام','خرايط','جغرافيا','دول وعواصم','حروف عامة','ولا كلمة عامة','ولا كلمة رياضة','ألغاز','The Office'];
-const MAPS=window.SJ_MAPS||{};
+
 const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
 const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TEAMIMG||[])[1]||'teams/team-left.jpg'];
@@ -744,7 +749,7 @@ const TEAM_POS=['50% 50%','50% 0%'];
 const AV_POS=['35% 70%','82% 78%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('.av[data-av]').forEach(e=>{const i=+e.dataset.av;e.style.backgroundImage=`url("${TEAM_IMG[i]}")`;e.style.backgroundPosition=AV_POS[i]});
-document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
+document.querySelectorAll('img[data-team]').forEach(im=>{im.decoding='async';const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
 const flagSrc=c=>(window.SJ_FLAGS&&window.SJ_FLAGS[c])||`flags/${encodeURIComponent(c)}.svg`;
 const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,cc:c.c,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=1&&x.l<=3)}));
 const byName=n=>CATS.find(c=>c.n===n);
@@ -839,7 +844,7 @@ function step(){
 const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const TCONF=[['#e9e5e0','#a9a39d','#fff'],['#d98b5c','#f0b48c','#fff']];
 
-function mapSvg(id){const d=MAPS[id];return d?`<svg data-fit aria-hidden="true"><path d="${d}" fill="#2b6fd6" stroke="#163250" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`:''}
+function mapSvg(id){const d=(window.SJ_MAPS||{})[id];return d?`<svg data-fit aria-hidden="true"><path d="${d}" fill="#2b6fd6" stroke="#163250" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`:''}
 function fit(root){root.querySelectorAll('svg[data-fit]').forEach(s=>{try{const b=s.querySelector('path').getBBox(),p=Math.max(b.width,b.height)*.06;s.setAttribute('viewBox',`${b.x-p} ${b.y-p} ${b.width+2*p} ${b.height+2*p}`)}catch(e){}})}
 function art(c,i){
   const st=` style="--i:${i||0}"`;
@@ -1090,5 +1095,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeQ()});
 toIntro();
 }
 </script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=5';document.head.append(m)},300))</script>
 </body>
 </html>
