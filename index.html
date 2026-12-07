@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@700;800;900&family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="teams/team-right.jpg?v=5" fetchpriority="high">
+<link rel="preload" as="image" href="teams/team-right.jpg?v=6" fetchpriority="high">
 <link rel="preload" as="image" href="teams/team-left.jpg?v=5" fetchpriority="high">
 <style>
 /* VOICE: ليلة مباراة: بث تلفزيوني، الفريقين وجه لوجه
@@ -746,7 +746,7 @@ const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
 const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TEAMIMG||[])[1]||'teams/team-left.jpg'];
 const TEAM_POS=['50% 50%','50% 0%'];
-const AV_POS=['35% 70%','82% 78%'];
+const AV_POS=['38% 66%','82% 78%'];
 const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('.av[data-av]').forEach(e=>{const i=+e.dataset.av;e.style.backgroundImage=`url("${TEAM_IMG[i]}")`;e.style.backgroundPosition=AV_POS[i]});
 document.querySelectorAll('img[data-team]').forEach(im=>{im.decoding='async';const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
