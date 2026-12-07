@@ -479,9 +479,41 @@ grid-area:1/1;align-self:center;animation:card 2.2s var(--spring) both;filter:no
 .pol{width:min(100%,30vw,520px)}
 .hit img{aspect-ratio:4/3;width:min(72vw,760px)}
 @media (max-aspect-ratio:1/1){.pol img{aspect-ratio:4/3}}
+
+/* حيوية لكل الصفحات */
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx .rays{opacity:.35;top:30%}
+.bgfx .floaties i{color:rgba(246,239,230,.07)}
+header,main{position:relative;z-index:1}
+.setupTop{display:flex;flex-direction:column;align-items:center;gap:14px;margin:4px 0 26px;text-align:center}
+.marquee.mini{padding:18px 34px 10px;border-radius:24px;animation:pop .7s var(--spring) both}
+.marquee.mini .bulb{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
+.logo3d.sm{font-size:clamp(46px,6vw,84px);text-shadow:0 2px 0 #d8d2cb,0 4px 0 #b5aea7,0 6px 0 #8f8983,0 12px 20px rgba(0,0,0,.6)}
+.logo3d.sm span:nth-child(1){animation-delay:.15s}.logo3d.sm span:nth-child(2){animation:jump .9s var(--spring) .3s both,wob 3s ease-in-out 1.5s infinite}
+.steps{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;font-weight:700;color:var(--mute);font-size:16px;animation:rise .6s var(--out) .4s both}
+.steps b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--on);font-weight:800;box-shadow:0 3px 0 #b08a55}
+.squad{max-width:1050px;margin:0 auto 10px}
+.squad .vs{width:70px;height:70px;font-size:28px;font-weight:800;background:var(--gold);color:var(--on);box-shadow:0 6px 0 #b08a55,0 0 0 6px rgba(26,9,7,.8);animation:spinIn .9s var(--spring) .5s both,pulse 2s ease-in-out 2s infinite}
+.tcardIn{animation:polIn .9s var(--spring) .1s both}.tcardIn:nth-child(3){animation:polIn2 .9s var(--spring) .2s both}
+.tcardIn{transition:transform .4s var(--spring)}.tcardIn:hover{transform:rotate(0) scale(1.02)}
+.grp{border-bottom:0;justify-content:center;position:relative;margin:34px 0 16px}
+.grp::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--oud3) 0 14px,transparent 14px 24px);z-index:0}
+.stk{position:relative;z-index:1;background:var(--cream);color:var(--on);padding:6px 26px 2px;border-radius:16px;transform:rotate(-2deg);box-shadow:0 5px 0 #8f8983,0 10px 20px rgba(0,0,0,.4);font-weight:800!important}
+.stk.alt{background:#d98b5c;box-shadow:0 5px 0 #8e4f2c,0 10px 20px rgba(0,0,0,.4);transform:rotate(2deg)}
+.grp .small{position:relative;z-index:1;background:var(--bg2);border-radius:12px}
+.pk{transition:transform .4s var(--spring),box-shadow .3s}
+.pk:nth-child(odd):hover:not(:disabled){transform:translateY(-8px) rotate(-3deg) scale(1.05)}
+.pk:nth-child(even):hover:not(:disabled){transform:translateY(-8px) rotate(3deg) scale(1.05)}
+.pk[aria-pressed=true]{animation:picked .5s var(--spring)}
+@keyframes picked{40%{transform:scale(1.12) rotate(-3deg)}}
+.bar{border-radius:22px;background:rgba(42,18,13,.92);box-shadow:0 0 0 3px #6e3a2e,0 0 0 6px #1a0907,0 14px 40px rgba(0,0,0,.5)}
+.dots i{width:16px;height:16px;border-radius:5px;transform:rotate(45deg)}.dots i.on{background:var(--gold);transform:rotate(45deg) scale(1.2);box-shadow:0 0 12px rgba(255,217,160,.7)}
+#start:not(:disabled){animation:pulse 1.6s ease-in-out infinite}
+@media(max-width:640px){.squad{grid-template-columns:1fr 1fr!important;gap:10px}.squad .vs{display:none}.tcardIn{padding:6px 6px 64px}.tcardIn label{left:8px;right:8px}.tcardIn input{font-size:17px}.tcardIn label small{font-size:10px;letter-spacing:0}}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><div class="rays"></div><div class="floaties"><i>؟</i><i>✦</i><i>٦٠٠</i><i>ج</i><i>✦</i><i>؟</i><i>٢٠٠</i><i>س</i><i>✦</i><i>٤٠٠</i></div></div>
 <canvas id="fx"></canvas>
 <div class="curtain" id="curtain"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></div>
 <div class="hit hide" id="hit"><img id="hitImg" alt=""><div class="shade"></div><div class="txt"><span class="pts" id="hitPts"></span><span class="who" id="hitWho"></span></div><div class="flash"></div></div>
@@ -507,8 +539,8 @@ grid-area:1/1;align-self:center;animation:card 2.2s var(--spring) both;filter:no
 <main>
 
 <section id="setup" class="screen hide">
-  <h2 class="h" id="setupH">لعبة جديدة</h2>
-  <p class="mute" id="setupP">غيّروا أسماء الفريقين لو تبون، واختاروا 6 فئات.</p>
+  <div class="setupTop"><div class="marquee mini" id="marquee2"><h2 class="logo3d sm" id="setupH"><span>لعبة</span><span>جديدة</span></h2></div>
+  <p class="steps"><b>١</b> غيّروا أسماء الفريقين لو تبون <b>٢</b> اختاروا ٦ فئات <b>٣</b> ابدأوا!</p></div>
   <div class="squad">
     <div class="tcardIn" style="--c:var(--a)"><img data-team="0" alt=""><label><small>الفريق الأول · يمين</small><input id="n0" maxlength="24" aria-label="اسم الفريق الأول"></label></div>
     <div class="vs">ضد</div>
@@ -516,9 +548,9 @@ grid-area:1/1;align-self:center;animation:card 2.2s var(--spring) both;filter:no
   </div>
   <div class="opts"><label for="secs">وقت السؤال بالثواني</label><input id="secs" type="number" min="10" max="300" inputmode="numeric"></div>
   <div id="catsWrap">
-    <div class="grp"><h3>فئاتك</h3></div>
+    <div class="grp"><h3 class="stk">فئاتك ⭐</h3></div>
     <div class="picker" id="pk1"></div>
-    <div class="grp"><h3>فئات ثانية</h3><button class="small" id="resetUsed">رجّع كل الأسئلة جديدة</button></div>
+    <div class="grp"><h3 class="stk alt">فئات ثانية</h3><button class="small" id="resetUsed">رجّع كل الأسئلة جديدة</button></div>
     <div class="picker" id="pk2"></div>
     <p class="mute" style="margin-top:14px">الرقم الصغير فوق كل فئة = كم سؤال باقي ما طلع لكم. الأسئلة ما تتكرر إلا بعد ما تخلص أسئلة الفئة.</p>
   </div>
@@ -711,7 +743,7 @@ function syncNames(){document.querySelectorAll('.tn0').forEach(e=>e.textContent=
 syncNames();
 for(const id of ['n0','n1'])$(id).addEventListener('input',()=>{syncNames();store.set('sj_names3',[$('n0').value.trim()||DEF_NAMES[0],$('n1').value.trim()||DEF_NAMES[1]])});
 $('secs').value=store.get('sj_secs',60);
-{const m=$('marquee'),n=34;let h='';for(let k=0;k<n;k++){const t=k/n*4;let x,y;if(t<1){x=t;y=0}else if(t<2){x=1;y=t-1}else if(t<3){x=3-t;y=1}else{x=0;y=4-t}h+=`<b class="bulb" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;--k:${k}"></b>`}m.insertAdjacentHTML('beforeend',h)}
+for(const [id,n] of [['marquee',34],['marquee2',26]]){const m=$(id);let h='';for(let k=0;k<n;k++){const t=k/n*4;let x,y;if(t<1){x=t;y=0}else if(t<2){x=1;y=t-1}else if(t<3){x=3-t;y=1}else{x=0;y=4-t}h+=`<b class="bulb" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;--k:${k}"></b>`}m.insertAdjacentHTML('beforeend',h)}
 function leaveIntro(){const it=$('intro');if(it.classList.contains('hide'))return;if(RM){it.classList.add('hide');return}it.classList.add('leave');setTimeout(()=>{it.classList.add('hide');it.classList.remove('leave')},800)}
 function toIntro(){closeQ();const it=$('intro');it.classList.remove('hide','leave');const g=store.get('sj2_game',null);$('resumeI').classList.toggle('hide',!(g&&g.cats));syncNames();scrollTo(0,0)}
 $('go').onclick=()=>{doShow('setup');leaveIntro()};
