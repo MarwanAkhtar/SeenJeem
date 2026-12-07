@@ -474,7 +474,6 @@ grid-area:1/1;align-self:center;animation:card 2.2s var(--spring) both;filter:no
 /* الصور أعرض عشان يبان الشخصين في صورة اليسار */
 .pol img{aspect-ratio:4/3}
 .tc .ph{aspect-ratio:4/3}
-.arena{grid-template-columns:minmax(200px,270px) minmax(0,1fr) minmax(200px,270px)}
 .hit img{z-index:2}.hit .txt{z-index:3}
 .pol{width:min(100%,30vw,520px)}
 .hit img{aspect-ratio:4/3;width:min(72vw,760px)}
@@ -541,6 +540,48 @@ body{background:radial-gradient(circle at 50% 0,#8a4433 0,transparent 60%),radia
 
 /* أسماء الفرق بخط نقاطه واضحة (الزير) */
 .pol figcaption,.tcardIn input,.tc .nm,.hit .who,.endc .w,#turn,.aw button,.endc li span:first-child,.tn0,.tn1{font-family:Cairo,"Baloo Bhaijaan 2",sans-serif!important;font-weight:900!important}
+
+/* لوحة النتيجة الثابتة */
+.sb{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:22px;
+background:linear-gradient(180deg,#4a2219,#2a120d);box-shadow:0 0 0 4px #6e3a2e,0 0 0 7px #1a0907,0 14px 30px rgba(0,0,0,.55);animation:sbIn .6s var(--spring) both;direction:rtl}
+@keyframes sbIn{from{transform:translate(-50%,-140%)}}
+.sbt{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:16px;transition:background .3s,box-shadow .3s}
+.sbt.on{background:rgba(255,217,160,.12);box-shadow:inset 0 0 0 2px var(--c)}
+.sbt .av{width:38px;height:38px;border-radius:50%;background-size:320%;box-shadow:0 0 0 3px var(--c);flex:none}
+.sbn{font-size:15px;color:var(--cream);max-width:15ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbs{min-width:3.2ch;text-align:center;font-family:var(--disp);font-weight:800;font-size:34px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums;display:inline-block}
+.sbs.bump{animation:bump .6s var(--spring)}
+.sba{display:flex;flex-direction:column;gap:3px}
+.sba button{min-height:0;width:24px;height:18px;padding:0;border-radius:6px;font-size:14px;line-height:1;background:#6e3a2e;color:var(--cream)}
+.sbvs{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--on);background:var(--gold);border-radius:10px;padding:2px 10px}
+body.ingame header{padding-top:84px}
+body.ingame .ov{padding-top:96px}
+@media(max-width:640px){.sb{gap:4px;padding:4px 6px;top:6px;width:calc(100% - 12px)}.sbn{display:none}.sbt{flex:1;justify-content:center;padding:4px 6px}.sbs{font-size:28px}.sbt .av{width:32px;height:32px}body.ingame header{padding-top:70px}body.ingame .ov{padding-top:80px}}
+
+/* السجل */
+.hbtns{display:flex;gap:10px}
+.histb{margin-top:-6px;animation:pop .6s var(--spring) 1.6s both;background:rgba(26,9,7,.6)}
+.hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px;max-width:1300px;margin:0 auto}
+.hcard{background:var(--cream);color:var(--on);border-radius:20px;padding:14px 16px 12px;box-shadow:0 0 0 4px #6e3a2e,0 14px 30px rgba(0,0,0,.45);animation:deal .6s var(--spring) both;animation-delay:calc(var(--i)*60ms);display:flex;flex-direction:column;gap:10px}
+.hcard:nth-child(odd){transform:rotate(-.8deg)}.hcard:nth-child(even){transform:rotate(.8deg)}
+.hcard header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0;font-weight:700;color:#8f8983;font-size:14px}
+.tag{font-weight:800;font-size:13px;padding:2px 12px;border-radius:99px}.tag.d{background:#e2dbd2;color:var(--on)}.tag.p{background:var(--gold);color:var(--on)}
+.hteams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.hteam{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:inset 0 0 0 2px #e2dbd2;position:relative}
+.hteam.win{box-shadow:inset 0 0 0 3px #d98b5c,0 0 18px rgba(217,139,92,.4)}
+.hteam .av{width:36px;height:36px;border-radius:50%;background-size:320%;flex:none;box-shadow:0 0 0 2px var(--c)}
+.hteam span{font-family:Cairo,sans-serif;font-weight:900;font-size:14px;flex:1;line-height:1.2}
+.hteam b{font-family:var(--disp);font-size:26px;font-weight:800}
+.hteam em{position:absolute;top:-14px;inset-inline-end:-6px;font-style:normal;font-size:22px}
+.hvs{font-weight:800;color:#8f8983}
+.hcats{display:flex;flex-wrap:wrap;gap:6px}.hcats span{background:#2a120d;color:var(--cream);font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.hcard .cta.small2{font-size:18px;padding:6px 20px;align-self:center}
+.hcard .small{align-self:center;color:#8f8983;min-height:28px}
+.hempty{text-align:center;color:var(--mute);font-size:18px}
+@media(min-width:1301px){.arena{grid-template-columns:minmax(200px,270px) minmax(0,1fr) minmax(200px,270px)}}
+@media(max-width:1300px){.arena{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){body.ingame .tc{display:none}.hteams{grid-template-columns:1fr}.hvs{text-align:center}}
+@media(max-width:640px){.hbtns button{min-height:34px;padding:4px 10px;font-size:13px;white-space:nowrap}.logo{font-size:22px}}
 </style>
 </head>
 <body>
@@ -558,6 +599,7 @@ body{background:radial-gradient(circle at 50% 0,#8a4433 0,transparent 60%),radia
       <div class="marquee" id="marquee"><h1 class="logo3d"><span>سين</span><span>جيم</span></h1></div>
       <button id="go" class="cta big">يلّا نلعب!</button>
       <button class="small hide" id="resumeI">كمّل اللعبة السابقة</button>
+      <button class="ghost histb" id="histI">📜 سجل القيمات</button>
     </div>
     <figure class="pol pl" style="--c:var(--b)"><img data-team="1" alt=""><figcaption class="tn1"></figcaption></figure>
   </div>
@@ -565,7 +607,7 @@ body{background:radial-gradient(circle at 50% 0,#8a4433 0,transparent 60%),radia
 
 <header>
   <button class="logo" id="home" aria-label="الشاشة الرئيسية"><b>سين جيم</b><span>تحديات</span></button>
-  <button id="btnEnd" class="ghost hide">إنهاء اللعبة</button>
+  <span class="hbtns"><button id="histH" class="ghost">📜 السجل</button><button id="btnEnd" class="ghost hide">إنهاء اللعبة</button></span>
 </header>
 <main>
 
@@ -604,6 +646,12 @@ body{background:radial-gradient(circle at 50% 0,#8a4433 0,transparent 60%),radia
   </div>
 </section>
 
+<section id="hist" class="screen hide">
+  <div class="setupTop"><div class="marquee mini"><h2 class="logo3d sm"><span>سجل</span><span>القيمات</span></h2></div></div>
+  <div class="hlist" id="hlist"></div>
+  <div class="row" style="margin-top:24px"><button class="cta" id="histNew">لعبة جديدة</button><button class="small" id="histClear">امسح السجل</button></div>
+</section>
+
 <section id="end" class="screen hide">
   <div class="endbg" id="endbg"></div>
   <div class="endc">
@@ -618,6 +666,11 @@ body{background:radial-gradient(circle at 50% 0,#8a4433 0,transparent 60%),radia
 <p class="credit">الأعلام: flag-icons (MIT) · الخرائط: SVG Maps (CC BY 4.0)</p>
 </main>
 
+<div class="sb hide" id="sb" aria-live="polite">
+  <div class="sbt" style="--c:var(--a)"><i class="av" data-av="0"></i><span class="sbn tn0x"></span><b class="sbs" id="sb0">0</b><span class="sba"><button data-t="0" data-d="1" aria-label="زيادة 100">+</button><button data-t="0" data-d="-1" aria-label="خصم 100">−</button></span></div>
+  <div class="sbvs">ضد</div>
+  <div class="sbt" style="--c:var(--b)"><span class="sba"><button data-t="1" data-d="1" aria-label="زيادة 100">+</button><button data-t="1" data-d="-1" aria-label="خصم 100">−</button></span><b class="sbs" id="sb1">0</b><span class="sbn tn1x"></span><i class="av" data-av="1"></i></div>
+</div>
 <div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="qt">
   <div class="qc" id="qc">
     <div class="qh"><span class="cat" id="qCat"></span><span class="pts" id="qPts"></span></div>
@@ -663,6 +716,7 @@ const TEAM_IMG=[(window.SJ_TEAMIMG||[])[0]||'teams/team-right.jpg',(window.SJ_TE
 const TEAM_POS=['56% 48%','0% 55%'];
 const AV_POS=['56% 46%','80% 72%'];
 const TCOL=['var(--a)','var(--b)'];
+document.querySelectorAll('.av[data-av]').forEach(e=>{const i=+e.dataset.av;e.style.backgroundImage=`url("${TEAM_IMG[i]}")`;e.style.backgroundPosition=AV_POS[i]});
 document.querySelectorAll('img[data-team]').forEach(im=>{const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
 const flagSrc=c=>(window.SJ_FLAGS&&window.SJ_FLAGS[c])||`flags/${encodeURIComponent(c)}.svg`;
 const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,cc:c.c,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=1&&x.l<=3)}));
@@ -818,17 +872,37 @@ $('start').onclick=()=>{
     VALS.forEach((v,li)=>choose(c,li+1).forEach(qi=>cells.push({v,qi,w:null})));return{n,cells}});
   store.set('sj2_used',used);
   const hx=pick.includes(LCAT)?LETTERS.filter(L=>(HQ[L]||[]).length).sort(()=>Math.random()-.5).slice(0,25).map(L=>({L,w:null})):null;
-  S={mode:'board',teams:t.map(n=>({n,s:0})),cats,hex:hx,turn:0,secs,hist:[]};
+  S={mode:'board',id:Date.now(),teams:t.map(n=>({n,s:0})),cats,hex:hx,turn:0,secs,hist:[]};
   save();boardIntro=true;show('game');renderGame();
 };
 $('resume').onclick=$('resumeI').onclick;
-const save=()=>store.set('sj2_game',S);
+const save=()=>{store.set('sj2_game',S);saveHist()};
+function saveHist(){if(!S||!S.cats)return;if(!S.id)S.id=Date.now();let L=store.get('sj_hist',[]);const e={id:S.id,upd:Date.now(),S:JSON.parse(JSON.stringify(S))};const k=L.findIndex(x=>x.id===S.id);if(k>=0)L[k]=e;else L.unshift(e);L=L.slice(0,40);store.set('sj_hist',L)}
+const fmtD=t=>{try{return new Date(t).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(e){return new Date(t).toLocaleString()}};
+function renderHist(){
+  const L=store.get('sj_hist',[]);
+  if(!L.length){$('hlist').innerHTML='<p class="hempty">ما فيه قيمات محفوظة للحين. أول ما تلعبون تنحفظ هنا تلقائياً.</p>';return}
+  $('hlist').innerHTML=L.map((e,n)=>{const g=e.S,t=g.teams,done=g.done,wi=done?g.winner:-2;
+    const left=g.cats.reduce((a,c)=>a+c.cells.filter(x=>x.w===null).length,0);
+    const row=i=>`<div class="hteam${wi===i?' win':''}" style="--c:${TCOL[i]}"><i class="av" style="background-image:url('${TEAM_IMG[i]}');background-position:${AV_POS[i]}"></i><span>${esc(t[i].n)}</span><b>${t[i].s}</b>${wi===i?'<em>👑</em>':''}</div>`;
+    return `<article class="hcard" style="--i:${n}"><header><span>${esc(fmtD(e.id))}</span><span class="tag ${done?'d':'p'}">${done?(wi<0?'تعادل':'انتهت'):'ما خلصت · باقي '+left+' سؤال'}</span></header>
+      <div class="hteams">${row(0)}<span class="hvs">ضد</span>${row(1)}</div>
+      <div class="hcats">${g.cats.map(c=>`<span>${esc(c.n)}</span>`).join('')}</div>
+      ${done?'':`<button class="cta small2" data-res="${e.id}">كمّل القيمة</button>`}<button class="small" data-del="${e.id}">احذف</button></article>`}).join('');
+}
+$('hlist').onclick=e=>{const r=e.target.closest('[data-res]'),d=e.target.closest('[data-del]');const L=store.get('sj_hist',[]);
+  if(r){const x=L.find(x=>x.id===+r.dataset.res);if(x){S=x.S;lastScores=[null,null];lastTurn=-1;store.set('sj2_game',S);boardIntro=true;show('game');setTimeout(renderGame,RM?0:430)}}
+  if(d){store.set('sj_hist',L.filter(x=>x.id!==+d.dataset.del));renderHist()}};
+$('histI').onclick=()=>{doShow('hist');leaveIntro()};$('histH').onclick=()=>show('hist');
+$('histNew').onclick=()=>{pick=[];show('setup')};
+$('histClear').onclick=()=>{if(confirm('أكيد تبي تمسح كل السجل؟')){store.set('sj_hist',[]);renderHist()}};
 function show(id){
   if(!RM){const c=$('curtain');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');setTimeout(()=>doShow(id),420)}else doShow(id);
 }
 function doShow(id){
-  for(const s of ['setup','game','end']){const el=$(s);const on=s===id;el.classList.toggle('hide',!on);if(on){el.classList.remove('screen');void el.offsetWidth;el.classList.add('screen')}}
-  $('btnEnd').classList.toggle('hide',id!=='game');
+  if(id==='hist')renderHist();
+  for(const s of ['setup','game','end','hist']){const el=$(s);const on=s===id;el.classList.toggle('hide',!on);if(on){el.classList.remove('screen');void el.offsetWidth;el.classList.add('screen')}}
+  $('btnEnd').classList.toggle('hide',id!=='game');$('sb').classList.toggle('hide',id!=='game');document.body.classList.toggle('ingame',id==='game');
   if(id==='setup'){firstPick=true;renderPick();const g=store.get('sj2_game',null);$('resume').classList.toggle('hide',!(g&&g.cats))}
   scrollTo(0,0);
 }
@@ -841,7 +915,10 @@ function renderTeams(){
     if(old!==null&&old!==t.s&&!RM){countTo(pt,old,t.s);pt.classList.remove('bump');void pt.offsetWidth;pt.classList.add('bump');
       const f=document.createElement('span');f.className='fly';f.textContent=(t.s>old?'+':'−')+Math.abs(t.s-old);el.querySelector('.ph').appendChild(f);setTimeout(()=>f.remove(),1400)}
     else pt.textContent=t.s;
+    const sb=$('sb'+i),so=+sb.dataset.v;if(!isNaN(so)&&so!==t.s&&!RM){countTo(sb,so,t.s);sb.classList.remove('bump');void sb.offsetWidth;sb.classList.add('bump')}else sb.textContent=t.s;sb.dataset.v=t.s;
+    document.querySelectorAll('.tn'+i+'x').forEach(e=>e.textContent=t.n);
     lastScores[i]=t.s;el.classList.toggle('on',S.turn===i)});
+  document.querySelectorAll('.sbt').forEach((e,i)=>e.classList.toggle('on',S.turn===i));
   const tb=$('turn');tb.textContent=S.teams[S.turn].n;tb.style.color=TCOL[S.turn];
   if(lastTurn!==S.turn){tb.classList.remove('swap');void tb.offsetWidth;tb.classList.add('swap');lastTurn=S.turn}
   $('undo').disabled=!S.hist.length;
@@ -861,7 +938,7 @@ function renderGame(){
 function countTo(el,a,b){const t0=performance.now(),d=700;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 $('board').onclick=e=>{if(e.target.closest('.info-i'))return;const b=e.target.closest('.cell');if(b&&!b.disabled)openQ(+b.dataset.c,+b.dataset.x,b)};
 $('swap').onclick=()=>{S.turn=1-S.turn;save();renderTeams()};
-document.querySelectorAll('.adj button').forEach(b=>b.onclick=()=>{S.teams[+b.dataset.t].s+=(+b.dataset.d)*100;save();renderTeams()});
+document.querySelectorAll('.adj button,.sba button').forEach(b=>b.onclick=()=>{S.teams[+b.dataset.t].s+=(+b.dataset.d)*100;save();renderTeams()});
 
 /* ---- خلية الحروف (داخل فئة «حروف») ---- */
 const N=5;
@@ -972,7 +1049,7 @@ function finish(){
   const CROWN='<svg class="crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70 2 18l30 22L60 4l28 36 30-22-6 52z" fill="#ffd9a0" stroke="#1a0907" stroke-width="4" stroke-linejoin="round"/><rect x="8" y="64" width="104" height="12" rx="4" fill="#e9b872" stroke="#1a0907" stroke-width="4"/><circle cx="60" cy="40" r="7" fill="#d98b5c" stroke="#1a0907" stroke-width="3"/><circle cx="30" cy="50" r="5" fill="#e9e5e0" stroke="#1a0907" stroke-width="3"/><circle cx="90" cy="50" r="5" fill="#e9e5e0" stroke="#1a0907" stroke-width="3"/></svg>';
   $('endbg').innerHTML='';const wph=$('wph');wph.classList.toggle('two',wi<0);
   wph.innerHTML=(wi<0?[0,1]:[wi]).map(i=>`<figure>${wi>=0?CROWN:''}<img src="${TEAM_IMG[i]}" style="object-position:${TEAM_POS[i]}" alt=""></figure>`).join('');
-  store.del('sj2_game');lastScores=[null,null];lastTurn=-1;show('end');
+  S.done=true;S.winner=wi;saveHist();store.del('sj2_game');lastScores=[null,null];lastTurn=-1;show('end');
   const cols=wi<0?['#e9e5e0','#d98b5c','#fff']:TCONF[wi].concat(['#7a3a2e']);
   [500,850,1200,1600].forEach((d,k)=>setTimeout(()=>burst(innerWidth*(k%2?.75:.25),innerHeight*.35,90,cols),d));
 }
