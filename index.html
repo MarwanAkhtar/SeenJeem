@@ -597,6 +597,17 @@ body.ingame .ov{padding-top:96px}
 .tc .nm{position:static!important;display:block;padding:8px 8px 6px!important;font-size:clamp(17px,1.5vw,24px)!important;background:rgba(18,7,6,.85)}
 .tc .rib{top:8px!important;right:8px;left:auto!important;transform:translateY(-30px) scale(.6);font-size:15px;padding:2px 12px 0}
 .tc.on .rib{transform:none!important}
+
+/* تحدي الصور */
+.rebus{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);flex-wrap:wrap;width:100%;padding:clamp(16px,4vw,34px) 8px;border-radius:18px;background:linear-gradient(160deg,#ff6a3d,#ffa25c)}
+.rbx{display:grid;place-items:center;font-size:clamp(64px,12vw,120px);line-height:1;width:1.35em;height:1.35em;background:rgba(255,255,255,.9);border-radius:24%;box-shadow:0 8px 0 rgba(120,40,10,.35),0 14px 30px rgba(0,0,0,.25);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.rbx svg{width:.95em;height:.95em}
+.rbp{font-family:var(--disp);font-size:clamp(40px,7vw,72px);color:#fff;text-shadow:0 4px 0 rgba(120,40,10,.45)}
+.img:has(.rebus){width:min(640px,94%);padding:0;background:none;box-shadow:none}
+.hintB{margin:6px auto 0;display:block;font-family:var(--disp);font-size:18px;padding:8px 22px;border-radius:99px;border:0;background:#ffe08a;color:#3a1f12;cursor:pointer;box-shadow:0 5px 0 #c9a443}
+.hintB:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a443}
+.hintT{margin:8px auto 0;max-width:560px;text-align:center;font-weight:800;font-size:clamp(16px,2vw,21px);background:rgba(255,224,138,.15);border:2px dashed #ffe08a;color:#ffe9b0;border-radius:14px;padding:8px 14px}
+.hide.hintB,.hide.hintT{display:none}
 </style>
 </head>
 <body>
@@ -693,6 +704,7 @@ body.ingame .ov{padding-top:96px}
       <div class="hexpick hide" id="hexpick"><div class="hex" id="hex"></div></div>
       <div class="img hide" id="qImg"></div>
       <p class="qt" id="qt"></p>
+      <button id="hintB" class="hintB hide" type="button">💡 تلميح</button><p id="hintT" class="hintT hide"></p>
       <div id="wordBox" class="hide" style="display:flex;flex-direction:column;align-items:center;gap:10px">
         <button id="showWord" class="cta">اعرض الكلمة (للشارح بس)</button>
         <p class="word hide" id="word"></p>
@@ -710,11 +722,11 @@ body.ingame .ov{padding-top:96px}
     </div>
   </div>
 </div>
-<script src="questions.js"></script>
-<script src="letters.js"></script>
-<script src="maps.js"></script>
-<script src="art.js"></script>
-<script src="teams.js"></script>
+<script src="questions.js?v=5"></script>
+<script src="letters.js?v=5"></script>
+<script src="maps.js?v=5"></script>
+<script src="art.js?v=5"></script>
+<script src="teams.js?v=5"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -723,7 +735,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VALS=[200,400,600];
-const FAV=['حروف','أعلام','خرايط','جغرافيا','دول وعواصم','حروف عامة','ولا كلمة عامة','ولا كلمة رياضة','ألغاز','The Office'];
+const FAV=['حروف','تحدي الصور','أعلام','خرايط','جغرافيا','دول وعواصم','حروف عامة','ولا كلمة عامة','ولا كلمة رياضة','ألغاز','The Office'];
 const MAPS=window.SJ_MAPS||{};
 const DEF_NAMES=['جنكيز خان لال','الزير دحوم النعمي'];
 // الفريق الأول (اليمين) = لاعب الأحمر الطايح، والفريق الثاني (اليسار) = الصورة الثانية
@@ -737,6 +749,7 @@ const flagSrc=c=>(window.SJ_FLAGS&&window.SJ_FLAGS[c])||`flags/${encodeURICompon
 const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,cc:c.c,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=1&&x.l<=3)}));
 const byName=n=>CATS.find(c=>c.n===n);
 const DESC={
+'تحدي الصور':'تطلع لكم صور، كل صورة تمثل صوت أو كلمة. اجمعوها وطلعوا الكلمة! (مثال: 🐝 + 🐱 = بيبسي). فيه زر تلميح إذا علقتوا.',
 'حروف':'خلية فيها حروف. تختارون حرف، ويطلع سؤال جوابه يبدأ بهذا الحرف. اللي يجاوب صح تتلون خانة الحرف بلونه.',
 'أعلام':'يطلع لكم علم دولة، وعليكم تعرفون الدولة.',
 'خرايط':'يطلع لكم شكل دولة على الخريطة، وعليكم تعرفونها.',
@@ -987,16 +1000,20 @@ function openQ(ci,x,btn){
   const im=$('qImg'),[kind,code]=q.img.split(':');
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
+  else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide')}
   else{im.innerHTML='';im.classList.add('hide')}
   if(c.w){
     $('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها!';$('word').textContent=q.q;$('word').classList.add('hide');
     $('showWord').textContent='اعرض الكلمة (للشارح بس)';$('wordBox').classList.remove('hide');$('reveal').classList.add('hide');$('who').textContent='عرفوها؟';
   }else{
-    $('qt').textContent=q.q;$('wordBox').classList.add('hide');$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
+    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintT').classList.add('hide');$('hintT').textContent=rb?q.q:'';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
   cur.a=q.a;prepOv(btn);fit(im);
 }
-function qMode(on){for(const id of ['time','reveal','qA','who','award'])$(id).classList.toggle('hide',!on);$('qt').classList.remove('hide')}
+const BOARD_SVG='<svg viewBox="0 0 120 90" width="1em" height="1em" aria-hidden="true"><rect x="4" y="6" width="112" height="70" rx="4" fill="#fff" stroke="#9aa4b1" stroke-width="5"/><circle cx="16" cy="18" r="3.5" fill="#e53935"/><circle cx="16" cy="28" r="3.5" fill="#43a047"/><circle cx="16" cy="38" r="3.5" fill="#1e88e5"/><rect x="20" y="78" width="80" height="6" rx="2" fill="#cfd5dc"/><rect x="30" y="74" width="16" height="5" rx="2" fill="#e53935"/><rect x="56" y="74" width="16" height="5" rx="2" fill="#1e88e5"/></svg>';
+function rebusHTML(code){return '<div class="rebus">'+code.split('+').map(t=>`<span class="rbx">${t==='@board'?BOARD_SVG:esc(t)}</span>`).join('<b class="rbp">+</b>')+'</div>'}
+$('hintB').onclick=()=>{$('hintT').classList.remove('hide');$('hintB').classList.add('hide')};
+function qMode(on){$('hintB').classList.add('hide');$('hintT').classList.add('hide');for(const id of ['time','reveal','qA','who','award'])$(id).classList.toggle('hide',!on);$('qt').classList.remove('hide')}
 function openHexCell(ci,x,btn){
   const cell=S.cats[ci].cells[x];cur={ci,x,hexPick:true};
   $('qCat').textContent='حروف';$('qPts').textContent=cell.v;
