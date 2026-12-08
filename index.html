@@ -678,6 +678,34 @@ body.ingame .ov{padding-top:96px}
   .qc.hasImg .pemo{font-size:190px}
 }
 @media(max-width:640px){.pic{min-height:190px}.pemo{font-size:96px}.pph img{height:240px}.part .art{height:200px}.qt{font-size:24px;padding:14px 16px}}
+
+/* ===== كل شي في شاشة وحدة بدون سكرول ===== */
+.ov{padding:78px 12px 10px}
+.qc{max-height:calc(100svh - 88px);overflow:hidden}
+.qh{padding:12px 22px 4px}
+.qh .pts{font-size:clamp(24px,2.6vw,34px);padding:6px 22px 2px}
+.qbody{padding:4px clamp(14px,2.6vw,28px) 14px;gap:10px}
+.qc.hasImg .qbody>:not(#qImg){margin-bottom:10px}
+#back{position:absolute;top:18px;left:50%;transform:translateX(-50%);margin:0;z-index:2}
+.qt{padding:14px 22px;font-size:clamp(22px,min(3vw,4.2svh),38px)}
+.qc.hasImg .qt{font-size:clamp(20px,min(2.4vw,4svh),34px)}
+.ring{width:58px;height:58px}.ring b{font-size:22px}
+.timer{padding:4px 8px}.timer button{min-height:30px;padding:2px 12px}
+#reveal{min-height:48px;padding:6px 26px}
+.ans{min-height:0}.ans:empty{display:none}
+#who{font-size:13px;line-height:1.2}
+.aw{flex-wrap:nowrap;gap:8px}
+.aw button{min-height:46px;font-size:17px;padding:4px 14px 4px 6px;white-space:nowrap}
+.aw button i{width:36px;height:36px}
+.aw .n{padding:4px 16px}
+.img svg.cmap,.qc.hasImg .img svg.cmap{height:clamp(170px,calc(100svh - 360px),380px)}
+.pph img,.qc.hasImg .pph img{height:clamp(170px,calc(100svh - 340px),400px)}
+.pic,.qc.hasImg .pic{min-height:clamp(170px,calc(100svh - 340px),340px)}
+.part .art,.qc.hasImg .part .art{height:clamp(170px,calc(100svh - 340px),380px)}
+.qc.hasImg .pemo{font-size:clamp(90px,22svh,190px)}
+.pflag img{width:min(300px,80%)}
+.img img{max-height:calc(100svh - 360px);object-fit:contain}
+@media(max-width:859px){.img.pi,.img{width:100%}.pic{min-height:150px}.pph img,.part .art,.img svg.cmap{height:clamp(140px,28svh,240px)}.aw{flex-wrap:wrap}}
 </style>
 </head>
 <body>
