@@ -706,6 +706,20 @@ body.ingame .ov{padding-top:96px}
 .pflag img{width:min(300px,80%)}
 .img img{max-height:calc(100svh - 360px);object-fit:contain}
 @media(max-width:859px){.img.pi,.img{width:100%}.pic{min-height:150px}.pph img,.part .art,.img svg.cmap{height:clamp(140px,28svh,240px)}.aw{flex-wrap:wrap}}
+
+/* ===== خلفية حيوية (هادية بس فيها حركة) ===== */
+.bgfx .rays{animation:raySpin 140s linear infinite!important;opacity:.4!important}
+@keyframes raySpin{to{transform:rotate(360deg)}}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+ background:radial-gradient(35% 30% at 20% 30%,rgba(217,139,92,.28),transparent 70%),radial-gradient(30% 28% at 80% 70%,rgba(255,200,120,.18),transparent 70%),radial-gradient(28% 25% at 60% 15%,rgba(170,70,50,.25),transparent 70%);
+ animation:glowDrift 26s ease-in-out infinite alternate}
+@keyframes glowDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4%,-3%) scale(1.08)}100%{transform:translate(-4%,3%) scale(1.02)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+ background-image:radial-gradient(circle,rgba(255,226,170,.55) 0 2px,transparent 3px),radial-gradient(circle,rgba(255,255,255,.35) 0 1.5px,transparent 2.5px),radial-gradient(circle,rgba(233,184,106,.45) 0 2.5px,transparent 3.5px);
+ background-size:180px 220px,260px 300px,340px 380px;background-position:0 0,60px 90px,120px 40px;animation:bokeh 60s linear infinite}
+@keyframes bokeh{to{background-position:0 -660px,60px -810px,120px -1100px}}
+.bgfx .floaties i{color:rgba(246,239,230,.13)!important;animation-duration:10s!important}
+@media (prefers-reduced-motion:reduce){body::before,body::after,.bgfx .rays{animation:none!important}}
 </style>
 </head>
 <body>
@@ -820,7 +834,7 @@ body.ingame .ov{padding-top:96px}
     </div>
   </div>
 </div>
-<script src="questions.js?v=8"></script>
+<script src="questions.js?v=9"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=5"></script>
 <script src="teams.js?v=5"></script>
@@ -844,7 +858,7 @@ const TCOL=['var(--a)','var(--b)'];
 document.querySelectorAll('.av[data-av]').forEach(e=>{const i=+e.dataset.av;e.style.backgroundImage=`url("${TEAM_IMG[i]}")`;e.style.backgroundPosition=AV_POS[i]});
 document.querySelectorAll('img[data-team]').forEach(im=>{im.decoding='async';const i=+im.dataset.team;im.src=TEAM_IMG[i];im.style.objectPosition=TEAM_POS[i]});
 const flagSrc=c=>(window.SJ_FLAGS&&window.SJ_FLAGS[c])||`flags/${encodeURIComponent(c)}.svg`;
-const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,cc:c.c,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=1&&x.l<=3)}));
+const CATS=(window.SJ_BANK||[]).map(c=>({n:c.n,i:c.i,cc:c.c,w:!!c.w,q:c.q.trim().split('\n').map(l=>{const p=l.split('|');return{l:+p[0],q:(p[1]||'').trim(),a:(p[2]||'').trim(),img:(p[3]||'').trim()}}).filter(x=>x.q&&x.l>=0&&x.l<=3)}));
 const byName=n=>CATS.find(c=>c.n===n);
 const DESC={
 'تحدي الصور':'تطلع لكم صور، كل صورة تمثل صوت أو كلمة. اجمعوها وطلعوا الكلمة! (مثال: 🐝 + 🐱 = بيبسي). فيه زر تلميح إذا علقتوا.',
@@ -961,7 +975,7 @@ $('resumeI').onclick=()=>{S=store.get('sj2_game',null);if(S&&S.cats){boardIntro=
 $('home').onclick=toIntro;$('toIntro').onclick=toIntro;
 
 /* ---- الإعداد ---- */
-const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return c.q.filter((_,i)=>!u.has(i)).length};
+const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return c.q.filter((x,i)=>x.l>0&&!u.has(i)).length};
 let firstPick=true;
 function renderPick(){
   let i=0;
@@ -1134,6 +1148,7 @@ function openQ(ci,x,btn){
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
   else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide')}
+  else if(kind==='city'){const tok={};cur.pt=tok;im.innerHTML=`<div class="pic part">${art(c)}</div>`;im.classList.remove('hide');im.classList.add('pi');wikiImg([q.img.slice(5)]).then(u=>{if(!u||!cur||cur.pt!==tok)return;const g=new Image();g.onload=()=>{if(!cur||cur.pt!==tok)return;im.innerHTML=`<figure class="pic pph"><img src="${u}" alt=""></figure>`;fit(im)};g.src=u})}
   else if(!c.w&&c.n!=='رتّب الحروف'){showPic(im,q,c)}
   else{im.innerHTML='';im.classList.add('hide')}
   if(c.w){
@@ -1142,7 +1157,7 @@ function openQ(ci,x,btn){
   }else{
     const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintT').classList.add('hide');$('hintT').textContent=rb?q.q:'';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
-  cur.a=q.a;prepOv(btn);fit(im);$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
+  cur.a=q.a;SFX.open();prepOv(btn);fit(im);$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
 }
 const BOARD_SVG='<svg viewBox="0 0 120 90" width="1em" height="1em" aria-hidden="true"><rect x="4" y="6" width="112" height="70" rx="4" fill="#fff" stroke="#9aa4b1" stroke-width="5"/><circle cx="16" cy="18" r="3.5" fill="#e53935"/><circle cx="16" cy="28" r="3.5" fill="#43a047"/><circle cx="16" cy="38" r="3.5" fill="#1e88e5"/><rect x="20" y="78" width="80" height="6" rx="2" fill="#cfd5dc"/><rect x="30" y="74" width="16" height="5" rx="2" fill="#e53935"/><rect x="56" y="74" width="16" height="5" rx="2" fill="#1e88e5"/></svg>';
 function rebusHTML(code){return '<div class="rebus">'+code.split('+').map(t=>`<span class="rbx">${t==='@board'?BOARD_SVG:esc(t)}</span>`).join('<b class="rbp">+</b>')+'</div>'}
@@ -1175,7 +1190,7 @@ function pickLetter(k,btn){
 $('showWord').onclick=()=>{const h=$('word').classList.toggle('hide');$('showWord').textContent=h?'اعرض الكلمة (للشارح بس)':'خبّ الكلمة'};
 function paint(){$('qT').textContent=left;$('qRing').style.strokeDashoffset=(251.3*(1-left/S.secs)).toFixed(1);$('time').classList.toggle('out',left<=5);$('tToggle').textContent=timer?'أوقف':'شغّل'}
 const stopT=()=>{clearInterval(timer);timer=null};
-function startT(){stopT();if(left<=0)left=S.secs;timer=setInterval(()=>{left--;if(left<=0){left=0;stopT();const qa=$('qA');if(!qa.textContent){qa.textContent='انتهى الوقت!';qa.classList.add('show')}}paint()},1000);paint()}
+function startT(){stopT();if(left<=0)left=S.secs;timer=setInterval(()=>{left--;if(left>0&&left<=5)SFX.tick();if(left<=0){left=0;stopT();SFX.tout();const qa=$('qA');if(!qa.textContent){qa.textContent='انتهى الوقت!';qa.classList.add('show')}}paint()},1000);paint()}
 $('tToggle').onclick=()=>{if(timer){stopT();paint()}else startT()};
 $('tReset').onclick=()=>{left=S.secs;startT()};
 $('reveal').onclick=()=>{if(!cur)return;stopT();paint();const qa=$('qA');qa.textContent=cur.a;qa.classList.remove('show');void qa.offsetWidth;qa.classList.add('show')};
@@ -1193,8 +1208,23 @@ const ctx=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()
 const out=()=>{const c=ctx(),g=c.createGain();g.gain.value=.9;const comp=c.createDynamicsCompressor();g.connect(comp);comp.connect(c.destination);return g};
 function tone(dst,f,t,d,type='triangle',v=.3,f2){const c=ac,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(dst);o.start(t);o.stop(t+d+.05)}
 function noise(dst,t,d,v=.25,hp=3000){const c=ac,b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const n=c.createBufferSource();n.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=c.createGain();g.gain.value=v;n.connect(f);f.connect(g);g.connect(dst);n.start(t)}
-function ok(){if(muted)return;const o=out(),t=ac.currentTime;[523.25,659.25,783.99,1046.5].forEach((f,k)=>{tone(o,f,t+k*.08,.35,'square',.12);tone(o,f*2,t+k*.08,.3,'triangle',.08)});tone(o,1318.5,t+.34,.7,'triangle',.18);tone(o,1567.98,t+.34,.7,'sine',.12);noise(o,t+.32,.5,.12,6000);[0,.05,.1,.15,.2].forEach(k=>tone(o,2093+Math.random()*900,t+.4+k,.12,'sine',.05))}
-function no(){if(muted)return;const o=out(),t=ac.currentTime,lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(o);[[392,370],[370,349],[349,330],[330,247]].forEach(([a,b],k)=>tone(lp,a,t+k*.28,k===3?.9:.26,'sawtooth',.22,b));tone(o,110,t,.25,'square',.08,70)}
+const pickV=(a)=>a[Math.floor(Math.random()*a.length)];
+function ok1(o,t){[523.25,659.25,783.99,1046.5].forEach((f,k)=>{tone(o,f,t+k*.08,.35,'square',.12);tone(o,f*2,t+k*.08,.3,'triangle',.08)});tone(o,1318.5,t+.34,.7,'triangle',.18);noise(o,t+.32,.5,.12,6000)}
+function ok2(o,t){[[880,0],[1108.7,.1],[1318.5,.2]].forEach(([f,d])=>{tone(o,f,t+d,.6,'sine',.22);tone(o,f*2,t+d,.4,'sine',.06)});[0,.07,.14,.21,.28,.35].forEach(k=>tone(o,2400+Math.random()*1200,t+.25+k,.1,'sine',.06))}
+function ok3(o,t){tone(o,196,t,.18,'square',.12);tone(o,262,t+.12,.18,'square',.12);[392,494,587,784].forEach((f,k)=>tone(o,f,t+.25+k*.06,.5,'sawtooth',.07));noise(o,t+.25,.35,.1,4000);tone(o,1568,t+.5,.6,'triangle',.12)}
+function ok4(o,t){for(let k=0;k<6;k++)tone(o,600+k*150,t+k*.045,.12,'square',.08);tone(o,1567.98,t+.3,.8,'triangle',.18);tone(o,2093,t+.3,.8,'sine',.1)}
+function ok(){if(muted)return;const o=out(),t=ac.currentTime;pickV([ok1,ok2,ok3,ok4])(o,t)}
+function no1(o,t){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(o);[[392,370],[370,349],[349,330],[330,247]].forEach(([a,b],k)=>tone(lp,a,t+k*.28,k===3?.9:.26,'sawtooth',.22,b))}
+function no2(o,t){tone(o,140,t,.7,'sawtooth',.25,90);tone(o,147,t,.7,'square',.12,95)}
+function no3(o,t){tone(o,600,t,.9,'sine',.25,120);tone(o,300,t+.1,.8,'triangle',.12,80)}
+function no(){if(muted)return;const o=out(),t=ac.currentTime;pickV([no1,no2,no3])(o,t)}
+function open1(o,t){noise(o,t,.35,.12,1200);[262,330,392,523].forEach((f,k)=>tone(o,f,t+.05+k*.07,.3,'triangle',.12))}
+function open2(o,t){for(let k=0;k<10;k++)noise(o,t+k*.045,.05,.06+k*.012,900);tone(o,98,t+.48,.5,'sine',.35);noise(o,t+.48,.4,.16,3000)}
+function open3(o,t){tone(o,300,t,.45,'sine',.18,1200);tone(o,600,t+.08,.4,'sine',.08,1800);tone(o,1500,t+.42,.25,'triangle',.08)}
+function open4(o,t){[[659,0],[784,.12],[988,.24]].forEach(([f,d])=>tone(o,f,t+d,.35,'square',.07));tone(o,1319,t+.36,.5,'sine',.15)}
+function qopen(){if(muted)return;const o=out(),t=ac.currentTime;pickV([open1,open2,open3,open4])(o,t)}
+function tick(){if(muted)return;const o=out(),t=ac.currentTime;tone(o,1200,t,.05,'square',.06);tone(o,800,t,.04,'sine',.05)}
+function tout(){if(muted)return;const o=out(),t=ac.currentTime;[0,.22,.44].forEach(d=>{tone(o,880,t+d,.16,'square',.12);tone(o,440,t+d,.16,'square',.08)});tone(o,220,t+.7,.8,'sawtooth',.18,110)}
 function win(){if(muted)return;const W=window.SJ_WIN_SOUND;if(W){try{const a=new Audio(W);a.play();return}catch(e){}}
  const o=out(),t=ac.currentTime;for(let k=0;k<16;k++)noise(o,t+k*.05,.06,.15+k*.012,1500);
  const m=[[392,0],[392,.15],[392,.3],[523.25,.45],[659.25,.75],[783.99,1.0],[1046.5,1.3]];m.forEach(([f,d])=>{tone(o,f,t+.8+d,.5,'square',.11);tone(o,f/2,t+.8+d,.5,'triangle',.12)});
@@ -1203,7 +1233,7 @@ function win(){if(muted)return;const W=window.SJ_WIN_SOUND;if(W){try{const a=new
 function setMute(m){muted=m;store.set('sj_mute',m);$('sndB').textContent=m?'🔇':'🔊'}
 $('sndB').onclick=()=>{setMute(!muted);if(!muted){ctx();ok()}};setMute(muted);
 document.addEventListener('pointerdown',()=>{try{ctx()}catch(e){}},{once:true});
-return{ok:()=>{try{ok()}catch(e){}},no:()=>{try{no()}catch(e){}},win:()=>{try{win()}catch(e){}}}})();
+return{open:()=>{try{qopen()}catch(e){}},tick:()=>{try{tick()}catch(e){}},tout:()=>{try{tout()}catch(e){}},ok:()=>{try{ok()}catch(e){}},no:()=>{try{no()}catch(e){}},win:()=>{try{win()}catch(e){}}}})();
 $('award').onclick=e=>{
   const b=e.target.closest('button');if(!b||!cur)return;
   const i=+b.dataset.i;
