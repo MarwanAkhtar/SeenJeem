@@ -904,7 +904,7 @@ const HCAT='حروف عامة',LCAT='حروف';
 const LETTERS='أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
 const HQ={};
 const addHQ=(L,o)=>{if(LETTERS.includes(L))(HQ[L]=HQ[L]||[]).push(o)};
-(byName(HCAT)||{q:[]}).q.forEach((x,i)=>{const m=x.q.match(/^يبدأ بحرف «(.)»\s*:\s*(.*)$/);if(m)addHQ(m[1],{key:HCAT,i,l:x.l,clue:m[2],a:x.a})});
+(byName(HCAT)||{q:[]}).q.forEach((x,i)=>{if(!(x.l>0))return;const m=x.q.match(/^يبدأ بحرف «(.)»\s*:\s*(.*)$/);if(m)addHQ(m[1],{key:HCAT,i,l:x.l,clue:m[2],a:x.a})});
 (window.SJ_LETTERS||'').trim().split('\n').forEach((ln,i)=>{const p=ln.split('|');if(p.length>=4&&p[2].trim())addHQ(p[0].trim(),{key:LCAT,i,l:+p[1]||2,clue:p[2].trim(),a:p[3].trim()})});
 CATS.unshift({n:LCAT,hex:true,cc:'#d98b5c',w:false,q:[]});
 const hexLeft=()=>LETTERS.reduce((a,L)=>a+(HQ[L]||[]).filter(o=>!(used[o.key]||[]).includes(o.i)).length,0);
@@ -980,10 +980,12 @@ $('home').onclick=toIntro;$('toIntro').onclick=toIntro;
 
 /* ---- الإعداد ---- */
 const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return c.q.filter((x,i)=>x.l>0&&!u.has(i)).length};
+const leftG=c=>{if(c.hex)return Math.floor(hexLeft()/25);const u=new Set(used[c.n]||[]),n=[0,0,0,0];c.q.forEach((x,i)=>{if(x.l>0&&!u.has(i))n[x.l]++});return Math.floor(Math.min(n[1],n[2],n[3])/2)};
+const gTxt=g=>g===0?'خلصت':g===1?'لعبة وحدة':g===2?'لعبتين':g<=10?g+' ألعاب':g+' لعبة';
 let firstPick=true;
 function renderPick(){
   let i=0;
-  const tileHTML=c=>{const k=pick.indexOf(c.n);return `<button class="pk" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small>${c.hex?hexLeft():leftQ(c)}</small>${infoI(c.n)}</button>`};
+  const tileHTML=c=>{const k=pick.indexOf(c.n);return `<button class="pk" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small title="كم لعبة باقية بدون تكرار">${gTxt(leftG(c))}</small>${infoI(c.n)}</button>`};
   $('pk1').innerHTML=FAV.map(byName).filter(Boolean).map(tileHTML).join('');
   $('pk2').innerHTML=CATS.filter(c=>!FAV.includes(c.n)).map(tileHTML).join('');
   firstPick=false;
