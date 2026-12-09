@@ -834,7 +834,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=13"></script>
+<script src="questions.js?v=14"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=6"></script>
 <script src="teams.js?v=5"></script>
@@ -1003,7 +1003,7 @@ function choose(c,level){
   const pool=c.q.map((x,i)=>x.l===level?i:-1).filter(i=>i>=0),u=new Set(used[c.n]||[]);
   let av=pool.filter(i=>!u.has(i));
   if(av.length<2){pool.forEach(i=>u.delete(i));used[c.n]=[...u];av=pool.slice()}
-  return av.sort(()=>Math.random()-.5).slice(0,2);
+  const r=av.sort(()=>Math.random()-.5).slice(0,2);r.forEach(i=>u.add(i));used[c.n]=[...u];return r;
 }
 let boardIntro=false;
 $('start').onclick=()=>{
