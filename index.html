@@ -834,9 +834,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=12"></script>
+<script src="questions.js?v=13"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=5"></script>
+<script src="art.js?v=6"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script>
@@ -891,7 +891,11 @@ const DESC={
 'الخليج والسعودية':'معلومات عن دول الخليج والسعودية.',
 'عملات':'عملات دول العالم.',
 'ماركات وشركات':'شعارات وماركات وشركات مشهورة.',
-'رتّب الحروف':'نعطيكم حروف ملخبطة، ورتبوها عشان تطلع كلمة.'};
+'رتّب الحروف':'نعطيكم حروف ملخبطة، ورتبوها عشان تطلع كلمة.',
+'أفلام وسينما':'أفلام هوليوود والعربية وممثلين ومخرجين.',
+'كرتون وأنمي':'كرتون سبيستون والأنمي الياباني وديزني.',
+'ألعاب فيديو':'ألعاب البلايستيشن والجوال والكمبيوتر.',
+'صح ولا خطأ':'نقول لكم معلومة، وأنتم تقررون: صح ولا خطأ؟'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{}),pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
 
