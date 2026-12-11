@@ -834,7 +834,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=14"></script>
+<script src="questions.js?v=15"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=6"></script>
 <script src="teams.js?v=5"></script>
@@ -1145,6 +1145,7 @@ function showPic(im,q,c){
 function openQ(ci,x,btn){
   const cat=S.cats[ci],cell=cat.cells[x],c=byName(cat.n);
   if(c.hex)return openHexCell(ci,x,btn);
+  if(!(c.q[cell.qi]&&c.q[cell.qi].l>0)){const r=choose(c,VALS.indexOf(cell.v)+1);if(r.length){cell.qi=r[0];save()}}
   const q=c.q[cell.qi];cur={ci,x};
   $('hexpick').classList.add('hide');qMode(true);
   const u=new Set(used[c.n]||[]);u.add(cell.qi);used[c.n]=[...u];store.set('sj2_used',used);
