@@ -605,6 +605,8 @@ body.ingame .ov{padding-top:96px}
 .rebus{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,26px);flex-wrap:wrap;width:100%;padding:clamp(16px,4vw,34px) 8px;border-radius:18px;background:linear-gradient(160deg,#ff6a3d,#ffa25c)}
 .rbx{display:grid;place-items:center;font-size:clamp(64px,12vw,120px);line-height:1;width:1.35em;height:1.35em;background:rgba(255,255,255,.9);border-radius:24%;box-shadow:0 8px 0 rgba(120,40,10,.35),0 14px 30px rgba(0,0,0,.25);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .rbx svg{width:.95em;height:.95em}
+.rbx.ph{overflow:hidden;padding:0}.rbx.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rebus.n3 .rbx{font-size:clamp(52px,9vw,96px)}.rebus.n4 .rbx{font-size:clamp(44px,7vw,80px)}.rebus.n4{gap:clamp(6px,1.6vw,14px)}
 .rbp{font-family:var(--disp);font-size:clamp(40px,7vw,72px);color:#fff;text-shadow:0 4px 0 rgba(120,40,10,.45)}
 .img:has(.rebus){width:min(640px,94%);padding:0;background:none;box-shadow:none}
 .hintB{margin:6px auto 0;display:block;font-family:var(--disp);font-size:18px;padding:8px 22px;border-radius:99px;border:0;background:#ffe08a;color:#3a1f12;cursor:pointer;box-shadow:0 5px 0 #c9a443}
@@ -834,11 +836,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=16"></script>
+<script src="questions.js?v=17"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=6"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
+<script src="rebuspics.js?v=1"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -887,14 +890,11 @@ const DESC={
 'شعر وأدب':'شعراء وأبيات وكتب مشهورة.',
 'تقنية وإنترنت':'جوالات وشركات تقنية وإنترنت.',
 'اختراعات':'مين اخترع إيش ومتى.',
-'الخليج والسعودية':'معلومات عن دول الخليج والسعودية.',
-'عملات':'عملات دول العالم.',
 'ماركات وشركات':'شعارات وماركات وشركات مشهورة.',
 'رتّب الحروف':'نعطيكم حروف ملخبطة، ورتبوها عشان تطلع كلمة.',
 'أفلام وسينما':'أفلام هوليوود والعربية وممثلين ومخرجين.',
 'كرتون وأنمي':'كرتون سبيستون والأنمي الياباني وديزني.',
 'ألعاب فيديو':'ألعاب البلايستيشن والجوال والكمبيوتر.',
-'صح ولا خطأ':'نقول لكم معلومة، وأنتم تقررون: صح ولا خطأ؟',
 'الكلاسيكو':'برشلونة وريال مدريد: اللاعبين والمدربين والبطولات وأشهر مباريات الكلاسيكو.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{}),pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
@@ -1146,7 +1146,7 @@ function openQ(ci,x,btn){
   const cat=S.cats[ci],cell=cat.cells[x],c=byName(cat.n);
   if(c.hex)return openHexCell(ci,x,btn);
   if(!(c.q[cell.qi]&&c.q[cell.qi].l>0)){const r=choose(c,VALS.indexOf(cell.v)+1);if(r.length){cell.qi=r[0];save()}}
-  const q=c.q[cell.qi];cur={ci,x};
+  const q=c.q[cell.qi];cur={ci,x,q};
   $('hexpick').classList.add('hide');qMode(true);
   const u=new Set(used[c.n]||[]);u.add(cell.qi);used[c.n]=[...u];store.set('sj2_used',used);
   $('qCat').textContent=c.n;$('qPts').textContent=cell.v;
@@ -1154,7 +1154,7 @@ function openQ(ci,x,btn){
   im.classList.remove('pi');
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
-  else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide')}
+  else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide');rebusPhotos(im)}
   else if(kind==='city'){const tok={};cur.pt=tok;im.innerHTML=`<div class="pic part">${art(c)}</div>`;im.classList.remove('hide');im.classList.add('pi');wikiImg([q.img.slice(5)]).then(u=>{if(!u||!cur||cur.pt!==tok)return;const g=new Image();g.onload=()=>{if(!cur||cur.pt!==tok)return;im.innerHTML=`<figure class="pic pph"><img src="${u}" alt=""></figure>`;fit(im)};g.src=u})}
   else if(!c.w&&c.n!=='رتّب الحروف'){showPic(im,q,c)}
   else{im.innerHTML='';im.classList.add('hide')}
@@ -1162,13 +1162,21 @@ function openQ(ci,x,btn){
     $('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها!';$('word').textContent=q.q;$('word').classList.add('hide');
     $('showWord').textContent='اعرض الكلمة (للشارح بس)';$('wordBox').classList.remove('hide');$('reveal').classList.add('hide');$('who').textContent='عرفوها؟';
   }else{
-    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintT').classList.add('hide');$('hintT').textContent=rb?q.q:'';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
+    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح';HINT=0;$('hintT').classList.add('hide');$('hintT').textContent='';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
   cur.a=q.a;SFX.open();prepOv(btn);fit(im);$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
 }
 const BOARD_SVG='<svg viewBox="0 0 120 90" width="1em" height="1em" aria-hidden="true"><rect x="4" y="6" width="112" height="70" rx="4" fill="#fff" stroke="#9aa4b1" stroke-width="5"/><circle cx="16" cy="18" r="3.5" fill="#e53935"/><circle cx="16" cy="28" r="3.5" fill="#43a047"/><circle cx="16" cy="38" r="3.5" fill="#1e88e5"/><rect x="20" y="78" width="80" height="6" rx="2" fill="#cfd5dc"/><rect x="30" y="74" width="16" height="5" rx="2" fill="#e53935"/><rect x="56" y="74" width="16" height="5" rx="2" fill="#1e88e5"/></svg>';
-function rebusHTML(code){return '<div class="rebus">'+code.split('+').map(t=>`<span class="rbx">${t==='@board'?BOARD_SVG:esc(t)}</span>`).join('<b class="rbp">+</b>')+'</div>'}
-$('hintB').onclick=()=>{$('hintT').classList.remove('hide');$('hintB').classList.add('hide')};
+function rebusHTML(code){const ps=code.split('+'),R=window.SJ_RBP||{};return `<div class="rebus n${ps.length}">`+ps.map(t=>{const w=R[t.replace(/\uFE0F/g,'')];return `<span class="rbx"${w?` data-w="${esc(w)}"`:''}>${t==='@board'?BOARD_SVG:esc(t)}</span>`}).join('<b class="rbp">+</b>')+'</div>'}
+function rebusPhotos(root){root.querySelectorAll('.rbx[data-w]').forEach(async el=>{const u=await wikiImg([el.dataset.w]);if(!u||!el.isConnected)return;const im=new Image();im.alt='';im.onload=()=>{if(el.isConnected){el.textContent='';el.appendChild(im);el.classList.add('ph')}};im.src=u})}
+function rebusHint1(a){const m=a.match(/\(([^)]*)\)/),s=m?m[1]:a,parts=m?s.split('+').length:s.trim().split(/\s+/).length;
+  const en=/[A-Za-z]/.test(s),ar=/[\u0600-\u06FF]/.test(s),lang=en&&ar?'عربي + إنجليزي':en?'إنجليزي':'عربي';
+  const n=['','كلمة وحدة','كلمتين','3 كلمات','4 كلمات','5 كلمات'][parts]||parts+' كلمات';return lang+' • '+n}
+let HINT=0;
+$('hintB').onclick=()=>{const q=cur&&cur.q;if(!q)return;HINT++;
+  const t=$('hintT');t.classList.remove('hide');
+  if(HINT===1){t.textContent='💡 '+rebusHint1(q.a);$('hintB').textContent='💡 تلميح ثاني'}
+  else{t.textContent='💡 '+rebusHint1(q.a)+'  —  💡 نوعه: '+q.q;$('hintB').classList.add('hide')}};
 function qMode(on){$('hintB').classList.add('hide');$('hintT').classList.add('hide');for(const id of ['time','reveal','qA','who','award'])$(id).classList.toggle('hide',!on);$('qt').classList.remove('hide')}
 function openHexCell(ci,x,btn){
   const cell=S.cats[ci].cells[x];cur={ci,x,hexPick:true};
