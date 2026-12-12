@@ -606,7 +606,7 @@ body.ingame .ov{padding-top:96px}
 .rbx{display:grid;place-items:center;font-size:clamp(64px,12vw,120px);line-height:1;width:1.35em;height:1.35em;background:rgba(255,255,255,.9);border-radius:24%;box-shadow:0 8px 0 rgba(120,40,10,.35),0 14px 30px rgba(0,0,0,.25);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .rbx svg{width:.95em;height:.95em}
 .rbx.ph{overflow:hidden;padding:0}.rbx.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.rebus.n3 .rbx{font-size:clamp(52px,9vw,96px)}.rebus.n4 .rbx{font-size:clamp(44px,7vw,80px)}.rebus.n4{gap:clamp(6px,1.6vw,14px)}
+.rbx{color:#5a2a14;font-weight:900}.rebus.n3{gap:clamp(6px,1.4vw,14px);flex-wrap:nowrap}.rebus.n3 .rbx{font-size:clamp(46px,6.2vw,86px)}.rebus.n4{gap:clamp(4px,1vw,10px);flex-wrap:nowrap}.rebus.n4 .rbx{font-size:clamp(36px,4.6vw,66px)}.rebus.n3 .rbp{font-size:clamp(28px,3.6vw,48px)}.rebus.n4 .rbp{font-size:clamp(22px,3vw,40px)}
 .rbp{font-family:var(--disp);font-size:clamp(40px,7vw,72px);color:#fff;text-shadow:0 4px 0 rgba(120,40,10,.45)}
 .img:has(.rebus){width:min(640px,94%);padding:0;background:none;box-shadow:none}
 .hintB{margin:6px auto 0;display:block;font-family:var(--disp);font-size:18px;padding:8px 22px;border-radius:99px;border:0;background:#ffe08a;color:#3a1f12;cursor:pointer;box-shadow:0 5px 0 #c9a443}
@@ -836,12 +836,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=19"></script>
+<script src="questions.js?v=20"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=7"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
-<script src="rebuspics.js?v=1"></script>
+<script src="rebuspics.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1316,6 +1316,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeQ()});
 toIntro();
 }
 </script>
-<script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=6';document.head.append(m)},300))</script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=7';document.head.append(m)},300))</script>
 </body>
 </html>
