@@ -707,6 +707,7 @@ body.ingame .ov{padding-top:96px}
 .qc.hasImg .pemo{font-size:clamp(90px,22svh,190px)}
 .pflag img{width:min(300px,80%)}
 .img img{max-height:calc(100svh - 360px);object-fit:contain}
+.img img.club{width:auto;max-width:100%;height:clamp(170px,calc(100svh - 380px),320px);border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
 @media(max-width:859px){.img.pi,.img{width:100%}.pic{min-height:150px}.pph img,.part .art,.img svg.cmap{height:clamp(140px,28svh,240px)}.aw{flex-wrap:wrap}}
 
 /* ===== خلفية حيوية (هادية بس فيها حركة) ===== */
@@ -836,9 +837,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=25"></script>
+<script src="questions.js?v=26"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=8"></script>
+<script src="art.js?v=9"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -898,6 +899,7 @@ const DESC={
 'الكلاسيكو':'برشلونة وريال مدريد: اللاعبين والمدربين والبطولات وأشهر مباريات الكلاسيكو.',
 'سيارات':'شركات السيارات وشعاراتها وموديلاتها ومن أي دولة، ومعلومات عن عالم السيارات.',
 'مسلسلات':'مسلسلات عالمية وعربية وخليجية: الشخصيات والممثلين والأحداث.',
+'شعارات الأندية':'نعرض لك شعار نادي (والاسم مخفي)، وش اسم النادي؟',
 'وش الرابط؟':'ثلاث أو أربع أشياء، وش الشي اللي يجمعهم؟',
 'مين الدخيل؟':'أربع أشياء، واحد منهم مو منهم. مين هو وليش؟',
 'خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
@@ -1161,6 +1163,7 @@ function openQ(ci,x,btn){
   const im=$('qImg'),[kind,code]=q.img.split(':');
   im.classList.remove('pi');
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
+  else if(kind==='club'){im.innerHTML=`<img class="club" src="clubs/${code}.webp" alt="شعار">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
   else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide');rebusPhotos(im)}
   else if(kind==='city'){const tok={};cur.pt=tok;im.innerHTML=`<div class="pic part">${art(c)}</div>`;im.classList.remove('hide');im.classList.add('pi');wikiImg([q.img.slice(5)]).then(u=>{if(!u||!cur||cur.pt!==tok)return;const g=new Image();g.onload=()=>{if(!cur||cur.pt!==tok)return;im.innerHTML=`<figure class="pic pph"><img src="${u}" alt=""></figure>`;fit(im)};g.src=u})}
