@@ -836,7 +836,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=20"></script>
+<script src="questions.js?v=22"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=7"></script>
 <script src="teams.js?v=5"></script>
@@ -1009,7 +1009,7 @@ $('resetUsed').onclick=()=>{used={};store.set('sj2_used',used);renderPick()};
 function choose(c,level){
   const pool=c.q.map((x,i)=>x.l===level?i:-1).filter(i=>i>=0),u=new Set(used[c.n]||[]);
   let av=pool.filter(i=>!u.has(i));
-  if(av.length<2){pool.forEach(i=>u.delete(i));used[c.n]=[...u];av=pool.slice()}
+  if(av.length<2){const ps=new Set(pool),ord=(used[c.n]||[]).filter(i=>ps.has(i)),recent=new Set(ord.slice(-Math.ceil(pool.length/2)));pool.forEach(i=>u.delete(i));used[c.n]=[...u];av=pool.filter(i=>!recent.has(i));if(av.length<2)av=pool.slice()}
   const r=av.sort(()=>Math.random()-.5).slice(0,2);r.forEach(i=>u.add(i));used[c.n]=[...u];return r;
 }
 let boardIntro=false;
