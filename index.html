@@ -836,9 +836,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=24"></script>
+<script src="questions.js?v=25"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=7"></script>
+<script src="art.js?v=8"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -898,8 +898,8 @@ const DESC={
 'الكلاسيكو':'برشلونة وريال مدريد: اللاعبين والمدربين والبطولات وأشهر مباريات الكلاسيكو.',
 'سيارات':'شركات السيارات وشعاراتها وموديلاتها ومن أي دولة، ومعلومات عن عالم السيارات.',
 'مسلسلات':'مسلسلات عالمية وعربية وخليجية: الشخصيات والممثلين والأحداث.',
-'اختصارات':'وش يعني الاختصار؟ منظمات وتقنية وشات ورياضة.',
-'مين أكبر؟':'مقارنة بين شيئين: أيهما أكبر أو أقدم أو أكثر سكان أو أطول.',
+'وش الرابط؟':'ثلاث أو أربع أشياء، وش الشي اللي يجمعهم؟',
+'مين الدخيل؟':'أربع أشياء، واحد منهم مو منهم. مين هو وليش؟',
 'خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{}),pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
