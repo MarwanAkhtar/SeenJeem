@@ -836,7 +836,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=23"></script>
+<script src="questions.js?v=24"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=7"></script>
 <script src="teams.js?v=5"></script>
@@ -1006,11 +1006,14 @@ for(const id of ['pk1','pk2'])$(id).onclick=e=>{
 };
 $('rnd').onclick=()=>{const rest=CATS.map(c=>c.n).filter(n=>!pick.includes(n)).sort(()=>Math.random()-.5);while(pick.length<6&&rest.length)pick.push(rest.pop());firstPick=true;renderPick()};
 $('resetUsed').onclick=()=>{used={};store.set('sj2_used',used);renderPick()};
+// أعلام: current countries first, then regions/organisations, then old flags
+function flagTier(x){const m=/^flag:(.+)$/.exec(x.img||'');if(!m)return 1;if(x.q.includes('قديم'))return 2;const c=m[1];return(/^[a-z]{2}$/.test(c)&&!['eu','un','aq'].includes(c))||/^gb-/.test(c)?0:1}
 function choose(c,level){
   const pool=c.q.map((x,i)=>x.l===level?i:-1).filter(i=>i>=0),u=new Set(used[c.n]||[]);
   let av=pool.filter(i=>!u.has(i));
   if(av.length<2){const ps=new Set(pool),ord=(used[c.n]||[]).filter(i=>ps.has(i)),recent=new Set(ord.slice(-Math.ceil(pool.length/2)));pool.forEach(i=>u.delete(i));used[c.n]=[...u];av=pool.filter(i=>!recent.has(i));if(av.length<2)av=pool.slice()}
-  const r=av.sort(()=>Math.random()-.5).slice(0,2);r.forEach(i=>u.add(i));used[c.n]=[...u];return r;
+  av.sort(()=>Math.random()-.5);if(c.n==='أعلام'){const t=i=>flagTier(c.q[i]);av.sort((x,y)=>t(x)-t(y))}
+  const r=av.slice(0,2);r.forEach(i=>u.add(i));used[c.n]=[...u];return r;
 }
 let boardIntro=false;
 $('start').onclick=()=>{
