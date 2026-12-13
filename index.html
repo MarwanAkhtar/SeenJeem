@@ -840,9 +840,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=31"></script>
+<script src="questions.js?v=32"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=13"></script>
+<script src="art.js?v=14"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -908,7 +908,7 @@ const DESC={
 'معالم العالم':'نعرض لكم صورة معلم مشهور، وش اسمه؟',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
-'خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
+'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['معالم العالم'];store.set('sj2_used',used);store.set('sj_mig_lm',1)}
 let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
@@ -1142,7 +1142,7 @@ async function wikiImg(ts){for(const t of ts){if(!t)continue;if(t in WIMG){if(WI
     const j=await r.json(),o=j.originalimage,th=j.thumbnail&&j.thumbnail.source;
     const u=o&&o.width<=1100?o.source:(th?th.replace(/\/\d+px-/,'/640px-'):'');WIMG[t]=u;store.set('sj_wimg',WIMG);if(u)return u}catch(e){}}return ''}
 function picFor(q,c){
-  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','اذكر 3'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
+  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','اذكر 3','وين لعبوا مع بعض؟','مزاد كروي','كأس العالم 2026'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
   const inA=k=>an.includes(k);let wt=null,ix=1e9;
   if(c.n==='The Office'){const noActor=/ممثل|ممثلة|أدى|أدت|أداها|يلعبها|تلعبها|لعب دور|لعبها/.test(q.q);
     for(const[ks,a,b]of d.o)for(const[re,k]of ks){const m=qt.match(re);if(m&&!inA(k)&&m.index<ix){ix=m.index;wt=noActor?[a]:[a,b]}}}
@@ -1171,6 +1171,8 @@ function openQ(ci,x,btn){
   im.classList.remove('pi');
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
   else if(kind==='lm'){im.innerHTML=`<figure class="pic pph"><img src="lm/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
+  else if(kind==='pl'){im.innerHTML=`<figure class="pic pph"><img src="pl/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
+  else if(kind==='logo'){im.innerHTML=`<img class="club" src="logos/${code}.svg" alt="شعار">`;im.classList.remove('hide')}
   else if(kind==='club'){im.innerHTML=`<img class="club" src="clubs/${code}.webp" alt="شعار">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
   else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide');rebusPhotos(im)}
