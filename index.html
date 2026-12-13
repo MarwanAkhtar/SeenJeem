@@ -667,6 +667,7 @@ body.ingame .ov{padding-top:96px}
 .part .art{width:100%;height:280px;border-radius:0;box-shadow:none;animation:none}
 .part .art svg{width:100%;height:100%}
 .pph{margin:0;background:#1d0b08}
+.yt{position:relative;margin:0;background:#000 !important;aspect-ratio:16/9;overflow:hidden;border-radius:18px;width:100%}.ytw{position:absolute;inset:0;overflow:hidden}.ytw iframe{position:absolute;left:0;top:-70px;width:100%;height:calc(100% + 140px);border:0;pointer-events:none}.ytc{position:absolute;inset:0;z-index:2}.ytr{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-weight:800;font-size:20px;padding:12px 22px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}.ytr.hide{display:none}
 .pph img{width:100%;height:320px;object-fit:contain;border-radius:0;box-shadow:none;display:block}
 /* عمودين لما فيه صورة */
 @media(min-width:860px){
@@ -840,9 +841,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=34"></script>
+<script src="questions.js?v=35"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=14"></script>
+<script src="art.js?v=15"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -908,7 +909,7 @@ const DESC={
 'معالم العالم':'صورة معلم مشهور، وأنتم تقولون في أي دولة.',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
-'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
+'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن المسلسل أو الفيلم':'يشتغل مقطع 10 ثواني من فيلم أو مسلسل، وأنتم تقولون اسمه.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['معالم العالم'];store.set('sj2_used',used);store.set('sj_mig_lm',1)}
 let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
@@ -1173,6 +1174,7 @@ function openQ(ci,x,btn){
   else if(kind==='lm'){im.innerHTML=`<figure class="pic pph"><img src="lm/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='pl'){im.innerHTML=`<figure class="pic pph"><img src="pl/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='logo'){im.innerHTML=`<img class="club" src="logos/${code}.svg" alt="شعار">`;im.classList.remove('hide')}
+  else if(kind==='yt'){im.innerHTML=ytHTML(code);im.classList.remove('hide');im.classList.add('pi');ytStart(im,code)}
   else if(kind==='club'){im.innerHTML=`<img class="club" src="clubs/${code}.webp" alt="شعار">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
   else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide');rebusPhotos(im)}
@@ -1237,7 +1239,14 @@ const TPRE=[5,10,15,20,30,45,60,90];
 function paintPre(){$('tPre').innerHTML='⏱ '+TPRE.map(v=>`<button type="button" data-s="${v}" class="${S&&S.secs==v?'on':''}">${v}</button>`).join('')}
 $('tPre').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;S.secs=+b.dataset.s;store.set('sj_secs',S.secs);save();left=S.secs;startT();paintPre()};
 $('reveal').onclick=()=>{if(!cur)return;stopT();paint();const qa=$('qA');qa.textContent=cur.a;qa.classList.toggle('long',cur.a.length>70);qa.classList.remove('show');void qa.offsetWidth;qa.classList.add('show')};
-function closeQ(){
+function ytHTML(code){return `<figure class="pic yt"><div class="ytw"></div><div class="ytc"></div><button class="ytr" type="button">▶ شغّل المقطع</button></figure>`}
+let ytTO=null;
+function ytStop(){clearTimeout(ytTO);document.querySelectorAll('.ytw').forEach(w=>w.innerHTML='')}
+function ytStart(im,code){ytStop();const [id,st]=code.split('@'),s=+st||0,w=im.querySelector('.ytw'),r=im.querySelector('.ytr');
+  const play=()=>{ytStop();r.classList.add('hide');w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${s}&end=${s+10}&autoplay=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="مقطع"></iframe>`;
+    w.querySelector('iframe').onload=()=>{clearTimeout(ytTO);ytTO=setTimeout(()=>{w.innerHTML='';r.textContent='↻ عيد المقطع';r.classList.remove('hide')},12500)}};
+  r.onclick=play;play()}
+function closeQ(){ytStop();
   stopT();const ov=$('ov');cur=null;
   if(ov.classList.contains('hide'))return;
   if(RM){ov.classList.add('hide');return}
