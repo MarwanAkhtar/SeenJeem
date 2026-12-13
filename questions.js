@@ -11304,6 +11304,48 @@ window.SJ_BANK=[
 3|وش اسم هالفيلم أو المسلسل؟|المغادرون (The Departed)|yt:a4L2QEz2Mdw@20
 3|وش اسم هالفيلم أو المسلسل؟|ديكستر (Dexter)|yt:XgKcHwvXkC8@15
 3|وش اسم هالفيلم أو المسلسل؟|ميمنتو (Memento)|yt:AJp6FMKSQF4@20
+1|وش اسم هالفيلم أو المسلسل؟|ملكة الثلج (Frozen)|yt:p3nHmI1jPkg@20
+1|وش اسم هالفيلم أو المسلسل؟|البحث عن نيمو (Finding Nemo)|yt:Xi3xJqvvJB4@20
+1|وش اسم هالفيلم أو المسلسل؟|توب غن: مافريك (Top Gun: Maverick)|yt:qSqVVswa420@20
+1|وش اسم هالفيلم أو المسلسل؟|جون ويك (John Wick)|yt:RRUdo1bcrhU@20
+1|وش اسم هالفيلم أو المسلسل؟|عائلة سيمبسون (The Simpsons)|yt:HVDieI6Dp2s@20
+1|وش اسم هالفيلم أو المسلسل؟|الرجل الحديدي (Iron Man)|yt:8hYlB38asDY@20
+1|وش اسم هالفيلم أو المسلسل؟|حرب النجوم (Star Wars)|yt:sGbxmsDFVnE@20
+1|وش اسم هالفيلم أو المسلسل؟|أنا الحقير (Despicable Me)|yt:tikthjwNUBw@20
+1|وش اسم هالفيلم أو المسلسل؟|العصر الجليدي (Ice Age)|yt:wjdqn9r4thg@20
+1|وش اسم هالفيلم أو المسلسل؟|باربي (Barbie)|yt:UzKnnUoUuYE@20
+1|وش اسم هالفيلم أو المسلسل؟|النمر الأسود (Black Panther)|yt:xjDjIWPwcPU@20
+1|وش اسم هالفيلم أو المسلسل؟|سيارات (Cars)|yt:SbXIj2T-_uk@20
+1|وش اسم هالفيلم أو المسلسل؟|فوق (Up)|yt:ORFWdXl_zJ4@20
+1|وش اسم هالفيلم أو المسلسل؟|المتحولون (Transformers)|yt:HKi0xnV4ZjM@20
+2|وش اسم هالفيلم أو المسلسل؟|سيد الخواتم (The Lord of the Rings)|yt:SXpTDVcO0dI@20
+2|وش اسم هالفيلم أو المسلسل؟|الفك المفترس (Jaws)|yt:8X99Zk2C_pM@20
+2|وش اسم هالفيلم أو المسلسل؟|المدمر 2 (Terminator 2)|yt:CRRlbK5w8AE@20
+2|وش اسم هالفيلم أو المسلسل؟|ماد ماكس (Mad Max: Fury Road)|yt:hEJnMQG9ev8@20
+2|وش اسم هالفيلم أو المسلسل؟|كثيب (Dune)|yt:2zoe0RlNEak@20
+2|وش اسم هالفيلم أو المسلسل؟|إنقاذ الجندي رايان (Saving Private Ryan)|yt:2BJU8RcARVI@20
+2|وش اسم هالفيلم أو المسلسل؟|الموتى السائرون (The Walking Dead)|yt:rVx-yeYgDTo@20
+2|وش اسم هالفيلم أو المسلسل؟|لوبين (Lupin)|yt:D-nZrTZxDeg@20
+2|وش اسم هالفيلم أو المسلسل؟|الفايكنغ (Vikings)|yt:7rcozIVtujw@20
+2|وش اسم هالفيلم أو المسلسل؟|ذا ويتشر (The Witcher)|yt:LPdG2oijki0@20
+2|وش اسم هالفيلم أو المسلسل؟|سوتس (Suits)|yt:kI00xwxE0oI@20
+2|وش اسم هالفيلم أو المسلسل؟|لوست (Lost)|yt:KTu8iDynwNc@20
+2|وش اسم هالفيلم أو المسلسل؟|ذا بويز (The Boys)|yt:ivor4JVWltM@20
+2|وش اسم هالفيلم أو المسلسل؟|إي تي (E.T.)|yt:DSx8Jobx-Gs@20
+3|وش اسم هالفيلم أو المسلسل؟|لا بلد للعجائز (No Country for Old Men)|yt:38A__WT3-o0@20
+3|وش اسم هالفيلم أو المسلسل؟|ذا بريستيج (The Prestige)|yt:0GBwF5siz0Q@20
+3|وش اسم هالفيلم أو المسلسل؟|جزيرة شاتر (Shutter Island)|yt:W2x4X0RmpHQ@20
+3|وش اسم هالفيلم أو المسلسل؟|فتاة مفقودة (Gone Girl)|yt:Ym3LB0lOJ0o@20
+3|وش اسم هالفيلم أو المسلسل؟|السجناء (Prisoners)|yt:bpXfcTF6iVk@20
+3|وش اسم هالفيلم أو المسلسل؟|الوصول (Arrival)|yt:tFMo3UJ4B4g@20
+3|وش اسم هالفيلم أو المسلسل؟|تشيرنوبل (Chernobyl)|yt:45RpC1nxMeo@20
+3|وش اسم هالفيلم أو المسلسل؟|ترو ديتكتيف (True Detective)|yt:O4qUtfEFn0Y@20
+3|وش اسم هالفيلم أو المسلسل؟|أوزارك (Ozark)|yt:-d7BqrRWSqQ@20
+3|وش اسم هالفيلم أو المسلسل؟|سيفيرانس (Severance)|yt:nMcKL24zI_w@20
+3|وش اسم هالفيلم أو المسلسل؟|أولد بوي (Oldboy)|yt:hBNBpNcuQHI@20
+3|وش اسم هالفيلم أو المسلسل؟|فارغو (Fargo)|yt:xricNWOb_bs@20
+3|وش اسم هالفيلم أو المسلسل؟|سيكون هناك دم (There Will Be Blood)|yt:FeSLPELpMeM@20
+3|وش اسم هالفيلم أو المسلسل؟|زودياك (Zodiac)|yt:6kULTyJec-s@20
 `},
 {n:'تشكيلات',i:'users-three',c:'#2f7d3b',q:`
 1|هالتشكيلة (جنسيات اللاعبين) لأي نادي؟|ريال مدريد|xi:4231/be;es,es,de,uy;fr,fr;br,gb-eng,ci;tr
