@@ -838,9 +838,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=29"></script>
+<script src="questions.js?v=30"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=11"></script>
+<script src="art.js?v=12"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -904,9 +904,9 @@ const DESC={
 'مين الدخيل؟':'أربع أشياء، واحد منهم مو منهم. مين هو وليش؟',
 'أرقام لعيبة':'وش رقم القميص اللي لبسه اللاعب؟ من أرقام النجوم المشهورة لأرقام ما يعرفها إلا الخبير.',
 'معالم العالم':'نعرض لكم صورة معلم مشهور، وش اسمه؟',
-'الاسم الحقيقي':'نعطيكم الاسم الحقيقي لنجم مشهور (مغني، لاعب، ممثل)، وش اسمه المعروف؟',
-'أسماء البلدان':'الأسماء القديمة للدول والمدن، وأسماء الدول بلغة أهلها.',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
+'رتّبها صح':'أربع أشياء ملخبطة، رتبوها صح (من الأكبر، من الأقدم...). لازم الترتيب كله صح.',
+'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
 'خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{}),pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
@@ -1140,7 +1140,7 @@ async function wikiImg(ts){for(const t of ts){if(!t)continue;if(t in WIMG){if(WI
     const j=await r.json(),o=j.originalimage,th=j.thumbnail&&j.thumbnail.source;
     const u=o&&o.width<=1100?o.source:(th?th.replace(/\/\d+px-/,'/640px-'):'');WIMG[t]=u;store.set('sj_wimg',WIMG);if(u)return u}catch(e){}}return ''}
 function picFor(q,c){
-  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','الاسم الحقيقي','مين قالها؟'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
+  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','رتّبها صح','اذكر 3'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
   const inA=k=>an.includes(k);let wt=null,ix=1e9;
   if(c.n==='The Office'){const noActor=/ممثل|ممثلة|أدى|أدت|أداها|يلعبها|تلعبها|لعب دور|لعبها/.test(q.q);
     for(const[ks,a,b]of d.o)for(const[re,k]of ks){const m=qt.match(re);if(m&&!inA(k)&&m.index<ix){ix=m.index;wt=noActor?[a]:[a,b]}}}
