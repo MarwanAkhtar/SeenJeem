@@ -667,7 +667,7 @@ body.ingame .ov{padding-top:96px}
 .part .art{width:100%;height:280px;border-radius:0;box-shadow:none;animation:none}
 .part .art svg{width:100%;height:100%}
 .pph{margin:0;background:#1d0b08}
-.yt{position:relative;margin:0;background:#000 !important;aspect-ratio:16/9;overflow:hidden;border-radius:18px;width:100%}.ytw{position:absolute;inset:0;overflow:hidden}.ytw iframe{position:absolute;left:0;top:-70px;width:100%;height:calc(100% + 140px);border:0;pointer-events:none}.ytc{position:absolute;inset:0;z-index:2}.ytr{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-weight:800;font-size:20px;padding:12px 22px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}.ytr.hide{display:none}
+.yt{position:relative;margin:0;background:#000 !important;aspect-ratio:16/9;overflow:hidden;border-radius:18px;width:100%}.ytw{position:absolute;inset:0;overflow:hidden}.ytw iframe{position:absolute;left:0;top:-70px;width:100%;height:calc(100% + 140px);border:0;pointer-events:none}.ytc{position:absolute;inset:0;z-index:2}.ytr{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-weight:800;font-size:20px;padding:12px 22px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}.ytr.hide,.yts.hide{display:none}.ytw{opacity:0;transition:opacity .3s}.yt.on .ytw{opacity:1}.ytm{position:absolute;inset:0;display:grid;place-items:center;color:#f3c66b;font-size:28px;font-weight:800;z-index:1;text-align:center;padding:10px}.yts{position:absolute;z-index:3;left:12px;bottom:12px;font:inherit;font-weight:800;font-size:16px;padding:8px 14px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}
 .pph img{width:100%;height:320px;object-fit:contain;border-radius:0;box-shadow:none;display:block}
 /* عمودين لما فيه صورة */
 @media(min-width:860px){
@@ -841,7 +841,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=37"></script>
+<script src="questions.js?v=38"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=15"></script>
 <script src="teams.js?v=5"></script>
@@ -1239,13 +1239,30 @@ const TPRE=[5,10,15,20,30,45,60,90];
 function paintPre(){$('tPre').innerHTML='⏱ '+TPRE.map(v=>`<button type="button" data-s="${v}" class="${S&&S.secs==v?'on':''}">${v}</button>`).join('')}
 $('tPre').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;S.secs=+b.dataset.s;store.set('sj_secs',S.secs);save();left=S.secs;startT();paintPre()};
 $('reveal').onclick=()=>{if(!cur)return;stopT();paint();const qa=$('qA');qa.textContent=cur.a;qa.classList.toggle('long',cur.a.length>70);qa.classList.remove('show');void qa.offsetWidth;qa.classList.add('show')};
-function ytHTML(code){return `<figure class="pic yt"><div class="ytw"></div><div class="ytc"></div><button class="ytr" type="button">▶ شغّل المقطع</button></figure>`}
-let ytTO=null;
-function ytStop(){clearTimeout(ytTO);document.querySelectorAll('.ytw').forEach(w=>w.innerHTML='')}
-function ytStart(im,code){ytStop();const [id,st]=code.split('@'),s=+st||0,w=im.querySelector('.ytw'),r=im.querySelector('.ytr');
-  const play=()=>{ytStop();r.classList.add('hide');w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?start=${s}&end=${s+10}&autoplay=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" title="مقطع"></iframe>`;
-    w.querySelector('iframe').onload=()=>{clearTimeout(ytTO);ytTO=setTimeout(()=>{w.innerHTML='';r.textContent='↻ عيد المقطع';r.classList.remove('hide')},12500)}};
-  r.onclick=play;play()}
+function ytHTML(code){return `<figure class="pic yt"><div class="ytw"></div><div class="ytc"></div><div class="ytm">⏳</div><button class="ytr hide" type="button">↻ عيد المقطع</button><button class="yts hide" type="button">🔊 شغّل الصوت</button></figure>`}
+let ytTO=null,ytP=null,ytApi=null;
+function ytLoad(){if(ytApi)return ytApi;ytApi=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytApi=null;rej()};document.head.appendChild(sc)});return ytApi}
+function ytStop(){clearTimeout(ytTO);try{ytP&&ytP.destroy()}catch(e){}ytP=null;document.querySelectorAll('.ytw').forEach(w=>w.innerHTML='')}
+function ytBad(){try{return JSON.parse(localStorage.getItem('sj_ytbad')||'[]')}catch(e){return[]}}
+function ytFail(id){const b=new Set(ytBad());b.add(id);localStorage.setItem('sj_ytbad',JSON.stringify([...b]));
+  if(!cur)return;const cat=S.cats[cur.ci],cell=cat.cells[cur.x],c=byName(cat.n),lv=VALS.indexOf(cell.v)+1,u=new Set(used[c.n]||[]),bad=new Set(b);
+  let alt=c.q.map((q,i)=>i).filter(i=>c.q[i].l===lv&&!u.has(i)&&c.q[i].img.startsWith('yt:')&&!bad.has(c.q[i].img.slice(3).split('@')[0]));
+  if(!alt.length)alt=c.q.map((q,i)=>i).filter(i=>c.q[i].l===lv&&i!==cell.qi&&c.q[i].img.startsWith('yt:')&&!bad.has(c.q[i].img.slice(3).split('@')[0]));
+  if(alt.length){cell.qi=alt[Math.floor(Math.random()*alt.length)];save();openQ(cur.ci,cur.x,null)}
+  else{const m=document.querySelector('.ytm');if(m)m.textContent='المقطع ما اشتغل 😕'}}
+function ytStart(im,code){ytStop();const [id,st]=code.split('@'),s=+st||0,fig=im.querySelector('.yt'),w=im.querySelector('.ytw'),r=im.querySelector('.ytr'),sb=im.querySelector('.yts'),m=im.querySelector('.ytm');
+  if(ytBad().includes(id)&&cur){setTimeout(()=>ytFail(id),0);return}
+  const done=()=>{clearTimeout(ytTO);try{ytP.pauseVideo()}catch(e){}fig.classList.remove('on');r.classList.remove('hide')};
+  let started=false,tries=0;
+  ytLoad().then(()=>{if(!w.isConnected)return;const d=document.createElement('div');w.appendChild(d);
+    ytP=new YT.Player(d,{host:'https://www.youtube-nocookie.com',videoId:id,width:'100%',height:'100%',
+      playerVars:{start:s,end:s+11,autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,origin:location.origin},
+      events:{onReady:e=>{e.target.playVideo();setTimeout(()=>{if(!started&&ytP===e.target){e.target.mute();e.target.playVideo();sb.classList.remove('hide')}},1500)},
+        onStateChange:e=>{if(e.data===1){if(!started){started=true;ytTO=setTimeout(done,10000)}fig.classList.add('on');m.textContent=''}if(e.data===0)done()},
+        onError:()=>ytFail(id)}})
+  }).catch(()=>{m.textContent='المقطع ما اشتغل، تأكد من النت'});
+  r.onclick=()=>{if(!ytP)return;r.classList.add('hide');ytP.seekTo(s,true);ytP.playVideo();clearTimeout(ytTO);ytTO=setTimeout(done,10000)};
+  sb.onclick=()=>{if(!ytP)return;ytP.unMute();ytP.setVolume(100);ytP.playVideo();sb.classList.add('hide')}}
 function closeQ(){ytStop();
   stopT();const ov=$('ov');cur=null;
   if(ov.classList.contains('hide'))return;
