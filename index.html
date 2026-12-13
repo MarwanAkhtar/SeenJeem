@@ -656,6 +656,20 @@ body.ingame .ov{padding-top:96px}
 #back{opacity:.7}
 /* صورة السؤال */
 .img.pi{padding:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff7ea,#e7d7c2);box-shadow:0 6px 0 #b9a48b,0 18px 40px rgba(0,0,0,.35)}
+.dz{display:flex;flex-direction:column;gap:10px;align-items:center;padding:10px;min-height:0}
+.dzc{display:flex;gap:10px;width:100%}
+.dzk{flex:1;border-radius:14px;padding:8px;background:#3a211b;color:#fff;text-align:center;opacity:.5;border:3px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+.dzk b{display:block;font-size:15px}.dzk span{display:block;font-family:var(--disp);font-size:40px;line-height:1.05}
+.dzk.on{opacity:1;border-color:#f6c35b;box-shadow:0 0 20px #f6c35b99;transform:scale(1.04)}
+.dzk.low span{color:#ff6b5b}.dzk.lost{opacity:.35;filter:grayscale(1)}.dzk.won{opacity:1;border-color:#5bd16b;box-shadow:0 0 22px #5bd16b99}
+.dzp{height:230px;width:100%;display:grid;place-items:center;background:#fff;border-radius:16px;overflow:hidden}
+.dzi{max-height:210px;max-width:92%;object-fit:contain}.dzi.pl,.dzi.lm{max-height:230px;max-width:100%}.dzi.flag{max-height:170px;box-shadow:0 2px 10px #0003}
+.dzl{min-height:24px;font-weight:800;color:#3a211b;text-align:center;font-size:16px}
+.dzb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dzb button,.dzs button{border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:17px;cursor:pointer;font-family:inherit;color:#3a211b}
+.dzgo{background:#f6c35b}.dzok{background:#3fae54;color:#fff!important}.dzsk,.dzan{background:#e8dccb}
+.dzs{font-size:13px;color:#6b5146}.dzs button{padding:4px 10px;font-size:13px;background:#efe5d6;margin:0 2px}.dzs button.on{background:#f6c35b}
+.dzh{display:none!important}
 .pic{width:100%;min-height:260px;display:grid;place-items:center}
 .pemo{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(90px,11vw,150px);line-height:1}
 .pemo span{display:inline-block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:emoIn .8s var(--spring) .3s both}
@@ -841,9 +855,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=46"></script>
+<script src="questions.js?v=47"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=17"></script>
+<script src="art.js?v=18"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -909,7 +923,7 @@ const DESC={
 'معالم العالم':'صورة معلم مشهور، وأنتم تقولون في أي دولة.',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
-'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','جاوب غلط':'اختاروا وحدة من الخيارات، واللعبة مخبية اختيارها. إذا اخترتوا نفس اختيارها خسرتوا! كل ما زادت النقاط قلّت الخيارات.','الأقرب':'سؤال جوابه رقم. كل فريق يكتب رقمه، والأقرب للجواب الصح يفوز.','نتيجة المباراة':'مباراة مشهورة، وأنتم تخمنون النتيجة النهائية.','قول بس لا تقول':'الشارح يمسح الباركود بجواله ويشوف الكلمة والكلمات الممنوعة، ويشرحها لفريقه بدون ما يقول أي وحدة منها.','مسيرة لاعب':'أندية لاعب بالترتيب (بدون الإعارات)، وأنتم تقولون مين هو.','هندسة البترول':'أسئلة عن النفط والغاز: الحفر والمكامن والتكرير وحقول النفط.','علمين في علم':'علمين مدموجين في علم واحد، وأنتم تقولون الدولتين.','تشكيلات':'تشكيلة موسم 2026/2027: نادي معروض بجنسيات لاعبينه، أو منتخب معروض بأندية لاعبينه. خمّنوا الفريق!','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن المسلسل أو الفيلم':'يشتغل مقطع 10 ثواني من فيلم أو مسلسل، وأنتم تقولون اسمه.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
+'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','جاوب غلط':'اختاروا وحدة من الخيارات، واللعبة مخبية اختيارها. إذا اخترتوا نفس اختيارها خسرتوا! كل ما زادت النقاط قلّت الخيارات.','مين يعرف أكثر؟':'مبارزة سريعة بساعتين! كل فريق له وقته. تطلع صورة (علم، لاعب، شعار، معلم...)، الفريق اللي عليه الدور يجاوب. إذا جاوب صح ينتقل الدور للفريق الثاني وتوقف ساعته. اللي يخلص وقته أول يخسر.','الأقرب':'سؤال جوابه رقم. كل فريق يكتب رقمه، والأقرب للجواب الصح يفوز.','نتيجة المباراة':'مباراة مشهورة، وأنتم تخمنون النتيجة النهائية.','قول بس لا تقول':'الشارح يمسح الباركود بجواله ويشوف الكلمة والكلمات الممنوعة، ويشرحها لفريقه بدون ما يقول أي وحدة منها.','مسيرة لاعب':'أندية لاعب بالترتيب (بدون الإعارات)، وأنتم تقولون مين هو.','هندسة البترول':'أسئلة عن النفط والغاز: الحفر والمكامن والتكرير وحقول النفط.','علمين في علم':'علمين مدموجين في علم واحد، وأنتم تقولون الدولتين.','تشكيلات':'تشكيلة موسم 2026/2027: نادي معروض بجنسيات لاعبينه، أو منتخب معروض بأندية لاعبينه. خمّنوا الفريق!','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن المسلسل أو الفيلم':'يشتغل مقطع 10 ثواني من فيلم أو مسلسل، وأنتم تقولون اسمه.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['معالم العالم'];store.set('sj2_used',used);store.set('sj_mig_lm',1)}
 let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
@@ -1169,7 +1183,7 @@ function openQ(ci,x,btn){
   const u=new Set(used[c.n]||[]);u.add(cell.qi);used[c.n]=[...u];store.set('sj2_used',used);
   $('qCat').textContent=c.n;$('qPts').textContent=cell.v;
   const im=$('qImg'),[kind,code]=q.img.split(':');
-  im.classList.remove('pi');
+  im.classList.remove('pi');duelStop();$('time').classList.toggle('dzh',kind==='duel');$('tPre').classList.toggle('dzh',kind==='duel');
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
   else if(kind==='lm'){im.innerHTML=`<figure class="pic pph"><img src="lm/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='pl'){im.innerHTML=`<figure class="pic pph"><img src="pl/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
@@ -1180,6 +1194,7 @@ function openQ(ci,x,btn){
   else if(kind==='vs'){const [a,b]=code.split('~');const t=k=>/^c\d+$/.test(k)?`<span class="mvb vc"><img src="clubs/${k}.webp" alt=""></span>`:`<span class="mvb vf"><img src="${flagSrc(k)}" alt=""></span>`;im.innerHTML=`<div class="pic vsp">${t(a)}<b class="vsx">VS</b>${t(b)}<div class="vss">؟ - ؟</div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='path'){const ts=code.split('~');im.innerHTML=`<div class="pic pth">${ts.map(k=>/^c\d+$/.test(k)?`<span class="xt xc"><img src="clubs/${k}.webp" alt=""></span>`:`<span class="xt un">؟</span>`).join('<i class="pta">←</i>')}</div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='taboo'){im.innerHTML=`<div class="pic tb"><div class="tbq"></div><div class="tbh">الشارح يمسح الباركود بجواله 📱</div><button type="button" class="tbs">أو اعرض الكلمة هنا (للشارح بس)</button><div class="tbw hide"></div></div>`;im.classList.remove('hide');im.classList.add('pi');tabooQR(im,q);cur.rev=()=>{}}
+  else if(kind==='duel'){im.classList.remove('hide');im.classList.add('pi');duelStart(im,code,q.l)}
   else if(kind==='flag2'){const [a,b]=code.split('~');im.innerHTML=`<div class="pic f2"><div class="f2w"><img src="${flagSrc(a)}" alt=""><img class="f2b" src="${flagSrc(b)}" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='xi'){im.innerHTML=xiHTML(code);im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='club'){im.innerHTML=`<img class="club" src="clubs/${code}.webp" alt="شعار">`;im.classList.remove('hide')}
@@ -1194,7 +1209,7 @@ function openQ(ci,x,btn){
   }else{
     const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح';HINT=0;$('hintT').classList.add('hide');$('hintT').textContent='';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
-  cur.a=q.a;if(kind==='pick')cur.a='—';if(kind==='taboo'){$('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها ولا تقول أي كلمة ممنوعة! 🤐';cur.a='الكلمة: '+q.q+'\nالممنوع: '+q.a}if(kind==='path')$('qt').textContent='مسيرة مين هذي؟ (بدون الإعارات)';if(kind==='vs')$('qt').textContent=q.q+' — كم كانت النتيجة؟';SFX.open();prepOv(btn);fit(im);$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
+  cur.a=q.a;if(kind==='pick')cur.a='—';if(kind==='taboo'){$('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها ولا تقول أي كلمة ممنوعة! 🤐';cur.a='الكلمة: '+q.q+'\nالممنوع: '+q.a}if(kind==='path')$('qt').textContent='مسيرة مين هذي؟ (بدون الإعارات)';if(kind==='vs')$('qt').textContent=q.q+' — كم كانت النتيجة؟';SFX.open();prepOv(btn);fit(im);if(kind==='duel'){stopT();cur.a='—';$('qt').textContent=q.q+' ⚡'}$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
 }
 const BOARD_SVG='<svg viewBox="0 0 120 90" width="1em" height="1em" aria-hidden="true"><rect x="4" y="6" width="112" height="70" rx="4" fill="#fff" stroke="#9aa4b1" stroke-width="5"/><circle cx="16" cy="18" r="3.5" fill="#e53935"/><circle cx="16" cy="28" r="3.5" fill="#43a047"/><circle cx="16" cy="38" r="3.5" fill="#1e88e5"/><rect x="20" y="78" width="80" height="6" rx="2" fill="#cfd5dc"/><rect x="30" y="74" width="16" height="5" rx="2" fill="#e53935"/><rect x="56" y="74" width="16" height="5" rx="2" fill="#1e88e5"/></svg>';
 function rebusHTML(code){const ps=code.split('+'),R=window.SJ_RBP||{};return `<div class="rebus n${ps.length}">`+ps.map(t=>{
@@ -1284,7 +1299,39 @@ function ytStart(im,code){ytStop();const [id,st]=code.split('@'),s=+st||0,fig=im
   }).catch(()=>{m.textContent='المقطع ما اشتغل، تأكد من النت'});
   r.onclick=()=>{if(!ytP)return;r.classList.add('hide');ytP.seekTo(s,true);ytP.playVideo();clearTimeout(ytTO);ytTO=setTimeout(done,10000)};
   sb.onclick=()=>{if(!ytP)return;ytP.unMute();ytP.setVolume(100);ytP.playVideo();sb.classList.add('hide')}}
-function closeQ(){ytStop();
+/* ---- مين يعرف أكثر؟ (مبارزة بساعتين) ---- */
+let dz=null;
+function duelStop(){if(dz){clearInterval(dz.t);dz=null}}
+const DSRC={flag:['أعلام','flag'],club:['شعارات الأندية','club'],logo:['شعارات عالمية','logo'],pl:['جنسية اللاعب','pl'],lm:['معالم العالم','lm']};
+function duelPool(th,lv){const ks=th==='mix'?Object.keys(DSRC):[th],L=lv===1?[1]:lv===2?[1,2]:[2,3];let out=[];const seen=new Set();
+  for(const k of ks){const[cn,p]=DSRC[k],c=byName(cn);if(!c)continue;for(const q of c.q){if(!L.includes(q.l)||!q.img.startsWith(p+':'))continue;if(k==='flag'&&q.q.includes('قديم'))continue;
+    const code=q.img.slice(p.length+1);let a=q.a;if(k==='pl'){const m=q.q.match(/«(.+?)»/);if(!m)continue;a=m[1]}if(seen.has(k+code))continue;seen.add(k+code);out.push({k,code,a})}}
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+function duelImg(x){const src={flag:flagSrc(x.code),club:`clubs/${x.code}.webp`,logo:`logos/${x.code}.svg`,pl:`pl/${x.code}.webp`,lm:`lm/${x.code}.webp`}[x.k];return `<img class="dzi ${x.k}" src="${src}" alt="">`}
+function duelStart(im,th,lv){duelStop();const deck=duelPool(th,lv);if(!deck.length){im.innerHTML='';return}
+  const D=dz={deck,i:0,turn:0,full:30,secs:[30,30],t:null,run:false,over:false,peek:false};
+  im.innerHTML=`<div class="pic dz"><div class="dzc">${S.teams.map((t,i)=>`<button type="button" class="dzk" data-t="${i}"><b>${esc(t.n)}</b><span>30</span></button>`).join('')}</div>
+  <div class="dzp"></div><div class="dzl">اختاروا مين يبدأ (اضغطوا على اسم الفريق) وبعدين ▶ ابدأ</div>
+  <div class="dzb"><button type="button" class="dzgo">▶ ابدأ</button><button type="button" class="dzok">✓ صح</button><button type="button" class="dzsk">⏭ تخطي (−3 ثواني)</button><button type="button" class="dzan">👁 الجواب</button></div>
+  <div class="dzs">وقت كل فريق: ${[20,30,45,60].map(v=>`<button type="button" data-v="${v}" class="${v==30?'on':''}">${v}</button>`).join('')}</div></div>`;
+  const $$=c=>im.querySelector(c),ks=[...im.querySelectorAll('.dzk')],L=$$('.dzl');
+  const card=()=>D.deck[D.i%D.deck.length];
+  const draw=()=>{ks.forEach((k,i)=>{k.querySelector('span').textContent=Math.max(0,D.secs[i]);k.classList.toggle('on',i===D.turn&&!D.over);k.classList.toggle('low',D.secs[i]<=5)})};
+  const show=()=>{$$('.dzp').innerHTML=duelImg(card());D.peek=false};
+  const next=()=>{D.i++;show();const n=D.deck[(D.i+1)%D.deck.length];if(n){const g=new Image();g.src=duelImg(n).match(/src="([^"]+)"/)[1]}};
+  const end=()=>{clearInterval(D.t);D.run=false;D.over=true;const w=1-D.turn;ks[D.turn].classList.add('lost');ks[w].classList.add('won');
+    L.textContent='🏆 فاز '+S.teams[w].n+'! (خلص وقت '+S.teams[D.turn].n+' — الجواب كان: '+card().a+')';try{SFX.tout()}catch(e){}cur.a='🏆 الفايز: '+S.teams[w].n;draw()};
+  const tick=()=>{if(!D.run||D.over)return;D.secs[D.turn]--;if(D.secs[D.turn]>0&&D.secs[D.turn]<=5)try{SFX.tick()}catch(e){}if(D.secs[D.turn]<=0){D.secs[D.turn]=0;end()}draw()};
+  ks.forEach((k,i)=>k.onclick=()=>{if(D.run||D.over||D.i)return;D.turn=i;draw()});
+  $$('.dzgo').onclick=()=>{if(D.over)return;if(D.run){D.run=false;clearInterval(D.t);$$('.dzgo').textContent='▶ كمّل';return}
+    D.run=true;$$('.dzgo').textContent='⏸ وقّف';$$('.dzs').classList.add('hide');L.textContent='دور: '+S.teams[D.turn].n;clearInterval(D.t);D.t=setInterval(tick,1000);draw()};
+  $$('.dzok').onclick=()=>{if(!D.run||D.over)return;L.textContent='✓ '+card().a+' — الدور على '+S.teams[1-D.turn].n;try{SFX.ok()}catch(e){}D.turn=1-D.turn;next();draw()};
+  $$('.dzsk').onclick=()=>{if(!D.run||D.over)return;L.textContent='⏭ كان: '+card().a;D.secs[D.turn]=Math.max(0,D.secs[D.turn]-3);if(D.secs[D.turn]<=0){end();return}next();draw()};
+  $$('.dzan').onclick=()=>{D.peek=!D.peek;if(D.peek)L.textContent='👁 '+card().a};
+  $$('.dzs').onclick=e=>{const b=e.target.closest('button');if(!b||D.run||D.i)return;D.full=+b.dataset.v;D.secs=[D.full,D.full];$$('.dzs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+  show();draw();
+  cur.rev=()=>{if(!dz)return '';if(D.over)return cur.a;clearInterval(D.t);D.run=false;const w=D.secs[0]===D.secs[1]?-1:(D.secs[0]>D.secs[1]?0:1);return w<0?'🤝 تعادل بالوقت':'⏱ عنده وقت أكثر: '+S.teams[w].n}}
+function closeQ(){ytStop();duelStop();$('time').classList.remove('dzh');$('tPre').classList.remove('dzh');
   stopT();const ov=$('ov');cur=null;
   if(ov.classList.contains('hide'))return;
   if(RM){ov.classList.add('hide');return}
