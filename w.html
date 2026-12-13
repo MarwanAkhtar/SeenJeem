@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قول بس لا تقول</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#2b1a14;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#2b1a14}
+.c{background:#fbf3e4;border-radius:22px;padding:28px 22px;width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px #0009}
+.h{font-size:15px;color:#8a6a55;font-weight:700}.w{font-size:44px;font-weight:900;margin:10px 0 18px}
+.f{font-size:16px;color:#c62828;font-weight:800;margin-bottom:8px}ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+li{background:#fde3e3;color:#a11;border-radius:12px;padding:10px;font-size:22px;font-weight:800;text-decoration:line-through}</style></head>
+<body><div class="c" id="c"><div class="h">اشرح هالكلمة لفريقك 🤫</div><div class="w" id="w"></div><div class="f">🚫 ممنوع تقول:</div><ul id="f"></ul></div>
+<script>try{const s=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');const d=JSON.parse(decodeURIComponent(escape(atob(s))));
+document.getElementById('w').textContent=d.w;d.f.split('،').map(x=>x.trim()).filter(Boolean).forEach(x=>{const li=document.createElement('li');li.textContent=x;document.getElementById('f').appendChild(li)})}
+catch(e){document.getElementById('c').textContent='الرابط ما اشتغل، امسح الباركود مرة ثانية'}</script></body></html>
