@@ -305,6 +305,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
  .cell{min-height:50px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tPre{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--cream);opacity:.9}.tPre button{min-height:28px;min-width:34px;padding:2px 8px;font-size:13px;border-radius:999px;background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--line)}.tPre button.on{background:var(--oud3,#c89b5a);color:#1d0d0a}
 </style>
 <style>
 .modes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
@@ -760,7 +761,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     <div class="vs">ضد</div>
     <div class="tcardIn" style="--c:var(--b)"><img data-team="1" alt=""><label><small>الفريق الثاني · يسار</small><input id="n1" maxlength="24" aria-label="اسم الفريق الثاني"></label></div>
   </div>
-  <div class="opts"><label for="secs">وقت السؤال بالثواني</label><input id="secs" type="number" min="10" max="300" inputmode="numeric"></div>
+  <div class="opts"><label for="secs">وقت السؤال بالثواني</label><input id="secs" type="number" min="5" max="300" inputmode="numeric"></div>
   <div id="catsWrap">
     <div class="grp"><h3 class="stk">فئاتك ⭐</h3></div>
     <div class="picker" id="pk1"></div>
@@ -830,6 +831,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
         <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="40"/><circle class="fg" id="qRing" cx="50" cy="50" r="40"/></svg><b id="qT"></b></div>
         <button id="tReset">من جديد</button>
       </div>
+      <div class="tPre" id="tPre"></div>
       <button id="reveal" class="cta">اكشف الإجابة</button>
       <p class="ans" id="qA" aria-live="polite"></p>
       <p class="mute" id="who">مين جاوب صح؟</p>
@@ -838,9 +840,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=30"></script>
+<script src="questions.js?v=31"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=12"></script>
+<script src="art.js?v=13"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -905,11 +907,11 @@ const DESC={
 'أرقام لعيبة':'وش رقم القميص اللي لبسه اللاعب؟ من أرقام النجوم المشهورة لأرقام ما يعرفها إلا الخبير.',
 'معالم العالم':'نعرض لكم صورة معلم مشهور، وش اسمه؟',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
-'رتّبها صح':'أربع أشياء ملخبطة، رتبوها صح (من الأكبر، من الأقدم...). لازم الترتيب كله صح.',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
 'خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
-let used=store.get('sj2_used',{}),pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
+let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['معالم العالم'];store.set('sj2_used',used);store.set('sj_mig_lm',1)}
+let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
 
 /* ---- بنك الحروف: letters.js + فئة «حروف عامة» ---- */
 const HCAT='حروف عامة',LCAT='حروف';
@@ -1025,7 +1027,7 @@ function choose(c,level){
 let boardIntro=false;
 $('start').onclick=()=>{
   const t=[$('n0').value.trim()||DEF_NAMES[0],$('n1').value.trim()||DEF_NAMES[1]];
-  const secs=Math.min(300,Math.max(10,+$('secs').value||60));
+  const secs=Math.min(300,Math.max(5,+$('secs').value||60));
   store.set('sj_names3',t);store.set('sj_secs',secs);
   if(pick.length!==6)return;
   const cats=pick.map(n=>{const c=byName(n),cells=[];
@@ -1140,7 +1142,7 @@ async function wikiImg(ts){for(const t of ts){if(!t)continue;if(t in WIMG){if(WI
     const j=await r.json(),o=j.originalimage,th=j.thumbnail&&j.thumbnail.source;
     const u=o&&o.width<=1100?o.source:(th?th.replace(/\/\d+px-/,'/640px-'):'');WIMG[t]=u;store.set('sj_wimg',WIMG);if(u)return u}catch(e){}}return ''}
 function picFor(q,c){
-  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','رتّبها صح','اذكر 3'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
+  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','اذكر 3'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
   const inA=k=>an.includes(k);let wt=null,ix=1e9;
   if(c.n==='The Office'){const noActor=/ممثل|ممثلة|أدى|أدت|أداها|يلعبها|تلعبها|لعب دور|لعبها/.test(q.q);
     for(const[ks,a,b]of d.o)for(const[re,k]of ks){const m=qt.match(re);if(m&&!inA(k)&&m.index<ix){ix=m.index;wt=noActor?[a]:[a,b]}}}
@@ -1168,6 +1170,7 @@ function openQ(ci,x,btn){
   const im=$('qImg'),[kind,code]=q.img.split(':');
   im.classList.remove('pi');
   if(kind==='flag'){im.innerHTML=`<img src="${flagSrc(code)}" alt="علم">`;im.classList.remove('hide')}
+  else if(kind==='lm'){im.innerHTML=`<figure class="pic pph"><img src="lm/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='club'){im.innerHTML=`<img class="club" src="clubs/${code}.webp" alt="شعار">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
   else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide');rebusPhotos(im)}
@@ -1225,9 +1228,12 @@ function pickLetter(k,btn){
 $('showWord').onclick=()=>{const h=$('word').classList.toggle('hide');$('showWord').textContent=h?'اعرض الكلمة (للشارح بس)':'خبّ الكلمة'};
 function paint(){$('qT').textContent=left;$('qRing').style.strokeDashoffset=(251.3*(1-left/S.secs)).toFixed(1);$('time').classList.toggle('out',left<=5);$('tToggle').textContent=timer?'أوقف':'شغّل'}
 const stopT=()=>{clearInterval(timer);timer=null};
-function startT(){stopT();if(left<=0)left=S.secs;timer=setInterval(()=>{left--;if(left>0&&left<=5)SFX.tick();if(left<=0){left=0;stopT();SFX.tout();const qa=$('qA');if(!qa.textContent){qa.textContent='انتهى الوقت!';qa.classList.add('show')}}paint()},1000);paint()}
+function startT(){stopT();paintPre();if(left<=0)left=S.secs;timer=setInterval(()=>{left--;if(left>0&&left<=5)SFX.tick();if(left<=0){left=0;stopT();SFX.tout();const qa=$('qA');if(!qa.textContent){qa.textContent='انتهى الوقت!';qa.classList.add('show')}}paint()},1000);paint()}
 $('tToggle').onclick=()=>{if(timer){stopT();paint()}else startT()};
 $('tReset').onclick=()=>{left=S.secs;startT()};
+const TPRE=[5,10,15,20,30,45,60,90];
+function paintPre(){$('tPre').innerHTML='⏱ '+TPRE.map(v=>`<button type="button" data-s="${v}" class="${S&&S.secs==v?'on':''}">${v}</button>`).join('')}
+$('tPre').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;S.secs=+b.dataset.s;store.set('sj_secs',S.secs);save();left=S.secs;startT();paintPre()};
 $('reveal').onclick=()=>{if(!cur)return;stopT();paint();const qa=$('qA');qa.textContent=cur.a;qa.classList.remove('show');void qa.offsetWidth;qa.classList.add('show')};
 function closeQ(){
   stopT();const ov=$('ov');cur=null;
@@ -1262,31 +1268,42 @@ function bell(dst,f,t,v=.12,d=2){[[1,1],[2.76,.45],[5.4,.2],[8.93,.08]].forEach(
 function clap(dst,t,d=1.8,v=.5){for(let k=0;k<d*60;k++){const tt=t+Math.random()*d,fall=1-(tt-t)/d;noise(dst,tt,.03,v*.25*fall*(.5+Math.random()),900,5000)}}
 const pickV=(a)=>a[Math.floor(Math.random()*a.length)];
 const N=(m)=>440*Math.pow(2,(m-69)/12);
+/* ---- طقم حماسي: طبول + سوبرسو + هورن + جمهور ---- */
+function kick(o,t,v=.9){const os=ac.createOscillator(),g=ac.createGain();os.type='sine';os.frequency.setValueAtTime(150,t);os.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);os.connect(g);g.connect(o);os.start(t);os.stop(t+.4);noise(o,t,.02,v*.25,1500,6000)}
+function snare(o,t,v=.45){noise(o,t,.18,v,1200,9000);tone(o,190,t,.1,'triangle',v*.5,120,.002)}
+function hat(o,t,v=.12){noise(o,t,.04,v,7000,16000)}
+function saw(o,fs,t,d,v=.05,br=5000){fs.forEach(f=>{const lp=ac.createBiquadFilter();lp.type='lowpass';lp.Q.value=2;lp.frequency.setValueAtTime(br,t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,br/6),t+d);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.setValueAtTime(v*.7,t+d*.5);g.gain.exponentialRampToValueAtTime(.0008,t+d);lp.connect(g);g.connect(o);
+ [-14,-5,5,14].forEach(dt=>{const x=ac.createOscillator();x.type='sawtooth';x.frequency.value=f;x.detune.value=dt;x.connect(lp);x.start(t);x.stop(t+d+.05)})})}
+function riser(o,t,d,v=.16){noise(o,t,d,v,400,600,9000);const x=ac.createOscillator(),g=ac.createGain();x.type='sawtooth';x.frequency.setValueAtTime(N(48),t);x.frequency.exponentialRampToValueAtTime(N(72),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+d*.9);g.gain.linearRampToValueAtTime(0,t+d);x.connect(g);g.connect(o);x.start(t);x.stop(t+d+.02)}
+function horn(o,t,d=.55,v=.13,f=N(57)){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.connect(o);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+d-.06);g.gain.linearRampToValueAtTime(0,t+d);g.connect(lp);
+ [f,f*1.005,f*1.5,f*.5].forEach((ff,k)=>{const x=ac.createOscillator();x.type=k<2?'sawtooth':'square';x.frequency.setValueAtTime(ff*.94,t);x.frequency.linearRampToValueAtTime(ff,t+.05);x.connect(g);x.start(t);x.stop(t+d+.02)})}
+function crowd(o,t,d=2,v=.35){const L=ac.sampleRate*d|0,b=ac.createBuffer(1,L,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<L;i++)x[i]=Math.random()*2-1;const n=ac.createBufferSource();n.buffer=b;
+ const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1300;bp.Q.value=.6;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.25);g.gain.setValueAtTime(v,t+d*.5);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(bp);bp.connect(g);g.connect(o);n.start(t);n.stop(t+d);
+ for(let k=0;k<5;k++){const w=ac.createOscillator(),wg=ac.createGain(),f=N(76+Math.random()*10);w.type='sine';const tt=t+.1+Math.random()*d*.5;w.frequency.setValueAtTime(f,tt);w.frequency.exponentialRampToValueAtTime(f*1.25,tt+.25);wg.gain.setValueAtTime(0,tt);wg.gain.linearRampToValueAtTime(.025,tt+.05);wg.gain.exponentialRampToValueAtTime(.001,tt+.5);w.connect(wg);wg.connect(o);w.start(tt);w.stop(tt+.55)}
+ clap(o,t+.1,d*.8,v*.9)}
 /* صح */
-function ok1(o,t){boom(o,t,.35);chord(o,[N(48),N(55),N(60),N(64),N(67)],t,1.3,.07,.03);bell(o,N(84),t+.05,.08)}
-function ok2(o,t){chord(o,[N(53),N(57),N(60)],t,.22,.07,.02);chord(o,[N(55),N(59),N(62)],t+.2,.22,.07,.02);chord(o,[N(48),N(55),N(60),N(64),N(72)],t+.42,1.4,.07,.03);boom(o,t+.42,.3)}
-function ok3(o,t){[72,76,79,84].forEach((m,k)=>bell(o,N(m),t+k*.09,.1,2.2));tone(o,N(48),t,1.6,'sine',.18,0,.05);clap(o,t+.2,1.4,.35)}
-function ok4(o,t){noise(o,t,.45,.12,200,600,6000);chord(o,[N(50),N(57),N(62),N(66),N(69)],t+.42,1.5,.07,.05);boom(o,t+.42,.3);bell(o,N(86),t+.45,.07)}
-function ok(){if(muted)return;const o=out(),t=ac.currentTime+.02;pickV([ok1,ok2,ok3,ok4])(o,t)}
-/* غلط */
-function no1(o,t){chord(o,[N(40),N(47),N(52)],t,.32,.08,.02,900);chord(o,[N(39),N(46),N(51)],t+.34,1.1,.08,.02,700);boom(o,t+.34,.3,90)}
-function no2(o,t){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.connect(o);[N(36),N(36)*1.006,N(43)].forEach(f=>tone(lp,f,t,.85,'square',.09,0,.01));boom(o,t,.35,80)}
-function no3(o,t){tone(o,N(57),t,1.1,'sine',.16,N(45),.02);tone(o,N(52),t,1.1,'sine',.1,N(40),.02);brass(o,N(33),t,1.1,.1,.05,500)}
-function no(){if(muted)return;const o=out(),t=ac.currentTime+.02;pickV([no1,no2,no3])(o,t)}
-/* فتح سؤال */
-function open1(o,t){noise(o,t,.7,.14,150,400,5000);boom(o,t+.68,.35);chord(o,[N(38),N(45),N(50),N(53)],t+.68,1.2,.05,.03,1400)}
-function open2(o,t){boom(o,t,.4,100);boom(o,t+.42,.45,90);brass(o,N(26),t,.4,.12,.01,500);brass(o,N(27),t+.42,1,.12,.01,500)}
-function open3(o,t){chord(o,[N(38),N(45),N(53),N(57)],t,1.5,.05,.6,1100);bell(o,N(74),t+.55,.07,1.8)}
-function open4(o,t){noise(o,t,.5,.1,300,800,7000);[62,69,74].forEach((m,k)=>bell(o,N(m),t+.45+k*.11,.08,1.6));tone(o,N(38),t+.45,1.2,'sine',.16,0,.03)}
-function qopen(){if(muted)return;const o=out(),t=ac.currentTime+.02;pickV([open1,open2,open3,open4])(o,t)}
+function ok1(o,t){kick(o,t);saw(o,[N(60),N(64),N(67),N(72)],t,.18);kick(o,t+.15,.7);saw(o,[N(62),N(65),N(69),N(74)],t+.15,.18);kick(o,t+.3);snare(o,t+.3);saw(o,[N(64),N(67),N(71),N(76)],t+.3,1.1,.06);crowd(o,t+.3,1.8)}
+function ok2(o,t){horn(o,t,.18);horn(o,t+.22,.18);horn(o,t+.44,.7,.15,N(60));kick(o,t+.44);snare(o,t+.44);crowd(o,t+.4,1.8)}
+function ok3(o,t){[60,64,67,72,76,79,84].forEach((m,k)=>{saw(o,[N(m)],t+k*.055,.25,.045,7000);hat(o,t+k*.055)});kick(o,t+.4);snare(o,t+.4);saw(o,[N(48),N(60),N(64),N(67)],t+.4,1.2,.05);crowd(o,t+.4,1.6)}
+function ok(){if(muted)return;const o=out(),t=ac.currentTime+.02;pickV([ok1,ok2,ok3])(o,t)}
+/* غلط: بازر برامج المسابقات */
+function buzz(o,t,d,f=N(38),v=.11){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;lp.connect(o);const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);g.connect(lp);
+ [f,f*1.012,f*2.003].forEach(ff=>{const x=ac.createOscillator();x.type='square';x.frequency.value=ff;x.connect(g);x.start(t);x.stop(t+d+.02)})}
+function no1(o,t){buzz(o,t,.75);kick(o,t,.6)}
+function no2(o,t){buzz(o,t,.22,N(43));buzz(o,t+.26,.65,N(37));kick(o,t+.26,.6)}
+function no(){if(muted)return;const o=out(),t=ac.currentTime+.02;pickV([no1,no2])(o,t)}
+/* فتح سؤال: رايزر + ضربة */
+function open1(o,t){riser(o,t,.55);kick(o,t+.55);snare(o,t+.55,.35);saw(o,[N(45),N(52),N(57),N(60)],t+.55,.6,.045)}
+function open2(o,t){[0,.12,.24,.36].forEach((d,k)=>{kick(o,t+d,.5+k*.12);hat(o,t+d+.06)});saw(o,[N(50),N(57),N(62),N(65)],t+.48,.55,.05);snare(o,t+.48,.4)}
+function open3(o,t){for(let k=0;k<8;k++)snare(o,t+k*.05,.08+k*.03);kick(o,t+.42);saw(o,[N(47),N(54),N(59),N(62)],t+.42,.6,.05)}
+function qopen(){if(muted)return;const o=out(),t=ac.currentTime+.02;pickV([open1,open2,open3])(o,t)}
 let tk=0;
-function tick(){if(muted)return;const o=out(),t=ac.currentTime;tk^=1;tone(o,tk?N(67):N(62),t,.12,'sine',.11,0,.002);noise(o,t,.025,.06,2500,7000);if(!tk)tone(o,N(38),t,.25,'sine',.12,0,.005)}
-function tout(){if(muted)return;const o=out(),t=ac.currentTime;boom(o,t,.5,95);chord(o,[N(31),N(38),N(43)],t,1.4,.11,.02,800);brass(o,N(31)*1.01,t,1.4,.08,.02,600)}
+function tick(){if(muted)return;const o=out(),t=ac.currentTime;tk^=1;kick(o,t,.55);if(tk)kick(o,t+.16,.35);noise(o,t,.03,.12,3000,9000);tone(o,tk?N(76):N(71),t,.09,'square',.05,0,.002)}
+function tout(){if(muted)return;const o=out(),t=ac.currentTime;buzz(o,t,1.3,N(36),.16);kick(o,t,.9);horn(o,t+.02,1.2,.08,N(48))}
 function win(){if(muted)return;const W=window.SJ_WIN_SOUND;if(W){try{const a=new Audio(W);a.play();return}catch(e){}}
- const o=out(),t=ac.currentTime+.02;for(let k=0;k<14;k++)tone(o,N(36),t+k*.055,.12,'sine',.12+k*.012,N(30),.003);noise(o,t,.8,.12,60,500);
- const seq=[[[48,55,60,64],.85,.3],[[53,57,60,65],1.2,.3],[[55,59,62,67],1.55,.3],[[48,55,60,64,67,72],1.9,2.6]];
- seq.forEach(([ms,d,len])=>{chord(o,ms.map(N),t+d,len,.06,.025);boom(o,t+d,.28)});
- [84,88,91,96].forEach((m,k)=>bell(o,N(m),t+1.95+k*.12,.06,2.5));clap(o,t+1.9,3.2,.6)}
+ const o=out(),t=ac.currentTime+.02;for(let k=0;k<20;k++)snare(o,t+k*.05,.06+k*.018);
+ const T=t+1;[[60,64,67],[62,65,69],[64,67,71],[67,72,76]].forEach((c,k)=>{kick(o,T+k*.25);snare(o,T+k*.25,.35);saw(o,c.map(N),T+k*.25,k==3?2.2:.22,.05)});
+ horn(o,T+.75,.25);horn(o,T+1.05,.25);horn(o,T+1.35,1,.15,N(60));crowd(o,T+.7,3.5,.45)}
 function setMute(m){muted=m;store.set('sj_mute',m);$('sndB').textContent=m?'🔇':'🔊'}
 $('sndB').onclick=()=>{setMute(!muted);if(!muted){ctx();ok()}};setMute(muted);
 document.addEventListener('pointerdown',()=>{try{ctx()}catch(e){}},{once:true});
