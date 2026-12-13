@@ -667,7 +667,7 @@ body.ingame .ov{padding-top:96px}
 .part .art{width:100%;height:280px;border-radius:0;box-shadow:none;animation:none}
 .part .art svg{width:100%;height:100%}
 .pph{margin:0;background:#1d0b08}
-.yt{position:relative;margin:0;background:#000 !important;aspect-ratio:16/9;overflow:hidden;border-radius:18px;width:100%}.ytw{position:absolute;inset:0;overflow:hidden}.ytw iframe{position:absolute;left:0;top:-70px;width:100%;height:calc(100% + 140px);border:0;pointer-events:none}.ytc{position:absolute;inset:0;z-index:2}.ytr{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-weight:800;font-size:20px;padding:12px 22px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}.ytr.hide,.yts.hide{display:none}.ytw{opacity:0;transition:opacity .3s}.yt.on .ytw{opacity:1}.ytm{position:absolute;inset:0;display:grid;place-items:center;color:#f3c66b;font-size:28px;font-weight:800;z-index:1;text-align:center;padding:10px}.yts{position:absolute;z-index:3;left:12px;bottom:12px;font:inherit;font-weight:800;font-size:16px;padding:8px 14px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}
+.yt{position:relative;margin:0;background:#000 !important;aspect-ratio:16/9;overflow:hidden;border-radius:18px;width:100%}.ytw{position:absolute;inset:0;overflow:hidden}.ytw iframe{position:absolute;left:0;top:-70px;width:100%;height:calc(100% + 140px);border:0;pointer-events:none}.ytc{position:absolute;inset:0;z-index:2}.ytr{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);font:inherit;font-weight:800;font-size:20px;padding:12px 22px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}.xi{position:relative;margin:0;aspect-ratio:4/3;width:100%;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(0deg,#2f7d3b 0 10%,#358a42 10% 20%);display:flex;flex-direction:column-reverse;justify-content:space-around;padding:3% 2%}.xil{position:absolute;inset:4%;border:3px solid #ffffffb0;border-radius:4px;pointer-events:none}.xil i{position:absolute;border:3px solid #ffffffb0}.xil .hl{left:0;right:0;top:50%;border-width:3px 0 0}.xil .cc{left:50%;top:50%;width:18%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}.xil .pa{left:30%;right:30%;bottom:-3px;height:16%}.xil .pb{left:30%;right:30%;top:-3px;height:16%}.xr{position:relative;z-index:1;flex:0 0 auto;width:100%;display:flex;justify-content:space-evenly;align-items:center}.xt{flex:0 0 auto;width:min(12%,64px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 3px 10px #0007}.xt.fl{border:3px solid #fff;background:#fff}.xt.fl img{width:100%;height:100%;object-fit:cover}.xt.cr{background:#fff;border:3px solid #fff}.xt.cr img{width:84%;height:84%;object-fit:contain}.xt.un{background:#fff;color:#2b1a14;font-weight:900;font-size:clamp(18px,3vw,30px);border:3px solid #fff}.ytr.hide,.yts.hide{display:none}.ytw{opacity:0;transition:opacity .3s}.yt.on .ytw{opacity:1}.ytm{position:absolute;inset:0;display:grid;place-items:center;color:#f3c66b;font-size:28px;font-weight:800;z-index:1;text-align:center;padding:10px}.yts{position:absolute;z-index:3;left:12px;bottom:12px;font:inherit;font-weight:800;font-size:16px;padding:8px 14px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;cursor:pointer}
 .pph img{width:100%;height:320px;object-fit:contain;border-radius:0;box-shadow:none;display:block}
 /* عمودين لما فيه صورة */
 @media(min-width:860px){
@@ -841,9 +841,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=38"></script>
+<script src="questions.js?v=39"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=15"></script>
+<script src="art.js?v=16"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -909,7 +909,7 @@ const DESC={
 'معالم العالم':'صورة معلم مشهور، وأنتم تقولون في أي دولة.',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
-'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن المسلسل أو الفيلم':'يشتغل مقطع 10 ثواني من فيلم أو مسلسل، وأنتم تقولون اسمه.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
+'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','تشكيلات':'تشكيلة موسم 2026/2027: نادي معروض بجنسيات لاعبينه، أو منتخب معروض بأندية لاعبينه. خمّنوا الفريق!','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن المسلسل أو الفيلم':'يشتغل مقطع 10 ثواني من فيلم أو مسلسل، وأنتم تقولون اسمه.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['معالم العالم'];store.set('sj2_used',used);store.set('sj_mig_lm',1)}
 let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
@@ -1175,6 +1175,7 @@ function openQ(ci,x,btn){
   else if(kind==='pl'){im.innerHTML=`<figure class="pic pph"><img src="pl/${code}.webp" alt=""></figure>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='logo'){im.innerHTML=`<img class="club" src="logos/${code}.svg" alt="شعار">`;im.classList.remove('hide')}
   else if(kind==='yt'){im.innerHTML=ytHTML(code);im.classList.remove('hide');im.classList.add('pi');ytStart(im,code)}
+  else if(kind==='xi'){im.innerHTML=xiHTML(code);im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='club'){im.innerHTML=`<img class="club" src="clubs/${code}.webp" alt="شعار">`;im.classList.remove('hide')}
   else if(kind==='map'){im.innerHTML=mapSvg(code);im.classList.remove('hide')}
   else if(kind==='rebus'){im.innerHTML=rebusHTML(q.img.slice(6));im.classList.remove('hide');rebusPhotos(im)}
@@ -1239,6 +1240,8 @@ const TPRE=[5,10,15,20,30,45,60,90];
 function paintPre(){$('tPre').innerHTML='⏱ '+TPRE.map(v=>`<button type="button" data-s="${v}" class="${S&&S.secs==v?'on':''}">${v}</button>`).join('')}
 $('tPre').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;S.secs=+b.dataset.s;store.set('sj_secs',S.secs);save();left=S.secs;startT();paintPre()};
 $('reveal').onclick=()=>{if(!cur)return;stopT();paint();const qa=$('qA');qa.textContent=cur.a;qa.classList.toggle('long',cur.a.length>70);qa.classList.remove('show');void qa.offsetWidth;qa.classList.add('show')};
+function xiHTML(code){const [f,t]=code.split('/'),rows=t.split(';');
+  return `<figure class="pic xi"><div class="xil"><i class="hl"></i><i class="cc"></i><i class="pa"></i><i class="pb"></i></div>`+rows.map(r=>`<div class="xr">`+r.split(',').map(k=>/^c\d+$/.test(k)?`<span class="xt cr"><img src="clubs/${k}.webp" alt=""></span>`:k==='?'?`<span class="xt un">؟</span>`:`<span class="xt fl"><img src="${flagSrc(k)}" alt=""></span>`).join('')+`</div>`).join('')+`</figure>`}
 function ytHTML(code){return `<figure class="pic yt"><div class="ytw"></div><div class="ytc"></div><div class="ytm">⏳</div><button class="ytr hide" type="button">↻ عيد المقطع</button><button class="yts hide" type="button">🔊 شغّل الصوت</button></figure>`}
 let ytTO=null,ytP=null,ytApi=null;
 function ytLoad(){if(ytApi)return ytApi;ytApi=new Promise((res,rej)=>{if(window.YT&&YT.Player)return res();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytApi=null;rej()};document.head.appendChild(sc)});return ytApi}
