@@ -696,7 +696,7 @@ body.ingame .ov{padding-top:96px}
 .ring{width:58px;height:58px}.ring b{font-size:22px}
 .timer{padding:4px 8px}.timer button{min-height:30px;padding:2px 12px}
 #reveal{min-height:48px;padding:6px 26px}
-.ans{min-height:0}.ans:empty{display:none}
+.ans{min-height:0}.ans:empty{display:none}.ans.long{font-family:inherit;font-weight:700;font-size:clamp(15px,1.45vw,19px);line-height:1.55}
 #who{font-size:13px;line-height:1.2}
 .aw{flex-wrap:nowrap;gap:8px}
 .aw button{min-height:46px;font-size:17px;padding:4px 14px 4px 6px;white-space:nowrap}
@@ -840,7 +840,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=32"></script>
+<script src="questions.js?v=33"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=14"></script>
 <script src="teams.js?v=5"></script>
@@ -905,7 +905,7 @@ const DESC={
 'وش الرابط؟':'ثلاث أو أربع أشياء، وش الشي اللي يجمعهم؟',
 'مين الدخيل؟':'أربع أشياء، واحد منهم مو منهم. مين هو وليش؟',
 'أرقام لعيبة':'وش رقم القميص اللي لبسه اللاعب؟ من أرقام النجوم المشهورة لأرقام ما يعرفها إلا الخبير.',
-'معالم العالم':'نعرض لكم صورة معلم مشهور، وش اسمه؟',
+'معالم العالم':'صورة معلم مشهور، وأنتم تقولون في أي دولة.',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
 'جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
@@ -1236,7 +1236,7 @@ $('tReset').onclick=()=>{left=S.secs;startT()};
 const TPRE=[5,10,15,20,30,45,60,90];
 function paintPre(){$('tPre').innerHTML='⏱ '+TPRE.map(v=>`<button type="button" data-s="${v}" class="${S&&S.secs==v?'on':''}">${v}</button>`).join('')}
 $('tPre').onclick=e=>{const b=e.target.closest('button');if(!b||!S)return;S.secs=+b.dataset.s;store.set('sj_secs',S.secs);save();left=S.secs;startT();paintPre()};
-$('reveal').onclick=()=>{if(!cur)return;stopT();paint();const qa=$('qA');qa.textContent=cur.a;qa.classList.remove('show');void qa.offsetWidth;qa.classList.add('show')};
+$('reveal').onclick=()=>{if(!cur)return;stopT();paint();const qa=$('qA');qa.textContent=cur.a;qa.classList.toggle('long',cur.a.length>70);qa.classList.remove('show');void qa.offsetWidth;qa.classList.add('show')};
 function closeQ(){
   stopT();const ov=$('ov');cur=null;
   if(ov.classList.contains('hide'))return;
