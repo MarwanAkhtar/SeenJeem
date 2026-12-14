@@ -859,7 +859,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=52"></script>
+<script src="questions.js?v=53"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=19"></script>
 <script src="teams.js?v=5"></script>
@@ -1200,6 +1200,7 @@ function openQ(ci,x,btn){
   else if(kind==='path'){const ts=code.split('~');im.innerHTML=`<div class="pic pth">${ts.map(xtT).join('<i class="pta">←</i>')}</div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='taboo'){im.innerHTML=`<div class="pic tb"><div class="tbq"></div><div class="tbh">الشارح يمسح الباركود بجواله 📱</div><button type="button" class="tbs">أو اعرض الكلمة هنا (للشارح بس)</button><div class="tbw hide"></div></div>`;im.classList.remove('hide');im.classList.add('pi');tabooQR(im,q);cur.rev=()=>{}}
   else if(kind==='duel'){im.classList.remove('hide');im.classList.add('pi');duelStart(im,code,q.l)}
+  else if(kind==='fm'){const [a,b]=code.split('~');im.innerHTML=`<div class="pic f2"><div class="f2w" style="aspect-ratio:4/3"><img src="mf/${a}-${b}.webp" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='flag2'){const [a,b]=code.split('~');im.innerHTML=`<div class="pic f2"><div class="f2w"><img src="${flagSrc(a)}" alt=""><img class="f2b" src="${flagSrc(b)}" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='xi'){im.innerHTML=xiHTML(code);im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='club'){im.innerHTML=`<img class="club" src="clubs/${code}.webp" alt="شعار">`;im.classList.remove('hide')}
