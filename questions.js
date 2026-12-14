@@ -11521,6 +11521,54 @@ window.SJ_BANK=[
 3|اختاروا: صباح ولا مساء؟|—|pick:🌅 صباح~🌆 مساء
 3|اختاروا: ورقة ولا قلم؟|—|pick:📄 ورقة~✏️ قلم
 3|اختاروا: الأول ولا الأخير؟|—|pick:الأول~الأخير
+1|اختاروا نادي فرنسي|—|pick:باريس سان جيرمان~مارسيليا~ليون~موناكو~ليل~نيس~رين
+1|اختاروا دولة من أمريكا الجنوبية|—|pick:البرازيل~الأرجنتين~الأوروغواي~كولومبيا~تشيلي~بيرو~الإكوادور
+1|اختاروا حيوان بحري|—|pick:قرش~دلفين~حوت~أخطبوط~سلحفاة~نجمة البحر~قنديل
+1|اختاروا حلويات|—|pick:كنافة~بسبوسة~لقيمات~كيكة~دونات~آيسكريم~تشيز كيك
+1|اختاروا خضار|—|pick:طماطم~خيار~بصل~جزر~بطاطس~خس~فلفل
+1|اختاروا ماركة سيارات|—|pick:تويوتا~نيسان~لكزس~مرسيدس~بي إم دبليو~فورد~هيونداي
+1|اختاروا رقم من 30 إلى 36|—|pick:30~31~32~33~34~35~36
+1|اختاروا مدرب كرة مشهور|—|pick:غوارديولا~أنشيلوتي~مورينيو~كلوب~زيدان~سيميوني~أرتيتا
+1|اختاروا لعبة فيديو|—|pick:فيفا~كول أوف ديوتي~فورتنايت~ماينكرافت~جي تي أي~ببجي~روكيت ليق
+1|اختاروا مهنة|—|pick:طبيب~مهندس~معلم~طيار~محامي~شرطي~طباخ
+1|اختاروا ماركة جوالات|—|pick:آيفون~سامسونج~هواوي~شاومي~أوبو~نوكيا
+1|اختاروا طير|—|pick:صقر~نسر~حمامة~ببغاء~بومة~غراب~نعامة
+1|اختاروا دولة آسيوية|—|pick:اليابان~الصين~كوريا الجنوبية~الهند~إندونيسيا~تايلاند~ماليزيا
+1|اختاروا نادي في دوري روشن|—|pick:الهلال~النصر~الاتحاد~الأهلي~القادسية~الاتفاق~الشباب~التعاون
+1|اختاروا شخصية أنمي|—|pick:كابتن ماجد~ناروتو~لوفي~غوكو~كونان~ساسكي~هزاع
+1|اختاروا حرف إنجليزي من أول الحروف|—|pick:A~B~C~D~E~F~G
+2|اختاروا نوع قهوة|—|pick:عربية~تركية~إسبريسو~لاتيه~كابتشينو
+2|اختاروا رقم من 40 إلى 44|—|pick:40~41~42~43~44
+2|اختاروا محيط|—|pick:الهادئ~الأطلسي~الهندي~المتجمد الشمالي~الجنوبي
+2|اختاروا لون حزام في الكاراتيه|—|pick:أبيض~أصفر~أخضر~بني~أسود
+2|اختاروا وين تسدد ضربة الجزاء|—|pick:يمين~يسار~وسط~فوق
+2|اختاروا موسم في السنة الهجرية|—|pick:رمضان~العيد~الحج~عاشوراء
+2|اختاروا كأس من كؤوس إنجلترا|—|pick:الدوري~كأس الاتحاد~كأس الرابطة~الدرع الخيرية
+2|اختاروا نادي برتغالي|—|pick:بنفيكا~بورتو~سبورتينغ~براغا
+2|اختاروا وسيلة تواصل|—|pick:اتصال~رسالة~فويس~فيديو كول~إيميل
+2|اختاروا حيوان من حيوانات الصحراء|—|pick:جمل~ضب~عقرب~ثعلب~غزال
+2|اختاروا لعبة شعبية|—|pick:الغميضة~عظيم ساري~الكيرم~البلوت~الدامة
+2|اختاروا نجم من الدوري الإنجليزي|—|pick:صلاح~هالاند~ساكا~بالمر~فان دايك
+2|اختاروا قطعة شطرنج|—|pick:ملك~وزير~فيل~حصان~قلعة
+2|اختاروا رقم كرة بلياردو|—|pick:1~3~5~7~8
+2|اختاروا مكان تجلسون فيه في الطيارة|—|pick:شباك~ممر~وسط~قدام
+2|اختاروا أسبوع في الشهر|—|pick:الأول~الثاني~الثالث~الرابع
+3|اختاروا: شاورما ولا فلافل؟|—|pick:🌯 شاورما~🧆 فلافل
+3|اختاروا: جوال ولا لابتوب؟|—|pick:📱 جوال~💻 لابتوب
+3|اختاروا: فوق ولا تحت؟|—|pick:⬆️ فوق~⬇️ تحت
+3|اختاروا: أسد ولا نمر؟|—|pick:🦁 أسد~🐯 نمر
+3|اختاروا: إنجلترا ولا إسبانيا ولا إيطاليا؟|—|pick:إنجلترا~إسبانيا~إيطاليا
+3|اختاروا: مطر ولا شمس؟|—|pick:🌧️ مطر~☀️ شمس
+3|اختاروا: كبسة ولا مندي؟|—|pick:كبسة~مندي
+3|اختاروا: طيارة ولا سيارة؟|—|pick:✈️ طيارة~🚗 سيارة
+3|اختاروا: نجمة ولا قمر؟|—|pick:⭐ نجمة~🌙 قمر
+3|اختاروا: حارس ولا مهاجم؟|—|pick:🧤 حارس~⚽ مهاجم
+3|اختاروا: زر أحمر ولا زر أخضر؟|—|pick:🔴 أحمر~🟢 أخضر
+3|اختاروا: باب يمين ولا باب يسار؟|—|pick:🚪 يمين~🚪 يسار
+3|اختاروا: الجمعة ولا السبت؟|—|pick:الجمعة~السبت
+3|اختاروا: شاي أحمر ولا شاي حليب؟|—|pick:شاي أحمر~شاي حليب
+3|اختاروا: أول شوط ولا ثاني شوط؟|—|pick:الشوط الأول~الشوط الثاني
+3|اختاروا: قلب ولا نجمة ولا دائرة؟|—|pick:❤️ قلب~⭐ نجمة~⚪ دائرة
 `},
 {n:'قول بس لا تقول',i:'chat-circle-dots',c:'#6a1b9a',q:`
 1|كرة القدم|ملعب، هدف، لاعب، رياضة، ميسي|taboo:
@@ -11628,6 +11676,54 @@ window.SJ_BANK=[
 3|ميركاتو|انتقالات، صفقات، لاعبين، سوق، صيف|taboo:
 3|كلين شيت|حارس، هدف، شباك، نظيفة، دفاع|taboo:
 3|ألتراس|جمهور، مشجعين، تيفو، مدرج، أغاني|taboo:
+1|ثلاجة|برد، أكل، مطبخ، باب، ثلج|taboo:
+1|بيتزا|جبن، إيطاليا، عجينة، فرن، شرائح|taboo:
+1|مسبح|ماء، سباحة، غطس، صيف، فندق|taboo:
+1|فيل|خرطوم، كبير، أفريقيا، رمادي، حيوان|taboo:
+1|شمسية|مطر، شمس، ظل، بحر، تفتحها|taboo:
+1|حلاوة قطن|سكر، وردي، ملاهي، عود، تذوب|taboo:
+1|سرير|نوم، غرفة، مخدة، بطانية، ترتاح|taboo:
+1|مفتاح|باب، قفل، تفتح، سيارة، جيب|taboo:
+1|عصفور|طير، يغرد، جناح، قفص، صغير|taboo:
+1|قلم|كتابة، حبر، ورقة، مدرسة، رصاص|taboo:
+1|خيمة|بر، تخييم، كشتة، أوتاد، شتاء|taboo:
+1|ملاهي|ألعاب، أطفال، قطار، تذكرة، دوامة|taboo:
+1|تمر|نخلة، رطب، قهوة، حلو، رمضان|taboo:
+1|بلايستيشن|ألعاب، سوني، يد، فيفا، شاشة|taboo:
+1|مظلي|طيارة، قفز، سماء، باراشوت، هبوط|taboo:
+1|حارس مرمى|قفاز، كرة، يصد، شبكة، ضربة جزاء|taboo:
+2|سناب شات|شبح، أصفر، ستوري، فلتر، تطبيق|taboo:
+2|زكام|عطاس، أنف، برد، مريض، منديل|taboo:
+2|سحور|رمضان، أكل، فجر، ليل، صيام|taboo:
+2|مصعد|عمارة، طابق، زر، فوق، درج|taboo:
+2|ضربة جزاء|حارس، نقطة، تسديد، خطأ، منطقة|taboo:
+2|مقلب|ضحك، صديق، خدعة، كاميرا، تصوير|taboo:
+2|غسالة|ملابس، صابون، تنظيف، نشافة، ماء|taboo:
+2|بطاقة حمراء|حكم، طرد، لاعب، خطأ، صفراء|taboo:
+2|بوصلة|شمال، اتجاه، إبرة، خريطة، ضايع|taboo:
+2|فشار|ذرة، سينما، فيلم، ملح، ينفجر|taboo:
+2|مخيم صيفي|أطفال، إجازة، نشاط، مدرسة، رحلة|taboo:
+2|حكم|صافرة، مباراة، بطاقة، خطأ، ملعب|taboo:
+2|سلفي|صورة، جوال، كاميرا، وجه، عصا|taboo:
+2|منبه|ساعة، صحيان، صباح، رنين، نوم|taboo:
+2|استراحة|شباب، سهرة، حوش، إيجار، شلة|taboo:
+2|بطولة دوري|كأس، نقاط، فرق، موسم، بطل|taboo:
+3|تأمين|سيارة، حادث، شركة، صحي، تعويض|taboo:
+3|احتباس حراري|حرارة، أرض، تلوث، مناخ، جليد|taboo:
+3|ضريبة|فلوس، حكومة، قيمة مضافة، تدفع، نسبة|taboo:
+3|غيرة|حب، زعل، شك، قلب، صديق|taboo:
+3|ضغط الدم|قلب، دكتور، مرتفع، ملح، قياس|taboo:
+3|سيرة ذاتية|وظيفة، خبرة، ورقة، شهادة، مقابلة|taboo:
+3|شغف|حب، هواية، طموح، تحب، رغبة|taboo:
+3|نيزك|فضاء، يسقط، صخرة، سماء، نجم|taboo:
+3|تحكيم|حكم، قرار، محكمة، عدل، نزاع|taboo:
+3|إعارة|لاعب، نادي، موسم، يرجع، انتقال|taboo:
+3|ضربة ركنية|زاوية، علم، كرة، رأسية، خط|taboo:
+3|مغناطيس|حديد، يجذب، قطب، ثلاجة، معدن|taboo:
+3|ملل|طفش، فاضي، وقت، تثاؤب، ما في شي|taboo:
+3|تنويم مغناطيسي|نوم، ساعة، عيون، تتحكم، عقل|taboo:
+3|ساعة رملية|وقت، رمل، زجاج، تقلب، قديمة|taboo:
+3|تعادل سلبي|صفر، مباراة، أهداف، نتيجة، نقطة|taboo:
 `},
 {n:'مسيرة لاعب',i:'path',c:'#1e5fa8',q:`
 1|مسيرة مين هذي؟|كريستيانو رونالدو|path:c257~c13~c23~c69~c13~c161
@@ -11732,6 +11828,54 @@ window.SJ_BANK=[
 3|مسيرة مين هذي؟|ريكاردو كارفاليو|path:c209~c0~c23~c139~=شنغهاي بورت
 3|مسيرة مين هذي؟|مايكون|path:c339~c139~c70~c1~c85~c346
 3|مسيرة مين هذي؟|جوليو سيزار|path:c174~c70~=كوينز بارك رينجرز~c208~c174
+1|مسيرة مين هذي؟|ستيفن جيرارد|path:c3~c303
+1|مسيرة مين هذي؟|روي كوستا|path:c208~c76~c81~c208
+1|مسيرة مين هذي؟|إدوين فان دير سار|path:c252~c69~c10~c13
+1|مسيرة مين هذي؟|أليساندرو ديل بييرو|path:=بادوفا~c69~=سيدني إف سي~=دلهي ديناموز
+1|مسيرة مين هذي؟|دانييلي دي روسي|path:c85~c177
+1|مسيرة مين هذي؟|دينيس بيركامب|path:c252~c70~c2
+1|مسيرة مين هذي؟|كارلوس تيفيز|path:c177~c340~c18~c13~c1~c69~c177~=شنغهاي شينهوا~c177
+1|مسيرة مين هذي؟|توني كروس|path:c92~c23
+1|مسيرة مين هذي؟|تياغو ألكانتارا|path:c28~c92~c3
+1|مسيرة مين هذي؟|جيرارد بيكيه|path:c13~c28
+1|مسيرة مين هذي؟|تشافي هيرنانديز|path:c28~=السد
+1|مسيرة مين هذي؟|أندريس إنييستا|path:c28~=فيسل كوبي~=نادي الإمارات
+1|مسيرة مين هذي؟|راؤول غونزاليس|path:c23~c119~=السد~=نيويورك كوزموس
+1|مسيرة مين هذي؟|ماركو فان باستن|path:c252~c81
+1|مسيرة مين هذي؟|جينارو غاتوزو|path:=بيروجيا~c259~=ساليرنيتانا~c81~=سيون
+1|مسيرة مين هذي؟|كولو توريه|path:=أسيك ميموزا~c2~c1~c3~c258
+2|مسيرة مين هذي؟|رود خوليت|path:=هارلم~c254~c255~c81~=سامبدوريا~c81~=سامبدوريا~c0
+2|مسيرة مين هذي؟|لوثار ماتيوس|path:c105~c92~c70~c92~c304
+2|مسيرة مين هذي؟|أوليفر كان|path:=كارلسروه~c92
+2|مسيرة مين هذي؟|روبرتو كارلوس|path:=أونياو ساو جواو~=بالميراس~c70~c23~c248~c340~=أنجي~=دلهي ديناموز
+2|مسيرة مين هذي؟|بيتر شمايكل|path:=غلادساكس هيرو~=هفيدوفري~=بروندبي~c13~c257~c4~c1
+2|مسيرة مين هذي؟|إستيبان كامبياسو|path:c307~c178~c23~c70~c320~c264
+2|مسيرة مين هذي؟|إزيكيل لافيتزي|path:=سان لورينزو~c83~c130~=خبي
+2|مسيرة مين هذي؟|سانتي كازورلا|path:c43~=ريكرياتيفو~c43~c310~c2~c43~=السد~=ريال أوفييدو
+2|مسيرة مين هذي؟|ريكاردو كواريزما|path:c257~c28~c209~c70~c247~=الأهلي (دبي)~c209~c247~=قاسم باشا~=فيتوريا غيماريش
+2|مسيرة مين هذي؟|سيماو سابروزا|path:c257~c28~c208~c24~c247~c31~=نورث إيست يونايتد
+2|مسيرة مين هذي؟|جواو موتينيو|path:c257~c209~c139~c19~c256
+2|مسيرة مين هذي؟|أردا توران|path:c249~c24~c28~c249
+2|مسيرة مين هذي؟|بير ميرتساكر|path:=هانوفر~c101~c2
+2|مسيرة مين هذي؟|جيروم بواتينغ|path:c311~c113~c1~c92~c137~=ساليرنيتانا~=لاسك
+2|مسيرة مين هذي؟|فيليبو إنزاغي|path:=بياتشينزا~c84~c71~c69~c81
+2|مسيرة مين هذي؟|فرناندو ريدوندو|path:c317~=تينيريفي~c23~c81
+3|مسيرة مين هذي؟|بيبي رينا|path:c28~c43~c3~c92~c83~c81~c79~c43~c74
+3|مسيرة مين هذي؟|روبي كين|path:c19~=كوفنتري~c70~c20~c17~c3~c17~c303~=أتلتيكو دي كولكاتا
+3|مسيرة مين هذي؟|خافيير زانيتي|path:=تايريس~=بانفيلد~c70
+3|مسيرة مين هذي؟|والتر صامويل|path:c318~c177~c85~c23~c70~c280
+3|مسيرة مين هذي؟|بابلو أيمار|path:c178~c41~=سرقسطة~c208~=جوهور دار التعظيم~c178
+3|مسيرة مين هذي؟|فرناندو يورينتي|path:c26~c69~c40~=سوانزي~c17~c83~c87~=إيبار
+3|مسيرة مين هذي؟|روبرتو سولدادو|path:c23~c34~c41~c17~c43~c248~c54~=ليفانتي
+3|مسيرة مين هذي؟|برونو ألفيش|path:c209~=زينيت~c248~c73~c259~c84~c264~=أبولون سميرنيس
+3|مسيرة مين هذي؟|نايجل دي يونغ|path:c252~c113~c1~c81~c303~c249~c104~=الأهلي القطري~=الشحانية
+3|مسيرة مين هذي؟|هاكان شوكور|path:=سكاريا سبور~=بورصة سبور~c249~c86~c249~c70~c84~=بلاكبيرن~c249
+3|مسيرة مين هذي؟|جاي جاي أوكوتشا|path:=نويكيرشن~c98~c248~c130~=بولتون~=نادي قطر~=هال سيتي
+3|مسيرة مين هذي؟|نوانكو كانو|path:=إيوانيانوو~c252~c70~c2~=وست بروميتش~=بورتسموث
+3|مسيرة مين هذي؟|ينس ليمان|path:c119~c81~c93~c2~c96~c2
+3|مسيرة مين هذي؟|يورغن كلينسمان|path:=شتوتغارت كيكرز~c96~c70~c139~c17~c92~=سامبدوريا~c17
+3|مسيرة مين هذي؟|فريدي ليونغبرغ|path:=هالمستاد~c2~c18~=سياتل ساوندرز~c321~c258~=شيميزو إس-بالس~=مومباي سيتي
+3|مسيرة مين هذي؟|مهدي بن عطية|path:=كليرمون~c87~c85~c92~c69~=الدحيل~=كاراغومروك
 `},
 {n:'الأقرب',i:'target',c:'#00838f',q:`
 1|في أي سنة انولد كريستيانو رونالدو؟|1985|num:1985
@@ -11836,6 +11980,54 @@ window.SJ_BANK=[
 3|كم مباراة لعب ريان غيغز مع مانشستر يونايتد في كل البطولات؟|963 مباراة|num:963
 3|كم هدف سجل رونالدو البرازيلي في كأس العالم (كل مشاركاته)؟|15 هدف|num:15
 3|كم مباراة دولية لعب الحارس بيتر شيلتون مع إنجلترا (رقم قياسي)؟|125 مباراة|num:125
+1|كم ارتفاع برج ساعة بيغ بن في لندن بالمتر؟|96 متر|num:96
+1|في أي سنة انولد ليونيل ميسي؟|1987|num:1987
+1|كم ارتفاع أبراج الكويت (البرج الكبير) بالمتر؟|187 متر|num:187
+1|في أي سنة انطلق تطبيق إنستغرام؟|2010|num:2010
+1|كم ملعب استضاف مباريات كأس العالم 2022 في قطر؟|8 ملاعب|num:8
+1|كم ارتفاع تمثال الحرية مع القاعدة بالمتر؟|93 متر|num:93
+1|كم هدف دولي سجل ميسي مع الأرجنتين لين نهاية كأس العالم 2022؟|98 هدف|num:98
+1|كم كان عمر كريستيانو رونالدو لما فاز بيورو 2016؟|31 سنة|num:31
+1|كم كيلومتر تقريباً المسافة بالسيارة بين مدينة الكويت والرياض؟|حوالي 680 كم|num:680
+1|كم دقيقة مدة مباراة كرة القدم كاملة مع الأشواط الإضافية (بدون وقت بدل ضايع)؟|120 دقيقة|num:120
+1|كم مليون تقريباً عدد سكان مصر (2024)؟|حوالي 107 مليون|num:107
+1|كم ارتفاع حلقة السلة عن الأرض بالسنتيمتر؟|305 سم|num:305
+1|كم كيلومتر تقريباً المسافة بالسيارة بين الرياض والدمام؟|حوالي 400 كم|num:400
+1|كم موسم لعب ميسي مع الفريق الأول لبرشلونة (2004-2021)؟|17 موسم|num:17
+1|كم مرة فاز ميسي بالدوري الإسباني؟|10 مرات|num:10
+1|كم متر طول الحارة الأولى في مضمار ألعاب القوى؟|400 متر|num:400
+2|كم كيلومتر طول سور الصين العظيم بكل فروعه (حسب مسح الصين 2012)؟|21,196 كم|num:21196
+2|كم هدف سجل كريستيانو رونالدو مع يوفنتوس في كل البطولات؟|101 هدف|num:101
+2|كم مباراة لعب كريستيانو رونالدو مع مانشستر يونايتد في كل البطولات (الفترتين)؟|346 مباراة|num:346
+2|كم مباراة لعب إيكر كاسياس مع ريال مدريد في كل البطولات؟|725 مباراة|num:725
+2|كم ارتفاع برج المملكة في الرياض بالمتر؟|302 متر|num:302
+2|كم ارتفاع برج الفيصلية في الرياض بالمتر؟|267 متر|num:267
+2|كم كيلومتر مربع تقريباً مساحة قطر؟|حوالي 11,600 كم²|num:11600
+2|في أي سنة انطلق دوري أبطال أوروبا بهالاسم ونظامه الجديد؟|1992|num:1992
+2|كم هدف سجل رونالدو البرازيلي مع برشلونة في موسمه الوحيد 1996-1997 (كل البطولات)؟|47 هدف|num:47
+2|كم كيلومتر قطر الأرض تقريباً؟|حوالي 12,742 كم|num:12742
+2|كم مليون تقريباً عدد سكان قطر (2024)؟|حوالي 3 مليون|num:3
+2|في أي سنة فازت السعودية بكأس آسيا لأول مرة؟|1984|num:1984
+2|كم هدف دولي سجل تييري هنري مع منتخب فرنسا؟|51 هدف|num:51
+2|كم سنة تقريباً استمرت الدولة العثمانية (1299-1922)؟|623 سنة|num:623
+2|كم مباراة لعب كريستيانو رونالدو مع ريال مدريد في كل البطولات؟|438 مباراة|num:438
+2|كم كيلومتر طول قناة بنما تقريباً؟|حوالي 82 كم|num:82
+3|كم متر طول سفينة تايتانيك تقريباً؟|حوالي 269 متر|num:269
+3|كم ثانية الرقم العالمي لأوسين بولت في سباق 200 متر؟|19.19 ثانية|num:19.19
+3|كم متر الرقم العالمي للوثب الطويل (مايك باول 1991)؟|8.95 متر|num:8.95
+3|كم هدف سجل غيرد مولر في الدوري الألماني؟|365 هدف|num:365
+3|كم سنة قضى نيلسون مانديلا في السجن؟|27 سنة|num:27
+3|كم هدف سجل بيليه في كل مشاركاته بكأس العالم؟|12 هدف|num:12
+3|في أي سنة تأسس نادي الزمالك؟|1911|num:1911
+3|في أي سنة تأسس النادي الأهلي المصري؟|1907|num:1907
+3|كم ارتفاع برج طوكيو سكاي تري بالمتر؟|634 متر|num:634
+3|كم هكتار تقريباً مساحة دولة الفاتيكان؟|حوالي 44 هكتار|num:44
+3|كم ارتفاع برج سي إن في تورونتو بالمتر؟|553 متر|num:553
+3|كم ارتفاع برجي بتروناس في كوالالمبور بالمتر؟|452 متر|num:452
+3|كم مليار سنة تقريباً عمر كوكب الأرض؟|حوالي 4.54 مليار|num:4.54
+3|في أي سنة انلعبت أول مباراة دولية رسمية بالتاريخ (إسكتلندا ضد إنجلترا)؟|1872|num:1872
+3|كم هدف سجل الحارس البرازيلي روجيريو سيني في مسيرته؟|131 هدف|num:131
+3|كم كيلو تقريباً وزن مجسم كأس العالم الحالي (من الذهب الخالص 18 قيراط)؟|حوالي 6.1 كيلو|num:6.1
 `},
 {n:'نتيجة المباراة',i:'soccer-ball',c:'#2e7d32',q:`
 1|السعودية ضد الأرجنتين، كأس العالم 2022|2-1 للسعودية|vs:sa~ar
@@ -11940,110 +12132,206 @@ window.SJ_BANK=[
 3|ميلان ضد ليفربول، نهائي دوري الأبطال 2007|2-1 لميلان|vs:c81~c3
 3|بورتو ضد موناكو، نهائي دوري الأبطال 2004|3-0 لبورتو|vs:c209~c139
 3|إسبانيا ضد ألمانيا، نهائي يورو 2008|1-0 لإسبانيا|vs:es~de
+1|برشلونة ضد باريس سان جيرمان، إياب دور الـ16 بدوري الأبطال 2017|6-1 لبرشلونة (ريمونتادا)|vs:c28~c130
+1|ريال مدريد ضد برشلونة، الكلاسيكو (مايو 2009 في البرنابيو)|2-6 لبرشلونة|vs:c23~c28
+1|ليفربول ضد برشلونة، إياب نصف نهائي دوري الأبطال 2019 (أنفيلد)|4-0 لليفربول|vs:c3~c28
+1|برشلونة ضد بايرن ميونخ، ربع نهائي دوري الأبطال 2020 (لشبونة)|2-8 لبايرن|vs:c28~c92
+1|ليفربول ضد ميلان، نهائي دوري الأبطال 2005 (إسطنبول)|3-3، وليفربول فاز بالترجيح 3-2|vs:c3~c81
+1|قطر ضد الإكوادور، افتتاح كأس العالم 2022|0-2 للإكوادور|vs:qa~ec
+1|إسبانيا ضد كوستاريكا، كأس العالم 2022|7-0 لإسبانيا|vs:es~cr
+1|فرنسا ضد المغرب، نصف نهائي كأس العالم 2022|2-0 لفرنسا|vs:fr~ma
+1|ليفربول ضد مانشستر يونايتد، الدوري الإنجليزي (مارس 2023)|7-0 لليفربول|vs:c3~c13
+1|توتنهام ضد ليفربول، نهائي دوري الأبطال 2019 (مدريد)|0-2 لليفربول|vs:c17~c3
+1|باريس سان جيرمان ضد إنتر ميلان، نهائي دوري الأبطال 2025 (ميونخ)|5-0 لباريس|vs:c130~c70
+1|روسيا ضد السعودية، افتتاح كأس العالم 2018|5-0 لروسيا|vs:ru~sa
+1|إسبانيا ضد إنجلترا، نهائي يورو 2024 (برلين)|2-1 لإسبانيا|vs:es~gb-eng
+1|إنجلترا ضد آيسلندا، دور الـ16 بيورو 2016|1-2 لآيسلندا|vs:gb-eng~is
+1|ريال مدريد ضد برشلونة، الكلاسيكو (نوفمبر 2015 في البرنابيو)|0-4 لبرشلونة|vs:c23~c28
+1|كرواتيا ضد البرازيل، ربع نهائي كأس العالم 2022|1-1، وكرواتيا فازت بالترجيح 4-2|vs:hr~br
+2|إنجلترا ضد إيران، كأس العالم 2022|6-2 لإنجلترا|vs:gb-eng~ir
+2|البرتغال ضد سويسرا، دور الـ16 بكأس العالم 2022|6-1 للبرتغال|vs:pt~ch
+2|البرازيل ضد كوريا الجنوبية، دور الـ16 بكأس العالم 2022|4-1 للبرازيل|vs:br~kr
+2|مانشستر سيتي ضد مانشستر يونايتد، الدوري الإنجليزي (أكتوبر 2022)|6-3 لمانشستر سيتي|vs:c1~c13
+2|توتنهام ضد مانشستر يونايتد، نهائي الدوري الأوروبي 2025 (بلباو)|1-0 لتوتنهام|vs:c17~c13
+2|ريال مدريد ضد برشلونة، نهائي كأس السوبر الإسباني 2025 (جدة)|2-5 لبرشلونة|vs:c23~c28
+2|ريال مدريد ضد برشلونة، نهائي كأس السوبر الإسباني 2024 (الرياض)|4-1 لريال مدريد|vs:c23~c28
+2|برشلونة ضد إنتر ميلان، ذهاب نصف نهائي دوري الأبطال 2025|3-3|vs:c28~c70
+2|ريال مدريد ضد أياكس، إياب دور الـ16 بدوري الأبطال 2019 (البرنابيو)|1-4 لأياكس|vs:c23~c252
+2|ألمانيا ضد الأرجنتين، ربع نهائي كأس العالم 2010|4-0 لألمانيا|vs:de~ar
+2|الأرجنتين ضد ألمانيا الغربية، نهائي كأس العالم 1986|3-2 للأرجنتين|vs:ar~de
+2|الأرجنتين ضد كولومبيا، نهائي كوبا أمريكا 2024|1-0 للأرجنتين (بعد التمديد)|vs:ar~co
+2|السعودية ضد مصر، كأس العالم 2018|2-1 للسعودية|vs:sa~eg
+2|تشيلسي ضد ريال بيتيس، نهائي دوري المؤتمر الأوروبي 2025|4-1 لتشيلسي|vs:c0~c38
+2|إسبانيا ضد ألمانيا، نصف نهائي كأس العالم 2010|1-0 لإسبانيا|vs:es~de
+2|هولندا ضد البرازيل، ربع نهائي كأس العالم 2010|2-1 لهولندا|vs:nl~br
+3|الكاميرون ضد البرازيل، كأس العالم 2022|1-0 للكاميرون|vs:cm~br
+3|المغرب ضد إيران، كأس العالم 2018|0-1 لإيران|vs:ma~ir
+3|بنما ضد تونس، كأس العالم 2018|1-2 لتونس|vs:pa~tn
+3|مصر ضد الأوروغواي، كأس العالم 2018|0-1 للأوروغواي|vs:eg~uy
+3|ليفربول ضد نيوكاسل، الدوري الإنجليزي (أبريل 1996)|4-3 لليفربول|vs:c3~c14
+3|ديبورتيفو لا كورونيا ضد ميلان، إياب ربع نهائي دوري الأبطال 2004|4-0 لديبورتيفو|vs:c335~c81
+3|الإمارات ضد قطر، نصف نهائي كأس آسيا 2019 (أبوظبي)|0-4 لقطر|vs:ae~qa
+3|اليابان ضد أستراليا، نهائي كأس آسيا 2011|1-0 لليابان (بعد التمديد)|vs:jp~au
+3|الأرجنتين ضد المكسيك، كأس العالم 2022|2-0 للأرجنتين|vs:ar~mx
+3|السعودية ضد المكسيك، كأس العالم 2022|1-2 للمكسيك|vs:sa~mx
+3|بولندا ضد السعودية، كأس العالم 2022|2-0 لبولندا|vs:pl~sa
+3|أستراليا ضد الدنمارك، كأس العالم 2022|1-0 لأستراليا|vs:au~dk
+3|اليابان ضد إسبانيا، كأس العالم 2022|2-1 لليابان|vs:jp~es
+3|كوريا الجنوبية ضد البرتغال، كأس العالم 2022|2-1 لكوريا الجنوبية|vs:kr~pt
+3|الأرجنتين ضد أستراليا، دور الـ16 بكأس العالم 2022|2-1 للأرجنتين|vs:ar~au
+3|ويلز ضد إيران، كأس العالم 2022|0-2 لإيران|vs:gb-wls~ir
 `},
 {n:'هندسة البترول',i:'drop',c:'#37474f',q:`
-1|كم لتر تقريباً في برميل النفط الواحد؟|159 لتر (42 جالون)
-1|وش اسم أكبر حقل نفط بري في العالم، وهو في السعودية؟|حقل الغوار
-1|وش اسم أكبر حقل نفطي في الكويت؟|حقل برقان
-1|وش اسم منظمة الدول المصدرة للبترول باختصارها الإنجليزي؟|أوبك (OPEC)
-1|في أي مدينة سعودية مقر أرامكو الرئيسي؟|الظهران
-1|وش اسم أول بئر نفط تجاري في السعودية (اكتُشف 1938)؟|بئر الدمام رقم 7 (بئر الخير)
-1|النفط والغاز يتكونون من بقايا وش؟|كائنات بحرية دقيقة (عوالق) مدفونة من ملايين السنين
-1|وش اسم المنشأة اللي تحوّل النفط الخام لبنزين وديزل وغيرها؟|المصفاة (مصفاة تكرير)
-1|في أي مدينة تأسست أوبك سنة 1960؟|بغداد
-1|وش اسم الأنبوب الطويل اللي ينقل النفط لمسافات بعيدة؟|خط الأنابيب (بايبلاين)
-1|وش اسم شركة النفط الوطنية الكويتية؟|مؤسسة البترول الكويتية (KPC)
-1|وش اسم المنصة اللي تحفر آبار النفط في البحر؟|منصة حفر بحرية (أوفشور)
-1|وش اسم البرج الحديدي اللي يرفع أدوات الحفر فوق البئر؟|برج الحفر (ديريك)
-1|وش اسم أكبر حقل نفط بحري في العالم، وهو في السعودية؟|حقل السفانية
-1|وش الدولة اللي عندها أكبر احتياطي نفط مؤكد في العالم؟|فنزويلا
-2|وش معنى API في وصف النفط الخام (API gravity)؟|معهد البترول الأمريكي (مقياس كثافة النفط)
-2|النفط اللي درجة API حقته عالية، خفيف ولا ثقيل؟|خفيف
-2|وش اسم الصخرة اللي يتجمع فيها النفط وتكون فيها مسامات؟|الصخر الخازن (المكمن)
-2|وش اسم الصخرة غير المنفذة اللي تحبس النفط فوق المكمن؟|صخرة الغطاء (Cap rock)
-2|وش اسم السائل اللي يُضخ أثناء الحفر عشان يبرد الرأس ويرفع الفتات؟|طين الحفر (Drilling mud)
-2|وش اسم الجهاز اللي يمنع انفجار البئر لو زاد الضغط فجأة؟|مانع الانفجار (BOP)
-2|وش اسم عملية تكسير الصخور بضخ سوائل بضغط عالي عشان يطلع النفط والغاز؟|التكسير الهيدروليكي (Fracking)
-2|وش اسم عملية فصل النفط الخام لمكونات حسب درجة غليانها؟|التقطير التجزيئي
-2|وش اسم المضخة اللي شكلها يتحرك فوق وتحت مثل راس الحمار؟|مضخة الشفط (Pumpjack / Nodding donkey)
-2|وش اسم النفط اللي فيه نسبة كبريت عالية؟|نفط حامض (Sour crude)
-2|وش يسمون الغاز اللي يطلع مع النفط من البئر؟|الغاز المصاحب
-2|وش اسم الخاصية اللي تقيس قدرة الصخرة إنها تخلي السوائل تمر فيها؟|النفاذية (Permeability)
-2|وش اسم الخاصية اللي تقيس نسبة الفراغات في الصخرة؟|المسامية (Porosity)
-2|وش اسم الحفر اللي يمشي أفقي داخل الطبقة بدل ما يكون عمودي؟|الحفر الأفقي
-2|وش وحدة قياس النفاذية في هندسة المكامن؟|الدارسي (Darcy)
-2|وش اسم خام القياس الأوروبي المشهور لأسعار النفط؟|خام برنت
-3|وش اسم المعادلة اللي تصف تدفق السوائل خلال وسط مسامي؟|قانون دارسي
-3|وش اسم الضغط اللي يبدأ فيه الغاز ينفصل من النفط داخل المكمن؟|ضغط نقطة الفقاعة (Bubble point)
-3|وش يرمز Bo في هندسة المكامن؟|معامل حجم التكوين للنفط (Formation volume factor)
-3|وش اسم طريقة الاستخلاص اللي تضخ ماء في المكمن عشان تحافظ على الضغط؟|الحقن المائي (Waterflooding)
-3|وش اسم مرحلة الاستخلاص اللي تستخدم حقن CO2 أو بخار أو كيماويات؟|الاستخلاص المعزز (EOR / الثالثي)
-3|وش اسم السجل اللي يقيس الإشعاع الطبيعي للصخور عشان يميز الطين؟|سجل أشعة غاما (Gamma ray log)
-3|وش اسم المعادلة اللي تحسب تشبع الماء من سجلات المقاومة؟|معادلة آرتشي (Archie)
-3|وش اسم الاختبار اللي يقفل البئر ويقيس ارتفاع الضغط مع الوقت؟|اختبار تراكم الضغط (Pressure build-up test)
-3|وش يسمون نسبة النفط اللي ممكن نطلعه من النفط الموجود في المكمن؟|معامل الاستخلاص (Recovery factor)
-3|وش اسم الوحدة في المصفاة اللي تكسّر الجزيئات الثقيلة بمحفز وحرارة؟|وحدة التكسير التحفيزي (FCC)
-3|وش اسم الأداة اللي تنزل مع الأنابيب وتتحكم بتدفق البئر من تحت؟|صمام الأمان تحت السطح (SSSV)
-3|وش اسم الظاهرة لما الماء يطلع للبئر على شكل مخروط من تحت النفط؟|التمخرط المائي (Water coning)
-3|وش اسم الرسم البياني اللي يربط معدل الإنتاج بالضغط في قاع البئر؟|منحنى أداء التدفق (IPR)
-3|وش اسم الطريقة اللي تضخ غاز في عمود الإنتاج عشان يخف وزن السائل ويطلع؟|الرفع بالغاز (Gas lift)
-3|وش اسم خط الأنابيب السعودي اللي ينقل النفط من الشرقية لينبع؟|خط شرق-غرب (بترولاين)
-1|وش اسم المادة السوداء اللزجة اللي تتبقى من تكرير النفط وتُستخدم في رصف الشوارع؟|الأسفلت (القار)
-1|وش الوقود اللي تمشي عليه أغلب الشاحنات الكبيرة؟|الديزل
-1|وش اسم الوقود اللي تستخدمه الطيارات النفاثة؟|وقود الطائرات (الكيروسين / جت فيول)
-1|وش اسم السفينة العملاقة اللي تنقل النفط عبر البحر؟|ناقلة النفط
-1|وش اسم الرقم اللي يحدد جودة البنزين (مثل 91 و95)؟|رقم الأوكتان
-1|في أي سنة اكتُشف النفط في الكويت (حقل برقان)؟|1938
-1|وش اسم الغاز اللي يتعبى في أسطوانات الطبخ في البيوت؟|غاز البترول المسال (LPG، بروبان وبيوتان)
-1|وش اسم الحقل البحري المشترك بين السعودية والكويت؟|حقل الخفجي (المنطقة المقسومة)
-1|النفط الخام أخف من الماء ولا أثقل؟|أخف (لذلك يطفو)
-1|وش اسم الحفرة الطويلة اللي نحفرها في الأرض عشان نطلع النفط؟|البئر
-1|وش اسم المادة البلاستيكية والكيماويات اللي تُصنع من النفط والغاز؟|البتروكيماويات
-1|وش اسم أكبر حقل غاز في العالم، مشترك بين قطر وإيران؟|حقل الشمال (بارس الجنوبي)
-1|وش اسم الشركة الإماراتية الوطنية للنفط في أبوظبي؟|أدنوك
-1|وش اسم شركة النفط الوطنية القطرية؟|قطر للطاقة
-1|وش الدولة اللي تعتبر أكبر منتج للنفط في العالم في السنوات الأخيرة؟|أمريكا
-1|وش اسم النفط اللي يطلع من الصخور الطينية في أمريكا بالتكسير؟|النفط الصخري
-1|كم جالون في برميل النفط؟|42 جالون
-1|وش الدولة العربية اللي فيها حقل الرميلة العملاق؟|العراق
-1|وش اسم المدينة الصناعية السعودية على الخليج المشهورة بالبتروكيماويات؟|الجبيل
-2|وش اسم الأنبوب الفولاذي اللي يُركب داخل البئر ويُثبت بالإسمنت؟|أنبوب التغليف (Casing)
-2|وش اسم الأداة اللي تقطع الصخر في أسفل عمود الحفر؟|رأس الحفر (Drill bit)
-2|وش اسم الأنابيب اللي تدور وتنقل الحركة من السطح لرأس الحفر؟|أنابيب الحفر (Drill pipe)
-2|وش اسم عملية ضخ الإسمنت بين التغليف وجدار البئر؟|التسميت (Cementing)
-2|وش اسم مجموعة الصمامات اللي تُركب فوق البئر المنتج وتتحكم بالتدفق؟|شجرة الكريسماس (Christmas tree)
-2|وش اسم عملية تثقيب التغليف عشان يدخل النفط للبئر؟|التثقيب (Perforation)
-2|وش اسم الجهاز اللي يفصل النفط عن الماء والغاز في المنشآت السطحية؟|الفاصل (Separator)
-2|وش اسم الضغط اللي تكون فيه السوائل داخل المكمن؟|ضغط المكمن
-2|وش اسم الفترة اللي تنتج فيها البئر بدون مضخة بسبب ضغط المكمن؟|الإنتاج الطبيعي (التدفق الذاتي)
-2|وش اسم الطبقة اللي تكوّن الهيدروكربونات بعد دفنها وتسخينها؟|صخر المصدر (Source rock)
-2|وش اسم الشكل الجيولوجي المحدب اللي يحبس النفط مثل القبة؟|الطية المحدبة (Anticline)
-2|وش اسم المسح اللي يرسل موجات صوتية للأرض عشان يرسم الطبقات؟|المسح الزلزالي (السيزمي)
-2|وش اسم الخام الأمريكي المرجعي لأسعار النفط؟|غرب تكساس الوسيط (WTI)
-2|وش اسم المنطقة الجيولوجية اللي تجتمع فيها شروط تكوّن النفط وحبسه؟|النظام البترولي (Petroleum system)
-2|وش اسم الصمام الكبير اللي يتحكم بمعدل تدفق البئر (فتحة مقاس)؟|الخانق (Choke)
-2|وش اسم المضخة الكهربائية اللي تنزل داخل البئر لرفع السوائل؟|مضخة الغطس الكهربائية (ESP)
-2|وش اسم الغاز السام اللي ريحته مثل البيض الخربان ويطلع مع بعض النفط؟|كبريتيد الهيدروجين (H2S)
-2|وش اسم وحدة الضغط الشائعة في حقول النفط الأمريكية؟|psi (رطل لكل بوصة مربعة)
-3|وش اسم الأداة اللي تنزل بسلك داخل البئر عشان تسجل خصائص الصخور؟|أداة التسجيل البئري (Wireline logging tool)
-3|وش يقيس سجل النيوترون في البئر؟|المسامية (كمية الهيدروجين في الصخر)
-3|وش اسم المعادلة اللي تحسب كمية النفط في المكمن (STOIIP)؟|المعادلة الحجمية: 7758×A×h×φ×(1−Sw)/Bo
-3|وش يرمز Sw في هندسة المكامن؟|تشبع الماء (Water saturation)
-3|وش اسم آلية الإنتاج لما يتمدد الغاز المذاب ويدفع النفط؟|دفع الغاز المذاب (Solution gas drive)
-3|وش اسم آلية الإنتاج لما طبقة ماء تحت النفط تدفعه للأعلى؟|الدفع المائي (Water drive)
-3|وش اسم المنحنى اللي يستخدم لتوقع انخفاض إنتاج البئر مع الوقت؟|تحليل انحدار الإنتاج (Decline curve – Arps)
-3|وش اسم العامل اللي يصف ضرر أو تحسن حول البئر في اختبارات الضغط؟|عامل الجلد (Skin factor)
-3|وش اسم الحالة لما الغاز يتكثف لسائل داخل المكمن مع انخفاض الضغط؟|التكثف الرجعي (Retrograde condensation)
-3|وش اسم النسبة بين الغاز والنفط المنتج؟|نسبة الغاز إلى النفط (GOR)
-3|وش اسم الاختبار اللي يقيس ضغط وحرارة وخصائص عينة النفط بالمختبر؟|تحليل PVT
-3|وش يسمون الحفر اللي يكون فيه ضغط الطين أقل من ضغط التكوين عمداً؟|الحفر تحت التوازن (Underbalanced drilling)
-3|وش اسم الحادثة لما سوائل المكمن تدخل البئر بشكل غير متحكم فيه أثناء الحفر؟|الركلة (Kick)
-3|وش اسم الوحدة في المصفاة اللي تزيل الكبريت بالهيدروجين؟|المعالجة الهيدروجينية (Hydrotreating)
-3|وش اسم الوحدة في المصفاة اللي ترفع رقم الأوكتان للبنزين بإعادة ترتيب الجزيئات؟|وحدة التهذيب (Catalytic reforming)
-3|وش اسم المادة اللي تُضاف للطين عشان تزيد كثافته؟|الباريت (Barite)
-3|وش اسم الظاهرة لما الأنابيب تعلق في البئر بسبب فرق الضغط مع الجدار؟|الالتصاق التفاضلي (Differential sticking)
-3|وش اسم الحساب اللي يقيس كفاءة إزاحة الماء للنفط بين الآبار؟|كفاءة الكنس / الإزاحة (Sweep efficiency)
-3|وش اسم الحقل السعودي الضخم المشهور بالحفر الأفقي متعدد الفروع في الربع الخالي؟|حقل الشيبة
+1|Roughly how many litres are in one barrel of oil?|About 159 litres (42 US gallons)
+1|What is the world's largest onshore oil field, located in Saudi Arabia?|Ghawar
+1|What is Kuwait's largest oil field?|Burgan
+1|What is the acronym of the Organization of the Petroleum Exporting Countries?|OPEC
+1|In which Saudi city is Aramco headquartered?|Dhahran
+1|What was the first commercial oil well in Saudi Arabia (struck oil in 1938)?|Dammam No. 7 (the "Prosperity Well")
+1|Oil and gas form mainly from the remains of what?|Tiny marine organisms (plankton) buried for millions of years
+1|What is the facility that turns crude oil into gasoline, diesel and other products called?|A refinery
+1|In which city was OPEC founded in 1960?|Baghdad
+1|What do you call the long pipe system that carries oil over great distances?|A pipeline
+1|What is the name of Kuwait's national oil company?|Kuwait Petroleum Corporation (KPC)
+1|What do you call the platform that drills oil wells at sea?|An offshore drilling rig / platform
+1|What is the steel tower that holds the drilling equipment above a well called?|A derrick
+1|What is the world's largest offshore oil field, located in Saudi Arabia?|Safaniya
+1|Which country has the largest proven oil reserves in the world?|Venezuela
+2|What does "API" stand for in API gravity?|American Petroleum Institute (a measure of oil density)
+2|Is a crude with a high API gravity light or heavy?|Light
+2|What is the porous rock that holds oil and gas underground called?|Reservoir rock
+2|What is the impermeable rock layer that traps oil beneath it called?|Cap rock (seal)
+2|What fluid is pumped while drilling to cool the bit and carry cuttings to the surface?|Drilling mud (drilling fluid)
+2|What equipment shuts in a well to stop a blowout when pressure suddenly rises?|Blowout preventer (BOP)
+2|What is the process of cracking rock by pumping fluid at high pressure to release oil and gas?|Hydraulic fracturing (fracking)
+2|What process separates crude oil into fractions by boiling point?|Fractional distillation
+2|What is the up-and-down pump also called a "nodding donkey"?|A pumpjack (beam pump)
+2|What is crude oil with a high sulphur content called?|Sour crude
+2|What is the gas produced together with oil from a well called?|Associated gas
+2|Which rock property measures how easily fluids flow through it?|Permeability
+2|Which rock property measures the fraction of empty pore space?|Porosity
+2|What is drilling that runs sideways along the reservoir layer called?|Horizontal drilling
+2|What is the unit of permeability in reservoir engineering?|The darcy (millidarcy, mD)
+2|What is the famous European benchmark crude for oil prices?|Brent
+3|Which law describes fluid flow through a porous medium?|Darcy's law
+3|At what pressure does gas start coming out of solution in the reservoir oil?|Bubble point pressure
+3|What does Bo stand for in reservoir engineering?|Oil formation volume factor
+3|What recovery method injects water to maintain reservoir pressure?|Waterflooding
+3|What recovery stage uses CO2, steam or chemicals?|Enhanced oil recovery (EOR, tertiary recovery)
+3|Which log measures natural radioactivity to identify shale?|Gamma ray log
+3|Which equation calculates water saturation from resistivity logs?|Archie's equation
+3|Which test shuts in a well and records the pressure rise over time?|Pressure build-up test
+3|What is the fraction of the oil in place that can actually be produced called?|Recovery factor
+3|Which refinery unit breaks heavy molecules using a catalyst and heat?|Fluid catalytic cracking unit (FCC)
+3|Which downhole valve, run with the tubing, shuts the well in an emergency?|Subsurface safety valve (SSSV)
+3|What is it called when water rises into the well in a cone shape from below the oil?|Water coning
+3|Which curve relates a well's production rate to its bottomhole flowing pressure?|Inflow performance relationship (IPR)
+3|Which artificial lift method injects gas into the tubing to lighten the fluid column?|Gas lift
+3|What is the Saudi pipeline that carries crude from the Eastern Province to Yanbu called?|East-West Pipeline (Petroline)
+1|What black, sticky leftover from refining is used to pave roads?|Asphalt (bitumen)
+1|Which fuel do most large trucks run on?|Diesel
+1|What fuel do jet airplanes use?|Jet fuel (kerosene)
+1|What is the giant ship that carries oil across the sea called?|An oil tanker
+1|What number indicates gasoline quality (like 91 or 95)?|Octane number
+1|In which year was oil discovered in Kuwait (Burgan field)?|1938
+1|What gas is filled into household cooking cylinders?|LPG (liquefied petroleum gas: propane and butane)
+1|What offshore field is shared between Saudi Arabia and Kuwait?|Khafji (the Neutral Zone)
+1|Is crude oil lighter or heavier than water?|Lighter (it floats)
+1|What is the deep hole drilled into the ground to produce oil called?|A well
+1|What are the plastics and chemicals made from oil and gas called?|Petrochemicals
+1|What is the world's largest gas field, shared by Qatar and Iran?|North Field / South Pars
+1|What is the name of Abu Dhabi's national oil company?|ADNOC
+1|What is the name of Qatar's national energy company?|QatarEnergy
+1|Which country has been the world's largest oil producer in recent years?|The United States
+1|What is oil produced from shale rocks in the US by fracking called?|Shale oil (tight oil)
+1|How many US gallons are in one barrel of oil?|42 gallons
+1|Which Arab country is home to the giant Rumaila field?|Iraq
+1|Which Saudi industrial city on the Gulf is famous for petrochemicals?|Jubail
+2|What steel pipe is run into the well and cemented in place?|Casing
+2|What tool cuts the rock at the bottom of the drill string?|The drill bit
+2|What pipes rotate and transmit motion from the surface to the bit?|Drill pipe
+2|What is the operation of pumping cement between the casing and the wellbore wall called?|Cementing
+2|What is the assembly of valves on top of a producing well called?|Christmas tree
+2|What is the operation of shooting holes through casing so oil can enter the well called?|Perforating
+2|What surface vessel separates oil, water and gas?|A separator
+2|What is the pressure of the fluids inside the reservoir called?|Reservoir pressure
+2|What is it called when a well produces without a pump because of reservoir pressure?|Natural flow
+2|What is the rock in which hydrocarbons are generated after burial and heating called?|Source rock
+2|What is the arch-shaped fold that traps oil like a dome called?|An anticline
+2|Which survey sends sound waves into the ground to map the layers?|A seismic survey
+2|What is the American benchmark crude for oil prices?|West Texas Intermediate (WTI)
+2|What is the set of elements and processes needed to generate and trap oil called?|Petroleum system
+2|What device with a fixed or adjustable opening controls a well's flow rate?|A choke
+2|What electric pump is run inside the well to lift fluids?|Electric submersible pump (ESP)
+2|What toxic gas smells like rotten eggs and comes with some crude oils?|Hydrogen sulphide (H2S)
+2|What is the common pressure unit in American oilfields?|psi (pounds per square inch)
+3|What tool is lowered on a cable to record rock properties in a well?|Wireline logging tool
+3|What does a neutron log mainly measure?|Porosity (hydrogen content of the formation)
+3|What is the volumetric formula for STOIIP in field units?|7758 × A × h × φ × (1 − Sw) / Bo
+3|What does Sw stand for in reservoir engineering?|Water saturation
+3|What drive mechanism is driven by expansion of gas coming out of the oil?|Solution gas drive
+3|What drive mechanism uses an aquifer pushing the oil up?|Water drive
+3|What method forecasts a well's production decline over time?|Decline curve analysis (Arps)
+3|Which factor in well tests describes damage or stimulation around the wellbore?|Skin factor
+3|What is it called when gas condenses into liquid in the reservoir as pressure drops?|Retrograde condensation
+3|What is the ratio of produced gas to produced oil called?|Gas-oil ratio (GOR)
+3|Which lab analysis measures the pressure, volume and temperature behaviour of a fluid sample?|PVT analysis
+3|What is drilling with mud pressure deliberately below formation pressure called?|Underbalanced drilling
+3|What is the unplanned influx of formation fluids into the well while drilling called?|A kick
+3|Which refinery process removes sulphur using hydrogen?|Hydrotreating
+3|Which refinery unit raises gasoline octane by rearranging molecules?|Catalytic reforming
+3|Which mineral is added to drilling mud to increase its density?|Barite
+3|What is it called when pipe gets stuck against the wellbore wall due to pressure difference?|Differential sticking
+3|What measures how much of the reservoir a waterflood actually contacts and displaces?|Sweep efficiency
+3|Which Saudi field in the Empty Quarter is famous for multilateral horizontal wells?|Shaybah
+1|Which gas is the main component of natural gas?|Methane
+1|What is natural gas cooled to about −162 °C to ship it by sea called?|LNG (liquefied natural gas)
+1|What is OPEC+?|OPEC members plus other producers led by Russia
+1|What is the burning of unwanted gas at an oilfield called?|Gas flaring
+1|What is the name of Saudi Aramco's huge oil terminal on the Gulf coast, one of the largest in the world?|Ras Tanura
+1|Which sea strait carries about a fifth of the world's oil shipments?|Strait of Hormuz
+1|What does "bpd" mean in oil production figures?|Barrels per day
+1|What is the accident of oil leaking into the sea called?|An oil spill
+1|In which US state was the famous Drake well, the first commercial oil well (1859)?|Pennsylvania
+1|What is the name of Iraq's state oil marketing company?|SOMO
+1|Which Kuwaiti refinery, opened in 2023, is one of the largest in the Middle East?|Al-Zour refinery
+1|What is the name of Oman's national energy company?|OQ (formerly Oman Oil)
+1|What is the industry term for oil exploration and production?|Upstream
+1|What is the term for refining, marketing and selling fuel products?|Downstream
+1|What is the heaviest, thickest fraction left at the bottom of a distillation column called?|Residue (residual fuel oil / bitumen)
+1|What fossil fuel, also burned in power plants, is a black rock mined from the ground?|Coal
+2|What is the drill pipe section of heavy, thick pipes just above the bit called?|Drill collars
+2|What is the term for drilling a well at an angle to reach a target away from the rig?|Directional drilling
+2|What is the meaning of TVD in drilling?|True vertical depth
+2|What is the meaning of MD in drilling?|Measured depth (along the well path)
+2|What is the small pipe inside the casing through which oil flows to the surface?|Production tubing
+2|What device seals the space between tubing and casing downhole?|A packer
+2|What is the rock dust and chips brought up by mud while drilling called?|Cuttings
+2|What is a well drilled to discover a new oil field called?|A wildcat (exploration) well
+2|What is the term for a well that found no commercial oil or gas?|A dry hole
+2|What is the gas-liquid mix of light hydrocarbons that condenses at the surface from gas wells called?|Condensate
+2|Which rock type holds most of the oil in the Arabian Peninsula's big fields?|Carbonates (limestone and dolomite)
+2|What is the main sandstone reservoir of Kuwait's Burgan field?|Burgan Formation (Cretaceous sandstone)
+2|What is the main reservoir of Ghawar field?|Arab-D (Jurassic limestone)
+2|What is the term for the volume of oil originally in place in a reservoir?|OOIP / STOIIP
+2|What does LWD stand for in drilling?|Logging while drilling
+2|What does MWD stand for in drilling?|Measurement while drilling
+3|What is the API gravity formula?|API = 141.5 / SG − 131.5
+3|What is the hydrostatic pressure gradient of fresh water in psi/ft?|0.433 psi/ft
+3|What is the formula for hydrostatic mud pressure in field units?|P (psi) = 0.052 × mud weight (ppg) × TVD (ft)
+3|What is the pressure above which a formation fractures, measured in a leak-off test, called?|Fracture pressure (fracture gradient)
+3|What is the plot used in well testing to read permeability from the straight line of pressure vs log time?|Horner plot
+3|What is the name of the dimensionless number relating viscous to capillary forces in EOR?|Capillary number
+3|What is the ratio of displacing fluid mobility to displaced fluid mobility called?|Mobility ratio
+3|What is the term for the saturation of water that cannot be produced or moved?|Irreducible (connate) water saturation
+3|What term describes oil that remains trapped after a waterflood?|Residual oil saturation (Sor)
+3|What phenomenon in a waterflood creates finger-like water paths through the oil?|Viscous fingering
+3|Which material balance equation form is used to estimate gas in place from P/Z versus cumulative production?|P/Z plot (gas material balance)
+3|What is the gas deviation factor Z in the real gas law called?|Compressibility factor
+3|Which well control method circulates a kick out in two circulations?|The Driller's method
+3|Which well control method kills the well with heavy mud in one circulation?|Wait and Weight (Engineer's) method
+3|What type of drill bit uses fixed synthetic diamond cutters?|PDC bit (polycrystalline diamond compact)
+3|What is the name of the hydrocarbon deposits in a gas-condensate reservoir that drop out near the well and choke production?|Condensate banking (condensate blockage)
 `},
 {n:'علمين في علم',i:'flag',c:'#b71c1c',q:`
 1|هالعلم فيه علمين، وش هم؟|السعودية + البرازيل|flag2:sa~br
@@ -12151,6 +12439,54 @@ window.SJ_BANK=[
 3|هالعلم فيه علمين، وش هم؟|باربادوس + دومينيكا|flag2:bb~dm
 3|هالعلم فيه علمين، وش هم؟|إسواتيني + ناميبيا|flag2:sz~na
 3|هالعلم فيه علمين، وش هم؟|سورينام + غينيا بيساو|flag2:sr~gw
+1|هالعلم فيه علمين، وش هم؟|فرنسا + سوريا|flag2:fr~sy
+1|هالعلم فيه علمين، وش هم؟|روسيا + النمسا|flag2:ru~at
+1|هالعلم فيه علمين، وش هم؟|الأرجنتين + مصر|flag2:ar~eg
+1|هالعلم فيه علمين، وش هم؟|إسبانيا + أستراليا|flag2:es~au
+1|هالعلم فيه علمين، وش هم؟|قطر + إيران|flag2:qa~ir
+1|هالعلم فيه علمين، وش هم؟|الجزائر + الكويت|flag2:dz~kw
+1|هالعلم فيه علمين، وش هم؟|عُمان + اليابان|flag2:om~jp
+1|هالعلم فيه علمين، وش هم؟|الصين + البحرين|flag2:cn~bh
+1|هالعلم فيه علمين، وش هم؟|ليبيا + عُمان|flag2:ly~om
+1|هالعلم فيه علمين، وش هم؟|المكسيك + اليابان|flag2:mx~jp
+1|هالعلم فيه علمين، وش هم؟|قطر + كندا|flag2:qa~ca
+1|هالعلم فيه علمين، وش هم؟|الأردن + تونس|flag2:jo~tn
+1|هالعلم فيه علمين، وش هم؟|أستراليا + قطر|flag2:au~qa
+1|هالعلم فيه علمين، وش هم؟|كندا + أستراليا|flag2:ca~au
+1|هالعلم فيه علمين، وش هم؟|روسيا + قطر|flag2:ru~qa
+1|هالعلم فيه علمين، وش هم؟|تونس + الكويت|flag2:tn~kw
+2|هالعلم فيه علمين، وش هم؟|الأرجنتين + سلوفاكيا|flag2:ar~sk
+2|هالعلم فيه علمين، وش هم؟|تنزانيا + الصومال|flag2:tz~so
+2|هالعلم فيه علمين، وش هم؟|باكستان + هايتي|flag2:pk~ht
+2|هالعلم فيه علمين، وش هم؟|فنزويلا + غواتيمالا|flag2:ve~gt
+2|هالعلم فيه علمين، وش هم؟|أيرلندا + كوريا الشمالية|flag2:ie~kp
+2|هالعلم فيه علمين، وش هم؟|بولندا + لوكسمبورغ|flag2:pl~lu
+2|هالعلم فيه علمين، وش هم؟|البرتغال + السلفادور|flag2:pt~sv
+2|هالعلم فيه علمين، وش هم؟|السودان + جامايكا|flag2:sd~jm
+2|هالعلم فيه علمين، وش هم؟|ليبيا + فنزويلا|flag2:ly~ve
+2|هالعلم فيه علمين، وش هم؟|الفاتيكان + نيكاراغوا|flag2:va~ni
+2|هالعلم فيه علمين، وش هم؟|جنوب السودان + ألبانيا|flag2:ss~al
+2|هالعلم فيه علمين، وش هم؟|كوستاريكا + الدومينيكان|flag2:cr~do
+2|هالعلم فيه علمين، وش هم؟|باراغواي + أرمينيا|flag2:py~am
+2|هالعلم فيه علمين، وش هم؟|تشيلي + أوزبكستان|flag2:cl~uz
+2|هالعلم فيه علمين، وش هم؟|أيرلندا + أوزبكستان|flag2:ie~uz
+2|هالعلم فيه علمين، وش هم؟|فرنسا + هايتي|flag2:fr~ht
+3|هالعلم فيه علمين، وش هم؟|تايوان + توفالو|flag2:tw~tv
+3|هالعلم فيه علمين، وش هم؟|بابوا غينيا الجديدة + غينيا الاستوائية|flag2:pg~gq
+3|هالعلم فيه علمين، وش هم؟|هايتي + تيمور الشرقية|flag2:ht~tl
+3|هالعلم فيه علمين، وش هم؟|كازاخستان + ناورو|flag2:kz~nr
+3|هالعلم فيه علمين، وش هم؟|ليسوتو + توغو|flag2:ls~tg
+3|هالعلم فيه علمين، وش هم؟|بابوا غينيا الجديدة + سيراليون|flag2:pg~sl
+3|هالعلم فيه علمين، وش هم؟|ساموا + أنتيغوا وباربودا|flag2:ws~ag
+3|هالعلم فيه علمين، وش هم؟|سنغافورة + تيمور الشرقية|flag2:sg~tl
+3|هالعلم فيه علمين، وش هم؟|ناورو + بليز|flag2:nr~bz
+3|هالعلم فيه علمين، وش هم؟|بابوا غينيا الجديدة + أندورا|flag2:pg~ad
+3|هالعلم فيه علمين، وش هم؟|فانواتو + سانت كيتس ونيفيس|flag2:vu~kn
+3|هالعلم فيه علمين، وش هم؟|إثيوبيا + فيجي|flag2:et~fj
+3|هالعلم فيه علمين، وش هم؟|هندوراس + جزر مارشال|flag2:hn~mh
+3|هالعلم فيه علمين، وش هم؟|كينيا + المالديف|flag2:ke~mv
+3|هالعلم فيه علمين، وش هم؟|مالطا + غينيا الاستوائية|flag2:mt~gq
+3|هالعلم فيه علمين، وش هم؟|جامايكا + تونغا|flag2:jm~to
 `},
 {n:'مين يعرف أكثر؟',i:'lightning',c:'#e0a100',q:`
 1|مين يعرف أكثر؟ (منوّع)|—|duel:mix
@@ -12273,5 +12609,65 @@ window.SJ_BANK=[
 3|مين يعرف أكثر؟ (أعلام)|—|duel:flag
 3|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
 3|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+1|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+1|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+1|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+1|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+1|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+1|مين يعرف أكثر؟ (معالم)|—|duel:lm
+1|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+1|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+1|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+1|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+1|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+1|مين يعرف أكثر؟ (معالم)|—|duel:lm
+1|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+1|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+1|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+1|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+1|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+1|مين يعرف أكثر؟ (معالم)|—|duel:lm
+1|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+1|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+2|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+2|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+2|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+2|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+2|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+2|مين يعرف أكثر؟ (معالم)|—|duel:lm
+2|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+2|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+2|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+2|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+2|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+2|مين يعرف أكثر؟ (معالم)|—|duel:lm
+2|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+2|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+2|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+2|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+2|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+2|مين يعرف أكثر؟ (معالم)|—|duel:lm
+2|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+2|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+3|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+3|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+3|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+3|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+3|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+3|مين يعرف أكثر؟ (معالم)|—|duel:lm
+3|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+3|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+3|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+3|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+3|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+3|مين يعرف أكثر؟ (معالم)|—|duel:lm
+3|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+3|مين يعرف أكثر؟ (أعلام)|—|duel:flag
+3|مين يعرف أكثر؟ (شعارات أندية)|—|duel:club
+3|مين يعرف أكثر؟ (لاعبين)|—|duel:pl
+3|مين يعرف أكثر؟ (شعارات عالمية)|—|duel:logo
+3|مين يعرف أكثر؟ (معالم)|—|duel:lm
+3|مين يعرف أكثر؟ (منوّع)|—|duel:mix
+3|مين يعرف أكثر؟ (أعلام)|—|duel:flag
 `},
 ];
