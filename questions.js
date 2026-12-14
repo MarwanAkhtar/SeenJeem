@@ -13635,4 +13635,86 @@ window.SJ_BANK=[
 3|دولة بأمريكا الوسطى ما عندها جيش من 1948 ~ شعارها «Pura Vida» ~ وصلت ربع نهائي كأس العالم 2014 ~ عاصمتها سان خوسيه|كوستاريكا|hint:d
 2|دولة صغيرة بين البرازيل والأرجنتين ~ فازت بأول كأس عالم 1930 ~ بلد سواريز وكافاني ~ عاصمتها مونتيفيديو|الأوروغواي|hint:d
 `},
+{n:'بوستر فيلم أو مسلسل',i:'film-strip',c:'#8c3a3a',q:`
+3|وش اسم هالفيلم؟|300|ps:300-film
+2|وش اسم هالفيلم؟|مكان هادئ (A Quiet Place)|ps:a-quiet-place-film
+1|وش اسم هالفيلم؟|الرجل النملة (Ant-Man)|ps:ant-man-film
+1|وش اسم هالفيلم؟|أكوامان|ps:aquaman-film
+3|وش اسم هالفيلم؟|بيبي درايفر|ps:baby-driver
+2|وش اسم هالفيلم؟|باد بويز (Bad Boys for Life)|ps:bad-boys-for-life
+2|وش اسم هالفيلم؟|بيرد بوكس|ps:bird-box-film
+1|وش اسم هالفيلم؟|بلاك آدم|ps:black-adam-film
+3|وش اسم هالفيلم؟|كفرناحوم|ps:capernaum-film
+2|وش اسم هالفيلم؟|كابتن أمريكا: الحرب الأهلية|ps:captain-america-civil-war
+1|وش اسم هالفيلم؟|كابتن مارفل|ps:captain-marvel-film
+3|وش اسم هالفيلم؟|كازينو رويال (جيمس بوند)|ps:casino-royale-2006-film
+3|وش اسم هالفيلم؟|غائم مع احتمال تساقط كرات اللحم|ps:cloudy-with-a-chance-of-meatballs-film
+1|وش اسم هالفيلم؟|ديدبول وولفرين|ps:deadpool-wolverine
+2|وش اسم هالفيلم؟|المحقق بيكاتشو|ps:detective-pikachu-film
+3|وش اسم هالفيلم؟|دايفرجنت|ps:divergent-film
+1|وش اسم هالفيلم؟|دكتور سترينج|ps:doctor-strange-2016-film
+3|وش اسم هالفيلم؟|الأبديون (Eternals)|ps:eternals-film
+2|وش اسم هالفيلم؟|إكستراكشن|ps:extraction-2020-film
+1|وش اسم هالفيلم؟|السريع والغاضب 5 (Fast Five)|ps:fast-five
+2|وش اسم هالفيلم؟|فيوريوسا|ps:furiosa-a-mad-max-saga
+2|وش اسم هالفيلم؟|اخرج (Get Out)|ps:get-out
+2|وش اسم هالفيلم؟|المصارع 2|ps:gladiator-ii
+3|وش اسم هالفيلم؟|غلاس أونيون|ps:glass-onion-a-knives-out-mystery
+2|وش اسم هالفيلم؟|غودزيلا ضد كونغ|ps:godzilla-vs-kong
+2|وش اسم هالفيلم؟|الكبار (Grown Ups)|ps:grown-ups-film
+1|وش اسم هالفيلم؟|حراس المجرة|ps:guardians-of-the-galaxy-film
+3|وش اسم هالفيلم؟|هاكسو ريدج|ps:hacksaw-ridge
+1|وش اسم هالفيلم؟|هاري بوتر وحجر الفيلسوف|ps:harry-potter-and-the-philosopher-s-stone-film
+1|وش اسم هالفيلم؟|وحيد في المنزل 2|ps:home-alone-2-lost-in-new-york
+2|وش اسم هالفيلم؟|أنا أسطورة (I Am Legend)|ps:i-am-legend-film
+1|وش اسم هالفيلم؟|العصر الجليدي 3|ps:ice-age-dawn-of-the-dinosaurs
+1|وش اسم هالفيلم؟|قلباً وقالباً 2 (Inside Out 2)|ps:inside-out-2
+2|وش اسم هالفيلم؟|جومانجي (1995)|ps:jumanji-1995-film
+1|وش اسم هالفيلم؟|العالم الجوراسي|ps:jurassic-world
+3|وش اسم هالفيلم؟|سكاكين مسلولة (Knives Out)|ps:knives-out
+1|وش اسم هالفيلم؟|كونغ فو باندا 4|ps:kung-fu-panda-4
+1|وش اسم هالفيلم؟|لوغان|ps:logan-film
+2|وش اسم هالفيلم؟|ماليفيسنت|ps:maleficent-film
+1|وش اسم هالفيلم؟|رجل الفولاذ (Man of Steel)|ps:man-of-steel-film
+1|وش اسم هالفيلم؟|المينيونز|ps:minions-film
+3|وش اسم هالفيلم؟|المهمة المستحيلة 7 (Dead Reckoning)|ps:mission-impossible-dead-reckoning-part-one
+3|وش اسم هالفيلم؟|المهمة المستحيلة 6 (Fallout)|ps:mission-impossible-fallout
+3|وش اسم هالفيلم؟|نايت كراولر|ps:nightcrawler-film
+3|وش اسم هالفيلم؟|لا وقت للموت (جيمس بوند)|ps:no-time-to-die
+3|وش اسم هالفيلم؟|أوبليفيون|ps:oblivion-2013-film
+3|وش اسم هالفيلم؟|بول بلارت|ps:paul-blart-mall-cop
+2|وش اسم هالفيلم؟|بيرسي جاكسون|ps:percy-jackson-the-olympians-the-lightning-thief
+1|وش اسم هالفيلم؟|قراصنة الكاريبي 2|ps:pirates-of-the-caribbean-dead-man-s-chest
+3|وش اسم هالفيلم؟|ريدي بلاير وان|ps:ready-player-one-film
+2|وش اسم هالفيلم؟|شازام|ps:shazam-film
+2|وش اسم هالفيلم؟|شيرلوك هولمز (2009)|ps:sherlock-holmes-2009-film
+3|وش اسم هالفيلم؟|سكايفول (جيمس بوند)|ps:skyfall
+1|وش اسم هالفيلم؟|سونيك|ps:sonic-the-hedgehog-film
+1|وش اسم هالفيلم؟|ذا باتمان|ps:the-batman-film
+1|وش اسم هالفيلم؟|نارنيا|ps:the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe
+3|وش اسم هالفيلم؟|الشعوذة (The Conjuring)|ps:the-conjuring
+2|وش اسم هالفيلم؟|شفرة دافنشي|ps:the-da-vinci-code-film
+2|وش اسم هالفيلم؟|المعادل (The Equalizer)|ps:the-equalizer-film
+3|وش اسم هالفيلم؟|ما تخبئه لنا النجوم|ps:the-fault-in-our-stars-film
+2|وش اسم هالفيلم؟|الهوبيت|ps:the-hobbit-an-unexpected-journey
+3|وش اسم هالفيلم؟|الأيرلندي|ps:the-irishman
+2|وش اسم هالفيلم؟|فيلم الليغو|ps:the-lego-movie
+2|وش اسم هالفيلم؟|عداء المتاهة|ps:the-maze-runner-film
+3|وش اسم هالفيلم؟|المصاصة (The Pacifier)|ps:the-pacifier
+2|وش اسم هالفيلم؟|الحياة السرية للحيوانات الأليفة|ps:the-secret-life-of-pets
+1|وش اسم هالفيلم؟|فيلم عائلة سيمبسون|ps:the-simpsons-movie
+1|وش اسم هالفيلم؟|فيلم سوبر ماريو|ps:the-super-mario-bros-movie
+3|وش اسم هالفيلم؟|ذيب|ps:theeb
+2|وش اسم هالفيلم؟|طروادة|ps:troy-film
+1|وش اسم هالفيلم؟|الشفق (Twilight)|ps:twilight-2008-film
+3|وش اسم هالفيلم؟|أنشارتد|ps:uncharted-film
+1|وش اسم هالفيلم؟|فينوم|ps:venom-2018-film
+1|وش اسم هالفيلم؟|وول-إي|ps:wall-e
+3|وش اسم هالفيلم؟|ووندر (Wonder)|ps:wonder-film
+1|وش اسم هالفيلم؟|المرأة الخارقة|ps:wonder-woman-2017-film
+2|وش اسم هالفيلم؟|ونكا|ps:wonka-film
+2|وش اسم هالفيلم؟|الحرب العالمية زد|ps:world-war-z-film
+2|وش اسم هالفيلم؟|إكس مين: أيام الماضي المستقبلي|ps:x-men-days-of-future-past
+3|وش اسم هالفيلم؟|اسمك (Your Name)|ps:your-name
+`},
 ];
