@@ -13441,4 +13441,87 @@ window.SJ_BANK=[
 3|مين حارس دورتموند في نهائي دوري الأبطال 2024؟|غريغور كوبل
 3|أستون فيلا وصل ربع نهائي دوري الأبطال 2025، مين طلّعه؟|باريس سان جيرمان
 `},
+{n:'خمّن الصورة الكروية',i:'soccer-ball',c:'#ff6a3d',q:`
+1|نادي سعودي|الهلال (هلال)|rebus:🌙
+1|نادي سعودي|النصر (نصر)|rebus:✌️
+1|نادي إماراتي|العين (عين)|rebus:#human-eye
+1|نادي إماراتي|الجزيرة (جزيرة)|rebus:🏝️
+1|نادي إنجليزي|نيوكاسل (New + Castle)|rebus:🆕+#castle
+1|مصطلح كروي|هاتريك (Hat + Trick)|rebus:#fedora+🪄
+1|مصطلح كروي|فري كيك (Free + Kick)|rebus:🆓+🦵
+1|جائزة كروية|الحذاء الذهبي (Golden + Boot)|rebus:%#d4af37+#footwear
+1|شخص في الملعب|بول بوي (Ball + Boy)|rebus:#football+#boy
+1|بطولة سعودية|كأس الملك (كأس + ملك)|rebus:🥛+#crown
+1|لاعب إنجليزي معتزل|بيكهام (Bee + Cam)|rebus:🐝+#camera
+1|مصطلح كروي|ضربة مرمى (Goal + Kick)|rebus:🥅+🦵
+1|جائزة كروية|الكرة الذهبية (Golden + Ball)|rebus:%#d4af37+#football
+1|مصطلح كروي|كروس بار (Cross + Bar)|rebus:❌+🍫
+1|بطولة|السوبر (Super + Cup)|rebus:🦸+☕
+1|مصطلح كروي|الوقت الإضافي (Extra + Time)|rebus:➕+#watch
+1|مصطلح كروي|الكابتن (Cap + Tin)|rebus:🧢+🥫
+1|لاعب فرنسي|كانتي (Can + Tea)|rebus:🥫+#tea
+1|نادي سعودي|الشباب (ولد + ولد)|rebus:#boy+#boy
+1|مصطلح كروي|حارس المرمى (Goal + Key + Per)|rebus:🥅+🔑+=per
+1|بطولة|كأس آسيا (Asia + Cup)|rebus:🌏+☕
+2|نادي فرنسي|ليون (Lion)|rebus:#lion
+2|نادي إنجليزي|كريستال بالاس (Crystal + Palace)|rebus:💎+#castle
+2|نادي إنجليزي|بلاكبيرن (Black + Burn)|rebus:%#111111+🔥
+2|نادي إنجليزي|وست هام (West + Ham)|rebus:⬅️+🍖
+2|نادي إسباني|فياريال (Villa + Real)|rebus:#house+#coin
+2|نادي إنجليزي|سندرلاند (Sun + Der + Land)|rebus:☀️+=der+🏞️
+2|نادي ويلزي|سوانزي (Swan + Sea)|rebus:🦢+🌊
+1|نادي إنجليزي|وولفز (Wolves)|rebus:🐺+🐺
+1|نادي سعودي|التعاون (تعاون)|rebus:🤝
+2|نادي تونسي|النجم الساحلي (نجم + ساحل)|rebus:⭐+🏖️
+2|مصطلح كروي|بلنتي (Pen + Al + Tea)|rebus:🖊️+=al+#tea
+2|مصطلح كروي|كلين شيت (Clean + Sheet)|rebus:🧼+📄
+2|خطة دفاعية|ركن الباص (Park + The + Bus)|rebus:🅿️+=the+#bus
+2|مركز في الملعب|وينغر (Wing + Er)|rebus:🪽+=er
+2|مركز في الملعب|المهاجم الوهمي (False + 9)|rebus:❌+=9
+2|مصطلح كروي|ضربة مقصية (Bicycle + Kick)|rebus:🚲+🦵
+2|مصطلح كروي|ضربة العقرب (Scorpion + Kick)|rebus:🦂+🦵
+2|جائزة كروية|البالون دور (بالون + دور)|rebus:🎈+=دور
+2|بطولة|كأس العالم للأندية (Club + World + Cup)|rebus:♣️+🌍+☕
+1|لاعب كوري|سون (Sun)|rebus:☀️
+2|لاعب إنجليزي|رايس (Rice)|rebus:🍚
+2|لاعب إنجليزي|ستونز (Stones)|rebus:🪨+🪨
+2|لاعب إنجليزي|ووكر (Walker)|rebus:🚶
+2|لاعب غاني|بارتي (Party)|rebus:🎉
+2|لاعب بلجيكي معتزل|هازارد (Hazard)|rebus:⚠️
+2|لاعب إنجليزي|بالمر (Palm + Er)|rebus:#palm-tree+=er
+2|لاعب إنجليزي|بيلينغهام (Bell + Ing + Ham)|rebus:🔔+=ing+🍖
+2|لاعب هولندي معتزل|روبن (Robin)|rebus:🐦
+2|لاعب ألماني معتزل|كروس (Cross)|rebus:❌
+2|حكم في الملعب|لاينز مان (Lines + Man)|rebus:#ruler+#man
+2|لاعب سعودي|الغنام (غنم)|rebus:#sheep+#sheep
+2|لاعب سعودي|الشهري (شهر + ي)|rebus:📅+=ي
+3|نادي إنجليزي|بلاكبول (Black + Pool)|rebus:%#111111+🏊
+3|نادي إنجليزي|بولتون (Bolt + On)|rebus:🔩+=on
+3|نادي فرنسي|لانس (Lens)|rebus:🔍
+3|نادي فرنسي|نيس (Nice)|rebus:👍
+3|نادي إنجليزي|برايتون (Bright + On)|rebus:💡+=on
+3|نادي إنجليزي|فولهام (Full + Ham)|rebus:🌕+🍖
+3|نادي مغربي|الوداد (ود)|rebus:❤️
+3|نادي مغربي|الرجاء (رجاء)|rebus:🙏
+3|نادي سعودي|الفتح (فتح)|rebus:🔓
+3|مركز قديم|الليبرو / سويبر (Sweeper)|rebus:🧹
+3|مركز في الملعب|تارغت مان (Target + Man)|rebus:🎯+#man
+3|مصطلح كروي|بوكس تو بوكس (Box + 2 + Box)|rebus:#box+=2+#box
+3|مصطلح كروي|تشيب (Chip)|rebus:#french-fries
+3|مصطلح كروي|إنذار (Book + Ing)|rebus:#book+=ing
+3|سوق الانتقالات|فترة الانتقالات (Transfer + Window)|rebus:💸+#window
+3|بطولة إنجليزية|كأس كاراباو (Carabao + Cup)|rebus:🐃+☕
+3|بطولة|الكأس الذهبية (Gold + Cup)|rebus:%#d4af37+☕
+3|بطولة إنجليزية|الدرع الخيرية (Community + Shield)|rebus:👥+🛡️
+3|لاعب إيطالي معتزل|بوفون (Buffoon)|rebus:🤡
+3|لاعب إنجليزي معتزل|ماونت (Mason + Mount)|rebus:🧱+🏔️
+3|حارس تشيكي معتزل|تشيك (Check)|rebus:✅
+3|لاعب إنجليزي معتزل|شيرر (Shear + Er)|rebus:#scissors+=er
+3|لاعب إنجليزي معتزل|فاولر (Fowl + Er)|rebus:#chicken+=er
+3|لاعب إنجليزي معتزل|كراوتش (Crouch)|rebus:🧎
+3|لاعب سنغالي|ماني (Money)|rebus:💰
+3|لاعب سعودي|البريكان (بركان)|rebus:🌋
+3|لاعب برتغالي|سيلفا (Silver)|rebus:🥈
+3|مصطلح كروي|الهدف الذهبي (Golden + Goal)|rebus:%#d4af37+🥅
+`},
 ];
