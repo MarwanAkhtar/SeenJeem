@@ -128,6 +128,7 @@ transition:transform .35s var(--spring),box-shadow .3s;animation:popIn .55s var(
 .pk .art{position:absolute;inset:0;aspect-ratio:auto}
 .pk .lbl{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(0deg,rgba(18,7,6,.95) 30%,transparent);color:#fff;padding:34px 8px 10px;font-family:var(--disp);font-weight:400;font-size:20px;text-align:center}
 .pk:hover:not(:disabled){transform:translateY(-6px) rotate(-1.5deg);filter:none}
+.pk.out{opacity:.4;filter:grayscale(.8)}
 .pk[aria-pressed=true]{box-shadow:0 0 0 4px var(--sil),0 16px 40px rgba(0,0,0,.5);transform:translateY(-4px) scale(1.03)}
 .pk[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:2;background:rgba(18,7,6,.35)}
 .pk .badge{position:absolute;top:50%;left:50%;z-index:4;width:64px;height:64px;margin:-48px 0 0 -32px;border-radius:50%;background:var(--sil);color:var(--on);font-family:var(--disp);font-size:36px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:spinIn .5s var(--spring) both}
@@ -867,7 +868,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=65"></script>
+<script src="questions.js?v=66"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=26"></script>
 <script src="teams.js?v=5"></script>
@@ -1028,9 +1029,10 @@ const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return 
 const leftG=c=>{if(c.hex)return Math.floor(hexLeft()/25);const u=new Set(used[c.n]||[]),n=[0,0,0,0];c.q.forEach((x,i)=>{if(x.l>0&&!u.has(i))n[x.l]++});return Math.floor(Math.min(n[1],n[2],n[3])/2)};
 const gTxt=g=>g===0?'خلصت':g===1?'لعبة وحدة':g===2?'لعبتين':g<=10?g+' ألعاب':g+' لعبة';
 let firstPick=true;
+function toastMsg(t){let e=document.getElementById('sjToast');if(!e){e=document.createElement('div');e.id='sjToast';e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b1a14;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.4)';document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function renderPick(){
   let i=0;
-  const tileHTML=c=>{const k=pick.indexOf(c.n);return `<button class="pk" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small title="كم لعبة باقية بدون تكرار">${gTxt(leftG(c))}</small>${infoI(c.n)}</button>`};
+  const tileHTML=c=>{const k=pick.indexOf(c.n),out=k<0&&leftG(c)<1;return `<button class="pk${out?' out':''}" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small title="كم لعبة باقية بدون تكرار">${gTxt(leftG(c))}</small>${infoI(c.n)}</button>`};
   $('pk1').innerHTML=FAV.map(byName).filter(Boolean).map(tileHTML).join('');
   $('pk2').innerHTML=CATS.filter(c=>!FAV.includes(c.n)).map(tileHTML).join('');
   firstPick=false;
@@ -1041,11 +1043,11 @@ function renderPick(){
 for(const id of ['pk1','pk2'])$(id).onclick=e=>{
   if(e.target.closest('.info-i'))return;
   const b=e.target.closest('.pk');if(!b)return;const n=b.dataset.n;
-  if(pick.includes(n))pick=pick.filter(x=>x!==n);else if(pick.length<6){pick.push(n);const[x,y]=center(b);burst(x,y,16,['#d9d5d0','#d98b5c','#fff'])}
+  if(pick.includes(n))pick=pick.filter(x=>x!==n);else if(leftG(byName(n))<1){toastMsg('هالفئة خلصت أسئلتها، ما فيها أسئلة جديدة 🙏')}else if(pick.length<6){pick.push(n);const[x,y]=center(b);burst(x,y,16,['#d9d5d0','#d98b5c','#fff'])}
   renderPick();
 };
-$('rnd').onclick=()=>{const rest=CATS.map(c=>c.n).filter(n=>!pick.includes(n)).sort(()=>Math.random()-.5);while(pick.length<6&&rest.length)pick.push(rest.pop());firstPick=true;renderPick()};
-$('resetUsed').onclick=()=>{used={};store.set('sj2_used',used);renderPick()};
+$('rnd').onclick=()=>{const rest=CATS.filter(c=>leftG(c)>0).map(c=>c.n).filter(n=>!pick.includes(n)).sort(()=>Math.random()-.5);while(pick.length<6&&rest.length)pick.push(rest.pop());firstPick=true;renderPick()};
+$('resetUsed').onclick=()=>{if(!confirm('أكيد تبي تمسح سجل الأسئلة؟ بترجع كل الأسئلة اللي لعبتوها.'))return;used={};store.set('sj2_used',used);renderPick()};
 // أعلام: current countries first, then regions/organisations, then old flags
 function flagTier(x){const m=/^flag:(.+)$/.exec(x.img||'');if(!m)return 1;if(x.q.includes('قديم'))return 2;const c=m[1];return(/^[a-z]{2}$/.test(c)&&!['eu','un','aq'].includes(c))||/^gb-/.test(c)?0:1}
 function choose(c,level){
@@ -1060,7 +1062,7 @@ $('start').onclick=()=>{
   const t=[$('n0').value.trim()||DEF_NAMES[0],$('n1').value.trim()||DEF_NAMES[1]];
   const secs=Math.min(300,Math.max(5,+$('secs').value||60));
   store.set('sj_names3',t);store.set('sj_secs',secs);
-  if(pick.length!==6)return;
+  pick=pick.filter(n=>byName(n)&&leftG(byName(n))>0);if(pick.length!==6){renderPick();return}
   const cats=pick.map(n=>{const c=byName(n),cells=[];
     if(c.hex){VALS.forEach(v=>{cells.push({v,w:null},{v,w:null})});return{n,cells}}
     VALS.forEach((v,li)=>choose(c,li+1).forEach(qi=>cells.push({v,qi,w:null})));return{n,cells}});
@@ -1325,9 +1327,10 @@ let dz=null;
 function duelStop(){if(dz){clearInterval(dz.t);dz=null}}
 const DSRC={flag:['أعلام','flag'],club:['شعارات الأندية','club'],logo:['شعارات عالمية','logo'],pl:['جنسية اللاعب','pl'],lm:['معالم العالم','lm']};
 function duelPool(th,lv){const ks=th==='mix'?Object.keys(DSRC):[th],L=lv===1?[1]:lv===2?[1,2]:[2,3];let out=[];const seen=new Set();
-  for(const k of ks){const[cn,p]=DSRC[k],c=byName(cn);if(!c)continue;for(const q of c.q){if(!L.includes(q.l)||!q.img.startsWith(p+':'))continue;if(k==='flag'&&q.q.includes('قديم'))continue;
-    const code=q.img.slice(p.length+1);let a=q.a;if(k==='pl'){const m=q.q.match(/«(.+?)»/);if(!m)continue;a=m[1]}if(seen.has(k+code))continue;seen.add(k+code);out.push({k,code,a})}}
-  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+  for(const k of ks){const[cn,p]=DSRC[k],c=byName(cn);if(!c)continue;const U=new Set(used[cn]||[]);c.q.forEach((q,qi)=>{if(!L.includes(q.l)||!q.img.startsWith(p+':'))return;if(k==='flag'&&q.q.includes('قديم'))return;
+    const code=q.img.slice(p.length+1);let a=q.a;if(k==='pl'){const m=q.q.match(/«(.+?)»/);if(!m)return;a=m[1]}if(seen.has(k+code))return;seen.add(k+code);out.push({k,code,a,cn,qi,u:U.has(qi)})})}
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}out.sort((x,y)=>x.u-y.u);return out}
+function duelMark(x){if(!x||x.cn==null)return;const u=new Set(used[x.cn]||[]);if(u.has(x.qi))return;u.add(x.qi);used[x.cn]=[...u];store.set('sj2_used',used)}
 function duelImg(x){const src={flag:flagSrc(x.code),club:`clubs/${x.code}.webp`,logo:`logos/${x.code}.svg`,pl:`pl/${x.code}.webp`,lm:`lm/${x.code}.webp`}[x.k];return `<img class="dzi ${x.k}" src="${src}" alt="">`}
 function duelStart(im,th,lv){duelStop();const deck=duelPool(th,lv);if(!deck.length){im.innerHTML='';return}
   const D=dz={deck,wait:false,i:0,turn:0,full:30,secs:[30,30],t:null,run:false,over:false,peek:false};
@@ -1342,7 +1345,7 @@ function duelStart(im,th,lv){duelStop();const deck=duelPool(th,lv);if(!deck.leng
   const pre=x=>{const u=srcOf(x);if(D.pre.has(u))return D.pre.get(u);const g=new Image();g.decoding='async';g.className='dzi '+x.k;g.alt='';
     const pr=new Promise(r=>{g.onload=()=>{(g.decode?g.decode():Promise.resolve()).catch(()=>{}).then(()=>r(g))};g.onerror=()=>r(null)});g.src=u;const o={g,pr};D.pre.set(u,o);return o};
   const ahead=n=>{for(let k=0;k<n&&k<D.deck.length;k++)pre(D.deck[(D.i+k)%D.deck.length])};
-  let tries=0;const show=()=>{D.peek=false;const x=card(),o=pre(x),box=$$('.dzp');ahead(10);
+  let tries=0;const show=()=>{D.peek=false;const x=card(),o=pre(x),box=$$('.dzp');duelMark(x);ahead(10);
     if(o.g.complete&&o.g.naturalWidth){box.replaceChildren(o.g);D.wait=false;tries=0;return}
     D.wait=true;box.innerHTML='<div class="dzw">⏳</div>';const my=D.i;o.pr.then(g=>{if(dz!==D||D.i!==my)return;
       if(!g){if(++tries<6){D.i++;show()}else{D.wait=false}return}box.replaceChildren(g);D.wait=false;tries=0})};
