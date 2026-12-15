@@ -793,7 +793,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   <div id="catsWrap">
     <div class="grp"><h3 class="stk">فئاتك ⭐</h3></div>
     <div class="picker" id="pk1"></div>
-    <div class="grp"><h3 class="stk alt">فئات ثانية</h3><button class="small" id="resetUsed">رجّع كل الأسئلة جديدة</button></div>
+    <div class="grp"><h3 class="stk alt">فئات ثانية</h3><button class="small" id="expUsed">📤 انسخ سجل اللعب</button><button class="small" id="impUsed">📥 الصق سجل من جهاز ثاني</button><button class="small" id="resetUsed">رجّع كل الأسئلة جديدة</button></div>
     <div class="picker" id="pk2"></div>
     <p class="mute" style="margin-top:14px">الرقم الصغير فوق كل فئة = كم سؤال باقي ما طلع لكم. الأسئلة ما تتكرر إلا بعد ما تخلص أسئلة الفئة.</p>
   </div>
@@ -868,7 +868,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=66"></script>
+<script src="questions.js?v=67"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=26"></script>
 <script src="teams.js?v=5"></script>
@@ -943,6 +943,23 @@ const DESC={
 'قصة فيلم أو مسلسل':'نقرأ لكم قصة فيلم أو مسلسل بدون أسماء، وأنتم تقولون وش هو.','لهجات سعودية':'كلمة من لهجات السعودية (نجد، الحجاز، الجنوب، الشرقية، الشمال)، وأنتم تقولون وش معناها.','أبطال أوروبا':'أسئلة دوري أبطال أوروبا، وأغلبها عن آخر المواسم (2024 لين 2026).','خمّن الصورة الكروية':'نفس تحدي الصور بس كروي: صور كل وحدة تمثل صوت أو كلمة، اجمعوها وطلعوا اللاعب أو النادي أو المصطلح الكروي. فيه زر تلميح.','من الدولة؟':'3 تلميحات عن دولة، وأنتم تقولون وش هي.','بوستر فيلم أو مسلسل':'بوستر فيلم كامل والاسم مغبّش، وأنتم تقولون وش الفيلم.','جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','جاوب غلط':'اختاروا وحدة من الخيارات، واللعبة مخبية اختيارها. إذا اخترتوا نفس اختيارها خسرتوا! كل ما زادت النقاط قلّت الخيارات.','مين يعرف أكثر؟':'مبارزة سريعة بساعتين! كل فريق له وقته. تطلع صورة (علم، لاعب، شعار، معلم...)، الفريق اللي عليه الدور يجاوب. إذا جاوب صح ينتقل الدور للفريق الثاني وتوقف ساعته. اللي يخلص وقته أول يخسر.','الأقرب':'سؤال جوابه رقم. كل فريق يكتب رقمه، والأقرب للجواب الصح يفوز.','نتيجة المباراة':'مباراة مشهورة، وأنتم تخمنون النتيجة النهائية.','قول بس لا تقول':'الشارح يمسح الباركود بجواله ويشوف الكلمة والكلمات الممنوعة، ويشرحها لفريقه بدون ما يقول أي وحدة منها.','مسيرة لاعب':'أندية لاعب بالترتيب (بدون الإعارات)، وأنتم تقولون مين هو.','هندسة البترول':'أسئلة بالإنجليزي عن النفط والغاز: الحفر والمكامن والتكرير والحقول. الـ200 معلومات عامة، والـ600 هندسة حقيقية.','علمين في علم':'علمين مدموجين في علم واحد، وأنتم تقولون الدولتين.','تشكيلات':'تشكيلة موسم 2026/2027: نادي معروض بجنسيات لاعبينه، أو منتخب معروض بأندية لاعبينه. خمّنوا الفريق!','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن المسلسل أو الفيلم':'3 لقطات من فيلم أو مسلسل، وأنتم تقولون اسمه.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['معالم العالم'];store.set('sj2_used',used);store.set('sj_mig_lm',1)}
+const SEEN=new Set(store.get('sj_seen',[]));
+const nk=s=>String(s||'').replace(/[ً-ْ«»؟?!.،,:"'()\-–_]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'').toLowerCase();
+const hk=s=>{let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)};
+const WORDC=new Set(['ولا كلمة عامة','ولا كلمة رياضة','رتّب الحروف']),IDC=new Set(['تشكيلات','مسيرة لاعب','من اللاعب؟']),IMGK=['flag','map','lm','pl','logo','club','ps','fm','flag2','xi','path','rebus'];
+const CK={};
+function ckeys(cn,i){const id=cn+'\u0001'+i;if(CK[id])return CK[id];const c=byName(cn),x=c&&c.q[i];if(!x||cn==='مين يعرف أكثر؟')return CK[id]=[];
+  const K=[],kind=x.img?x.img.split(':')[0]:'';
+  if(WORDC.has(cn))K.push('W'+nk(x.a));else if(kind==='taboo')K.push('W'+nk(x.q));
+  if(IDC.has(cn))K.push('P'+nk(x.a.replace(/\(.*?\)/g,'')));
+  if(kind==='yt')K.push('Iyt'+x.img.slice(3).split('@')[0]);else if(kind==='vs')K.push('I'+x.img+nk(x.a));else if(IMGK.includes(kind))K.push('I'+x.img);
+  if(!x.img||['city','pick','num','hint'].includes(kind))K.push('T'+nk(x.q));
+  if(!K.length)K.push('T'+nk(x.q)+'|'+nk(x.a));
+  return CK[id]=K.map(hk)}
+const blocked=(cn,i)=>ckeys(cn,i).some(k=>SEEN.has(k));
+function seenSync(){for(const cn in used){if(!byName(cn))continue;for(const i of used[cn]||[])for(const k of ckeys(cn,i))SEEN.add(k)}store.set('sj_seen',[...SEEN])}
+function saveUsed(){store.set('sj2_used',used);seenSync()}
+seenSync();
 let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
 
 /* ---- بنك الحروف: letters.js + فئة «حروف عامة» ---- */
@@ -1025,8 +1042,8 @@ $('resumeI').onclick=()=>{S=store.get('sj2_game',null);if(S&&S.cats){boardIntro=
 $('home').onclick=toIntro;$('toIntro').onclick=toIntro;
 
 /* ---- الإعداد ---- */
-const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return c.q.filter((x,i)=>x.l>0&&!u.has(i)).length};
-const leftG=c=>{if(c.hex)return Math.floor(hexLeft()/25);const u=new Set(used[c.n]||[]),n=[0,0,0,0];c.q.forEach((x,i)=>{if(x.l>0&&!u.has(i))n[x.l]++});return Math.floor(Math.min(n[1],n[2],n[3])/2)};
+const leftQ=c=>{if(c.hex)return hexLeft();const u=new Set(used[c.n]||[]);return c.q.filter((x,i)=>x.l>0&&!u.has(i)&&!blocked(c.n,i)).length};
+const leftG=c=>{if(c.hex)return Math.floor(hexLeft()/25);const u=new Set(used[c.n]||[]),n=[0,0,0,0];const ks=[0,new Set(),new Set(),new Set()];c.q.forEach((x,i)=>{if(x.l>0&&!u.has(i)&&!blocked(c.n,i)){const K=ckeys(c.n,i);if(K.some(k=>ks[x.l].has(k)))return;K.forEach(k=>ks[x.l].add(k));n[x.l]++}});return Math.floor(Math.min(n[1],n[2],n[3])/2)};
 const gTxt=g=>g===0?'خلصت':g===1?'لعبة وحدة':g===2?'لعبتين':g<=10?g+' ألعاب':g+' لعبة';
 let firstPick=true;
 function toastMsg(t){let e=document.getElementById('sjToast');if(!e){e=document.createElement('div');e.id='sjToast';e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b1a14;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.4)';document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
@@ -1047,15 +1064,20 @@ for(const id of ['pk1','pk2'])$(id).onclick=e=>{
   renderPick();
 };
 $('rnd').onclick=()=>{const rest=CATS.filter(c=>leftG(c)>0).map(c=>c.n).filter(n=>!pick.includes(n)).sort(()=>Math.random()-.5);while(pick.length<6&&rest.length)pick.push(rest.pop());firstPick=true;renderPick()};
-$('resetUsed').onclick=()=>{if(!confirm('أكيد تبي تمسح سجل الأسئلة؟ بترجع كل الأسئلة اللي لعبتوها.'))return;used={};store.set('sj2_used',used);renderPick()};
+$('expUsed').onclick=async()=>{const o={};for(const n in used)if((used[n]||[]).length)o[n]=used[n].map(i=>i.toString(36)).join('.');const code='SJ1'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  try{await navigator.clipboard.writeText(code);toastMsg('انسخ السجل ✅ أرسله لنفسك والصقه في الجهاز الثاني')}catch(e){prompt('انسخ هذا الكود:',code)}};
+$('impUsed').onclick=()=>{const t=(prompt('الصق كود السجل هنا:')||'').trim();if(!t)return;try{if(!t.startsWith('SJ1'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(3)))));let n=0;
+  for(const c in o){const u=new Set(used[c]||[]);for(const x of String(o[c]).split('.')){const i=parseInt(x,36);if(!isNaN(i)&&!u.has(i)){u.add(i);n++}}used[c]=[...u]}saveUsed();renderPick();toastMsg('تم ✅ انضاف '+n+' سؤال للسجل')}catch(e){toastMsg('الكود مو صحيح')}};
+$('resetUsed').onclick=()=>{if(!confirm('أكيد تبي تمسح سجل الأسئلة؟ بترجع كل الأسئلة اللي لعبتوها.'))return;used={};SEEN.clear();saveUsed();renderPick()};
 // أعلام: current countries first, then regions/organisations, then old flags
 function flagTier(x){const m=/^flag:(.+)$/.exec(x.img||'');if(!m)return 1;if(x.q.includes('قديم'))return 2;const c=m[1];return(/^[a-z]{2}$/.test(c)&&!['eu','un','aq'].includes(c))||/^gb-/.test(c)?0:1}
 function choose(c,level){
   const pool=c.q.map((x,i)=>x.l===level?i:-1).filter(i=>i>=0),u=new Set(used[c.n]||[]);
-  let av=pool.filter(i=>!u.has(i));
-  if(av.length<2){const ps=new Set(pool),ord=(used[c.n]||[]).filter(i=>ps.has(i)),recent=new Set(ord.slice(-Math.ceil(pool.length/2)));pool.forEach(i=>u.delete(i));used[c.n]=[...u];av=pool.filter(i=>!recent.has(i));if(av.length<2)av=pool.slice()}
+  let av=pool.filter(i=>!u.has(i)&&!blocked(c.n,i));
+  if(!av.length)av=pool.filter(i=>!u.has(i));
   av.sort(()=>Math.random()-.5);if(c.n==='أعلام'){const t=i=>flagTier(c.q[i]);av.sort((x,y)=>t(x)-t(y))}
-  const r=av.slice(0,2);r.forEach(i=>u.add(i));used[c.n]=[...u];return r;
+  const r=[],tk=new Set();for(const i of av){const K=ckeys(c.n,i);if(K.some(k=>tk.has(k)))continue;K.forEach(k=>tk.add(k));r.push(i);if(r.length===2)break}
+  r.forEach(i=>u.add(i));used[c.n]=[...u];for(const i of r)ckeys(c.n,i).forEach(k=>SEEN.add(k));return r;
 }
 let boardIntro=false;
 $('start').onclick=()=>{
@@ -1066,7 +1088,7 @@ $('start').onclick=()=>{
   const cats=pick.map(n=>{const c=byName(n),cells=[];
     if(c.hex){VALS.forEach(v=>{cells.push({v,w:null},{v,w:null})});return{n,cells}}
     VALS.forEach((v,li)=>choose(c,li+1).forEach(qi=>cells.push({v,qi,w:null})));return{n,cells}});
-  store.set('sj2_used',used);
+  saveUsed();
   const hx=pick.includes(LCAT)?LETTERS.filter(L=>(HQ[L]||[]).length).sort(()=>Math.random()-.5).slice(0,25).map(L=>({L,w:null})):null;
   S={mode:'board',id:Date.now(),teams:t.map(n=>({n,s:0})),cats,hex:hx,turn:0,secs,hist:[]};
   save();boardIntro=true;show('game');renderGame();
@@ -1198,7 +1220,7 @@ function openQ(ci,x,btn){
   if(!(c.q[cell.qi]&&c.q[cell.qi].l>0)){const r=choose(c,VALS.indexOf(cell.v)+1);if(r.length){cell.qi=r[0];save()}}
   const q=c.q[cell.qi];cur={ci,x,q};
   $('hexpick').classList.add('hide');qMode(true);
-  const u=new Set(used[c.n]||[]);u.add(cell.qi);used[c.n]=[...u];store.set('sj2_used',used);
+  const u=new Set(used[c.n]||[]);u.add(cell.qi);used[c.n]=[...u];saveUsed();
   $('qCat').textContent=c.n;$('qPts').textContent=cell.v;
   const im=$('qImg'),[kind,code]=q.img.split(':');
   im.classList.remove('pi');duelStop();$('time').classList.toggle('dzh',kind==='duel');$('tPre').classList.toggle('dzh',kind==='duel');
@@ -1263,7 +1285,7 @@ function pickLetter(k,btn){
   let av=list.filter(o=>o.l===lvl&&fresh(o));
   if(!av.length)av=list.filter(fresh);
   if(!av.length){list.forEach(o=>{used[o.key]=(used[o.key]||[]).filter(i=>i!==o.i)});av=list.slice()}
-  const q=av[Math.floor(Math.random()*av.length)];used[q.key]=[...(used[q.key]||[]),q.i];store.set('sj2_used',used);
+  const q=av[Math.floor(Math.random()*av.length)];used[q.key]=[...(used[q.key]||[]),q.i];saveUsed();
   cur.hexPick=false;cur.k=k;cur.L=L;cur.a=q.a;
   btn.classList.add('chosen');
   setTimeout(()=>{
@@ -1328,9 +1350,9 @@ function duelStop(){if(dz){clearInterval(dz.t);dz=null}}
 const DSRC={flag:['أعلام','flag'],club:['شعارات الأندية','club'],logo:['شعارات عالمية','logo'],pl:['جنسية اللاعب','pl'],lm:['معالم العالم','lm']};
 function duelPool(th,lv){const ks=th==='mix'?Object.keys(DSRC):[th],L=lv===1?[1]:lv===2?[1,2]:[2,3];let out=[];const seen=new Set();
   for(const k of ks){const[cn,p]=DSRC[k],c=byName(cn);if(!c)continue;const U=new Set(used[cn]||[]);c.q.forEach((q,qi)=>{if(!L.includes(q.l)||!q.img.startsWith(p+':'))return;if(k==='flag'&&q.q.includes('قديم'))return;
-    const code=q.img.slice(p.length+1);let a=q.a;if(k==='pl'){const m=q.q.match(/«(.+?)»/);if(!m)return;a=m[1]}if(seen.has(k+code))return;seen.add(k+code);out.push({k,code,a,cn,qi,u:U.has(qi)})})}
+    const code=q.img.slice(p.length+1);let a=q.a;if(k==='pl'){const m=q.q.match(/«(.+?)»/);if(!m)return;a=m[1]}if(seen.has(k+code))return;seen.add(k+code);out.push({k,code,a,cn,qi,u:U.has(qi)||blocked(cn,qi)})})}
   for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}out.sort((x,y)=>x.u-y.u);return out}
-function duelMark(x){if(!x||x.cn==null)return;const u=new Set(used[x.cn]||[]);if(u.has(x.qi))return;u.add(x.qi);used[x.cn]=[...u];store.set('sj2_used',used)}
+function duelMark(x){if(!x||x.cn==null)return;const u=new Set(used[x.cn]||[]);if(u.has(x.qi))return;u.add(x.qi);used[x.cn]=[...u];saveUsed()}
 function duelImg(x){const src={flag:flagSrc(x.code),club:`clubs/${x.code}.webp`,logo:`logos/${x.code}.svg`,pl:`pl/${x.code}.webp`,lm:`lm/${x.code}.webp`}[x.k];return `<img class="dzi ${x.k}" src="${src}" alt="">`}
 function duelStart(im,th,lv){duelStop();const deck=duelPool(th,lv);if(!deck.length){im.innerHTML='';return}
   const D=dz={deck,wait:false,i:0,turn:0,full:30,secs:[30,30],t:null,run:false,over:false,peek:false};
