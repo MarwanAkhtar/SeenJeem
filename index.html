@@ -868,7 +868,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=69"></script>
+<script src="questions.js?v=70"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=26"></script>
 <script src="teams.js?v=5"></script>
@@ -943,7 +943,13 @@ const DESC={
 'قصة فيلم أو مسلسل':'نقرأ لكم قصة فيلم أو مسلسل بدون أسماء، وأنتم تقولون وش هو.','لهجات سعودية':'كلمة من لهجات السعودية (نجد، الحجاز، الجنوب، الشرقية، الشمال)، وأنتم تقولون وش معناها.','أبطال أوروبا':'أسئلة دوري أبطال أوروبا، وأغلبها عن آخر المواسم (2024 لين 2026).','خمّن الصورة الكروية':'نفس تحدي الصور بس كروي: صور كل وحدة تمثل صوت أو كلمة، اجمعوها وطلعوا اللاعب أو النادي أو المصطلح الكروي. فيه زر تلميح.','من الدولة؟':'3 تلميحات عن دولة، وأنتم تقولون وش هي.','بوستر فيلم أو مسلسل':'بوستر فيلم كامل والاسم مغبّش، وأنتم تقولون وش الفيلم.','جنسية اللاعب':'نعطيكم صورة لاعب واسمه، وأنتم تقولون من أي دولة.','شعارات عالمية':'شعار شركة أو تطبيق أو سيارة واسمه مخفي، عرفوه.','وين لعبوا مع بعض؟':'أسماء لاعبين لعبوا مع بعض في نادي (مو منتخب)، وين؟','جاوب غلط':'اختاروا وحدة من الخيارات، واللعبة مخبية اختيارها. إذا اخترتوا نفس اختيارها خسرتوا! كل ما زادت النقاط قلّت الخيارات.','مين يعرف أكثر؟':'مبارزة سريعة بساعتين! كل فريق له وقته. تطلع صورة (علم، لاعب، شعار، معلم...)، الفريق اللي عليه الدور يجاوب. إذا جاوب صح ينتقل الدور للفريق الثاني وتوقف ساعته. اللي يخلص وقته أول يخسر.','الأقرب':'سؤال جوابه رقم. كل فريق يكتب رقمه، والأقرب للجواب الصح يفوز.','نتيجة المباراة':'مباراة مشهورة، وأنتم تخمنون النتيجة النهائية.','قول بس لا تقول':'الشارح يمسح الباركود بجواله ويشوف الكلمة والكلمات الممنوعة، ويشرحها لفريقه بدون ما يقول أي وحدة منها.','مسيرة لاعب':'أندية لاعب بالترتيب (بدون الإعارات)، وأنتم تقولون مين هو.','هندسة البترول':'أسئلة بالإنجليزي عن النفط والغاز: الحفر والمكامن والتكرير والحقول. الـ200 معلومات عامة، والـ600 هندسة حقيقية.','علمين في علم':'علمين مدموجين في علم واحد، وأنتم تقولون الدولتين.','تشكيلات':'تشكيلة موسم 2026/2027: نادي معروض بجنسيات لاعبينه، أو منتخب معروض بأندية لاعبينه. خمّنوا الفريق!','مزاد كروي':'كل فريق يزايد كم جواب يقدر يذكر، والأعلى يجاوب. أقصى عدد مكتوب بالسؤال.','كأس العالم 2026':'كل شي عن مونديال 2026 في أمريكا وكندا والمكسيك.','خمّن المسلسل أو الفيلم':'3 لقطات من فيلم أو مسلسل، وأنتم تقولون اسمه.','خمّن من الإيموجي':'خمّن اسم الفيلم أو الكرتون من الإيموجيات.'};
 const infoI=n=>DESC[n]?`<span class="info-i" role="button" tabindex="0" data-info="${esc(n)}" aria-label="وصف الفئة">؟</span>`:'';
 let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['معالم العالم'];store.set('sj2_used',used);store.set('sj_mig_lm',1)}
-const SEEN=new Set(store.get('sj_seen',[]));
+/* السجل ما يضيع: يجمع من كل النسخ (تبويب ثاني، نسخة قديمة مفتوحة) ومن الألعاب المحفوظة بالسجل */
+function addU(c,i){if(i==null||isNaN(i))return;const a=used[c]||(used[c]=[]);if(!a.includes(i))a.push(i)}
+function mergeUsed(){for(const o of [store.get('sj2_used',{}),store.get('sj_used_bak',{})])for(const c in o)for(const i of o[c]||[])addU(c,i);
+  for(const g of [store.get('sj2_game',null),...store.get('sj_hist',[]).map(x=>x&&x.S)])if(g&&g.cats)for(const c of g.cats)for(const x of c.cells||[])if(x.qi!=null)addU(c.n,x.qi)}
+mergeUsed();
+const SEEN=new Set([...store.get('sj_seen',[]),...store.get('sj_seen_bak',[])]);
+function mergeSeen(){for(const k of store.get('sj_seen',[]))SEEN.add(k);for(const k of store.get('sj_seen_bak',[]))SEEN.add(k)}
 const nk=s=>String(s||'').replace(/[ً-ْ«»؟?!.،,:"'()\-–_]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'').toLowerCase();
 const hk=s=>{let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return(x>>>0).toString(36)};
 const WORDC=new Set(['ولا كلمة عامة','ولا كلمة رياضة','رتّب الحروف']),IDC=new Set(['تشكيلات','مسيرة لاعب','من اللاعب؟']),IMGK=['flag','map','lm','pl','logo','club','ps','fm','flag2','xi','path','rebus'];
@@ -957,8 +963,13 @@ function ckeys(cn,i){const id=cn+'\u0001'+i;if(CK[id])return CK[id];const c=byNa
   if(!K.length)K.push('T'+nk(x.q)+'|'+nk(x.a));
   return CK[id]=K.map(hk)}
 const blocked=(cn,i)=>ckeys(cn,i).some(k=>SEEN.has(k));
-function seenSync(){for(const cn in used){if(!byName(cn))continue;for(const i of used[cn]||[])for(const k of ckeys(cn,i))SEEN.add(k)}store.set('sj_seen',[...SEEN])}
-function saveUsed(){store.set('sj2_used',used);seenSync()}
+function seenSync(){mergeSeen();for(const cn in used){if(!byName(cn))continue;for(const i of used[cn]||[])for(const k of ckeys(cn,i))SEEN.add(k)}const a=[...SEEN];store.set('sj_seen',a);store.set('sj_seen_bak',a)}
+function saveUsed(){mergeUsed();store.set('sj2_used',used);store.set('sj_used_bak',used);seenSync()}
+/* لو نزلت نسخة جديدة والصفحة مفتوحة من قبل: تحدّث نفسها (بس وهي مو في نص لعبة) */
+const MYV=(document.querySelector('script[src^="questions.js"]')||{getAttribute:()=>''}).getAttribute('src');
+async function chkV(){try{if(cur||!$('game').classList.contains('hide'))return;const t=await(await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/src="(questions\.js\?v=\d+)"/);if(m&&MYV&&m[1]!==MYV){saveUsed();location.reload()}}catch(e){}}
+setInterval(chkV,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});
+addEventListener('storage',e=>{if(/^sj(2_used|_used_bak|_seen|_seen_bak)$/.test(e.key||'')){mergeUsed();mergeSeen();try{if(!$('setup').classList.contains('hide'))renderPick()}catch(_){}}});
 seenSync();
 let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
 
@@ -1068,7 +1079,7 @@ $('expUsed').onclick=async()=>{const o={};for(const n in used)if((used[n]||[]).l
   try{await navigator.clipboard.writeText(code);toastMsg('انسخ السجل ✅ أرسله لنفسك والصقه في الجهاز الثاني')}catch(e){prompt('انسخ هذا الكود:',code)}};
 $('impUsed').onclick=()=>{const t=(prompt('الصق كود السجل هنا:')||'').trim();if(!t)return;try{if(!t.startsWith('SJ1'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(3)))));let n=0;
   for(const c in o){const u=new Set(used[c]||[]);for(const x of String(o[c]).split('.')){const i=parseInt(x,36);if(!isNaN(i)&&!u.has(i)){u.add(i);n++}}used[c]=[...u]}saveUsed();renderPick();toastMsg('تم ✅ انضاف '+n+' سؤال للسجل')}catch(e){toastMsg('الكود مو صحيح')}};
-$('resetUsed').onclick=()=>{if(!confirm('أكيد تبي تمسح سجل الأسئلة؟ بترجع كل الأسئلة اللي لعبتوها.'))return;used={};SEEN.clear();saveUsed();renderPick()};
+$('resetUsed').onclick=()=>{if(!confirm('أكيد تبي تمسح سجل الأسئلة؟ بترجع كل الأسئلة اللي لعبتوها.'))return;used={};SEEN.clear();['sj2_used','sj_used_bak','sj_seen','sj_seen_bak','sj_hist'].forEach(k=>store.del(k));store.set('sj2_game',null);renderPick()};
 // أعلام: current countries first, then regions/organisations, then old flags
 function flagTier(x){const m=/^flag:(.+)$/.exec(x.img||'');if(!m)return 1;if(x.q.includes('قديم'))return 2;const c=m[1];return(/^[a-z]{2}$/.test(c)&&!['eu','un','aq'].includes(c))||/^gb-/.test(c)?0:1}
 function choose(c,level){
@@ -1080,7 +1091,7 @@ function choose(c,level){
   r.forEach(i=>u.add(i));used[c.n]=[...u];for(const i of r)ckeys(c.n,i).forEach(k=>SEEN.add(k));return r;
 }
 let boardIntro=false;
-$('start').onclick=()=>{
+$('start').onclick=()=>{mergeUsed();mergeSeen();
   const t=[$('n0').value.trim()||DEF_NAMES[0],$('n1').value.trim()||DEF_NAMES[1]];
   const secs=Math.min(300,Math.max(5,+$('secs').value||60));
   store.set('sj_names3',t);store.set('sj_secs',secs);
