@@ -871,7 +871,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=74"></script>
+<script src="questions.js?v=75"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=26"></script>
 <script src="teams.js?v=5"></script>
@@ -1068,7 +1068,7 @@ let firstPick=true;
 function toastMsg(t){let e=document.getElementById('sjToast');if(!e){e=document.createElement('div');e.id='sjToast';e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b1a14;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.4)';document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function renderPick(){
   let i=0;
-  const tileHTML=c=>{const k=pick.indexOf(c.n),out=k<0&&leftG(c)<1;return `<button class="pk${out?' out':''}" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small title="كم لعبة باقية بدون تكرار">${gTxt(leftG(c))}</small>${infoI(c.n)}${(used[c.n]||[]).length?`<span class="rs-i" role="button" tabindex="0" data-rs="${esc(c.n)}" title="رجّع أسئلة هالفئة">↺</span>`:''}</button>`};
+  const tileHTML=c=>{const k=pick.indexOf(c.n),out=k<0&&leftG(c)<1;return `<button class="pk${out?' out':''}" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small title="كم لعبة باقية بدون تكرار">${gTxt(leftG(c))}</small>${infoI(c.n)}<span class="rs-i" role="button" tabindex="0" data-rs="${esc(c.n)}" title="رجّع أسئلة هالفئة">↺</span></button>`};
   $('pk1').innerHTML=FAV.map(byName).filter(Boolean).map(tileHTML).join('');
   $('pk2').innerHTML=CATS.filter(c=>!FAV.includes(c.n)).map(tileHTML).join('');
   firstPick=false;
