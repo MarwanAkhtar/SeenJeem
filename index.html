@@ -771,6 +771,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
       <button id="go" class="cta big">يلّا نلعب!</button>
       <button class="small hide" id="resumeI">كمّل اللعبة السابقة</button>
       <button class="ghost histb" id="histI">📜 سجل القيمات</button>
+      <button class="ghost histb" id="expI">📤 انسخ سجل الأسئلة اللي لعبناها</button>
     </div>
     <figure class="pol pl" style="--c:var(--b)"><img data-team="1" alt=""><figcaption class="tn1"></figcaption></figure>
   </div>
@@ -868,7 +869,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=70"></script>
+<script src="questions.js?v=71"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=26"></script>
 <script src="teams.js?v=5"></script>
@@ -1075,10 +1076,11 @@ for(const id of ['pk1','pk2'])$(id).onclick=e=>{
   renderPick();
 };
 $('rnd').onclick=()=>{const rest=CATS.filter(c=>leftG(c)>0).map(c=>c.n).filter(n=>!pick.includes(n)).sort(()=>Math.random()-.5);while(pick.length<6&&rest.length)pick.push(rest.pop());firstPick=true;renderPick()};
-$('expUsed').onclick=async()=>{const o={};for(const n in used)if((used[n]||[]).length)o[n]=used[n].map(i=>i.toString(36)).join('.');const code='SJ1'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-  try{await navigator.clipboard.writeText(code);toastMsg('انسخ السجل ✅ أرسله لنفسك والصقه في الجهاز الثاني')}catch(e){prompt('انسخ هذا الكود:',code)}};
+$('expUsed').onclick=async()=>{mergeUsed();mergeSeen();const o={_s:[...SEEN].join('.')};for(const n in used)if((used[n]||[]).length)o[n]=used[n].map(i=>i.toString(36)).join('.');const code='SJ1'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  try{await navigator.clipboard.writeText(code);toastMsg('تم النسخ ✅ الصقه في المحادثة أو في الجهاز الثاني')}catch(e){prompt('انسخ هذا الكود:',code)}};
+$('expI').onclick=()=>$('expUsed').onclick();
 $('impUsed').onclick=()=>{const t=(prompt('الصق كود السجل هنا:')||'').trim();if(!t)return;try{if(!t.startsWith('SJ1'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(3)))));let n=0;
-  for(const c in o){const u=new Set(used[c]||[]);for(const x of String(o[c]).split('.')){const i=parseInt(x,36);if(!isNaN(i)&&!u.has(i)){u.add(i);n++}}used[c]=[...u]}saveUsed();renderPick();toastMsg('تم ✅ انضاف '+n+' سؤال للسجل')}catch(e){toastMsg('الكود مو صحيح')}};
+  for(const c in o){if(c==='_s'){String(o[c]).split('.').forEach(k=>k&&SEEN.add(k));continue}const u=new Set(used[c]||[]);for(const x of String(o[c]).split('.')){const i=parseInt(x,36);if(!isNaN(i)&&!u.has(i)){u.add(i);n++}}used[c]=[...u]}saveUsed();renderPick();toastMsg('تم ✅ انضاف '+n+' سؤال للسجل')}catch(e){toastMsg('الكود مو صحيح')}};
 $('resetUsed').onclick=()=>{if(!confirm('أكيد تبي تمسح سجل الأسئلة؟ بترجع كل الأسئلة اللي لعبتوها.'))return;used={};SEEN.clear();['sj2_used','sj_used_bak','sj_seen','sj_seen_bak','sj_hist'].forEach(k=>store.del(k));store.set('sj2_game',null);renderPick()};
 // أعلام: current countries first, then regions/organisations, then old flags
 function flagTier(x){const m=/^flag:(.+)$/.exec(x.img||'');if(!m)return 1;if(x.q.includes('قديم'))return 2;const c=m[1];return(/^[a-z]{2}$/.test(c)&&!['eu','un','aq'].includes(c))||/^gb-/.test(c)?0:1}
