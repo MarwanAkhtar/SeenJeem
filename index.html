@@ -472,6 +472,8 @@ grid-area:1/1;align-self:center;animation:card 2.2s var(--spring) both;filter:no
 .curtain i{background:linear-gradient(180deg,#6e3a2e,#2a120d)}.curtain i:nth-child(even){background:linear-gradient(180deg,#f6efe6,#b5aea7)}
 /* وصف الفئة */
 .info-i{position:absolute;top:8px;inset-inline-start:8px;z-index:5;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:var(--cream);color:var(--on);font:800 17px/28px var(--disp);box-shadow:0 3px 0 rgba(0,0,0,.35);display:grid;place-items:center;cursor:help}
+.rs-i{position:absolute;top:40px;inset-inline-end:8px;z-index:5;width:28px;height:28px;border-radius:50%;background:var(--cream);color:var(--on);font:800 17px/28px var(--disp);box-shadow:0 3px 0 rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer}
+@media(max-width:640px){.pk .rs-i{top:34px;width:22px;height:22px;font-size:13px}}
 .tile .info-i{top:6px;inset-inline-start:6px;width:24px;height:24px;font-size:15px}
 .tip{position:fixed;z-index:40;max-width:280px;background:var(--cream);color:var(--on);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.5;font-weight:600;box-shadow:0 6px 0 rgba(0,0,0,.3),0 20px 40px rgba(0,0,0,.5);pointer-events:none;animation:pop .25s var(--spring) both}
 .tip b{display:block;font-family:var(--disp);font-weight:800;font-size:18px;margin-bottom:2px}
@@ -869,7 +871,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=72"></script>
+<script src="questions.js?v=73"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=26"></script>
 <script src="teams.js?v=5"></script>
@@ -947,7 +949,8 @@ let used=store.get('sj2_used',{});if(!store.get('sj_mig_lm')){delete used['مع�
 /* السجل ما يضيع: يجمع من كل النسخ (تبويب ثاني، نسخة قديمة مفتوحة) ومن الألعاب المحفوظة بالسجل */
 function addU(c,i){if(i==null||isNaN(i))return;const a=used[c]||(used[c]=[]);if(!a.includes(i))a.push(i)}
 function mergeUsed(){for(const o of [store.get('sj2_used',{}),store.get('sj_used_bak',{})])for(const c in o)for(const i of o[c]||[])addU(c,i);
-  for(const g of [store.get('sj2_game',null),...store.get('sj_hist',[]).map(x=>x&&x.S)])if(g&&g.cats)for(const c of g.cats)for(const x of c.cells||[])if(x.qi!=null)addU(c.n,x.qi)}
+  const RS=store.get('sj_reset',{});
+  for(const g of [store.get('sj2_game',null),...store.get('sj_hist',[]).map(x=>x&&x.S)])if(g&&g.cats)for(const c of g.cats){if(RS[c.n]&&(g.id||0)<RS[c.n])continue;for(const x of c.cells||[])if(x.qi!=null)addU(c.n,x.qi)}}
 mergeUsed();
 const SEEN=new Set([...store.get('sj_seen',[]),...store.get('sj_seen_bak',[])]);
 function mergeSeen(){for(const k of store.get('sj_seen',[]))SEEN.add(k);for(const k of store.get('sj_seen_bak',[]))SEEN.add(k)}
@@ -966,11 +969,14 @@ function ckeys(cn,i){const id=cn+'\u0001'+i;if(CK[id])return CK[id];const c=byNa
 const blocked=(cn,i)=>ckeys(cn,i).some(k=>SEEN.has(k));
 function seenSync(){mergeSeen();for(const cn in used){if(!byName(cn))continue;for(const i of used[cn]||[])for(const k of ckeys(cn,i))SEEN.add(k)}const a=[...SEEN];store.set('sj_seen',a);store.set('sj_seen_bak',a)}
 function saveUsed(){mergeUsed();store.set('sj2_used',used);store.set('sj_used_bak',used);seenSync()}
+function applyReset(cn){for(const i of used[cn]||[])for(const x of ckeys(cn,i))SEEN.delete(x);delete used[cn];store.set('sj2_used',used);store.set('sj_used_bak',used);const a=[...SEEN];store.set('sj_seen',a);store.set('sj_seen_bak',a)}
+let RSK=store.get('sj_reset',{});
+function resetCat(cn){const R=store.get('sj_reset',{});R[cn]=Date.now();store.set('sj_reset',R);RSK=R;applyReset(cn)}
 /* لو نزلت نسخة جديدة والصفحة مفتوحة من قبل: تحدّث نفسها (بس وهي مو في نص لعبة) */
 const MYV=(document.querySelector('script[src^="questions.js"]')||{getAttribute:()=>''}).getAttribute('src');
 async function chkV(){try{if(cur||!$('game').classList.contains('hide'))return;const t=await(await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/src="(questions\.js\?v=\d+)"/);if(m&&MYV&&m[1]!==MYV){saveUsed();location.reload()}}catch(e){}}
 setInterval(chkV,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});
-addEventListener('storage',e=>{if(/^sj(2_used|_used_bak|_seen|_seen_bak)$/.test(e.key||'')){mergeUsed();mergeSeen();try{if(!$('setup').classList.contains('hide'))renderPick()}catch(_){}}});
+addEventListener('storage',e=>{if(e.key==='sj_reset'){const R=store.get('sj_reset',{});for(const cn in R)if(R[cn]!==RSK[cn])applyReset(cn);RSK=R;try{if(!$('setup').classList.contains('hide'))renderPick()}catch(_){}return}if(/^sj(2_used|_used_bak|_seen|_seen_bak)$/.test(e.key||'')){mergeUsed();mergeSeen();try{if(!$('setup').classList.contains('hide'))renderPick()}catch(_){}}});
 seenSync();
 let pick=[],S=null,timer=null,left=0,cur=null,justDone=null;
 
@@ -998,6 +1004,7 @@ function showTip(el){hideTip();const n=el.dataset.info;tipEl=document.createElem
   const r=el.getBoundingClientRect(),w=tipEl.offsetWidth,h=tipEl.offsetHeight;let x=r.left+r.width/2-w/2,y=r.top-h-10;if(y<8)y=r.bottom+10;x=Math.max(8,Math.min(innerWidth-w-8,x));tipEl.style.left=x+'px';tipEl.style.top=y+'px';tipEl._for=el}
 function hideTip(){if(tipEl){tipEl.remove();tipEl=null}}
 document.addEventListener('mouseover',e=>{const i=e.target.closest('.info-i');if(i&&(!tipEl||tipEl._for!==i))showTip(i);else if(!i&&tipEl&&matchMedia('(hover:hover)').matches)hideTip()});
+document.addEventListener('click',e=>{const r=e.target.closest('.rs-i');if(!r)return;e.preventDefault();e.stopPropagation();const cn=r.dataset.rs;if(!confirm('ترجّع كل أسئلة «'+cn+'» اللي لعبتوها على هالجهاز؟'))return;resetCat(cn);renderPick()},true);
 document.addEventListener('click',e=>{const i=e.target.closest('.info-i');if(i){e.preventDefault();if(tipEl&&tipEl._for===i)hideTip();else showTip(i)}else hideTip()},true);
 document.addEventListener('scroll',hideTip,true);
 /* ---- لقطة النقاط ---- */
@@ -1061,7 +1068,7 @@ let firstPick=true;
 function toastMsg(t){let e=document.getElementById('sjToast');if(!e){e=document.createElement('div');e.id='sjToast';e.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b1a14;color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.4)';document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2600)}
 function renderPick(){
   let i=0;
-  const tileHTML=c=>{const k=pick.indexOf(c.n),out=k<0&&leftG(c)<1;return `<button class="pk${out?' out':''}" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small title="كم لعبة باقية بدون تكرار">${gTxt(leftG(c))}</small>${infoI(c.n)}</button>`};
+  const tileHTML=c=>{const k=pick.indexOf(c.n),out=k<0&&leftG(c)<1;return `<button class="pk${out?' out':''}" style="--cc:${c.cc||'#6e3a2e'};--i:${firstPick?i++:0};${firstPick?'':'animation:none'}" data-n="${esc(c.n)}" aria-pressed="${k>=0}">${art(c,i)}<div class="lbl">${esc(c.n)}</div>${k>=0?`<span class="badge">${k+1}</span>`:''}<small title="كم لعبة باقية بدون تكرار">${gTxt(leftG(c))}</small>${infoI(c.n)}${(used[c.n]||[]).length?`<span class="rs-i" role="button" tabindex="0" data-rs="${esc(c.n)}" title="رجّع أسئلة هالفئة">↺</span>`:''}</button>`};
   $('pk1').innerHTML=FAV.map(byName).filter(Boolean).map(tileHTML).join('');
   $('pk2').innerHTML=CATS.filter(c=>!FAV.includes(c.n)).map(tileHTML).join('');
   firstPick=false;
