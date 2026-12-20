@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>الجرس</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#4a2a1e,#1c110c);color:#fbf1dc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+.w{max-width:480px;margin:auto;padding:18px}h1{margin:6px 0 2px;font-size:22px;color:#f3c66b}.st{font-size:13px;opacity:.7;margin-bottom:12px}
+input{width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;border:0;margin:8px 0;text-align:center}
+.tm{display:flex;gap:10px;margin:10px 0}.tm button{flex:1;font:inherit;font-weight:800;font-size:18px;padding:14px 6px;border-radius:14px;border:3px solid transparent;color:#fff;opacity:.6}
+.tm .a{background:#2e9b4f}.tm .b{background:#e8742c}.tm button.sel{opacity:1;border-color:#fff}
+.go{width:100%;font:inherit;font-weight:900;font-size:20px;padding:14px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14;margin-top:8px}
+#bz{width:min(78vw,320px);height:min(78vw,320px);border-radius:50%;border:0;font:inherit;font-weight:900;font-size:44px;color:#fff;margin:26px auto 14px;display:block;box-shadow:0 14px 0 #0006,inset 0 -10px 0 #0003;transition:transform .05s}
+#bz:active{transform:translateY(8px);box-shadow:0 6px 0 #0006}#bz.lock{filter:grayscale(.8);opacity:.6}
+.msg{font-size:24px;font-weight:900;min-height:36px}.me{color:#7CFC9A}
+.ord{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:8px}.ord li{background:#ffffff14;border-radius:12px;padding:10px;font-size:20px;font-weight:800;display:flex;justify-content:space-between}
+.ord li:first-child{background:#f3c66b;color:#2b1a14;font-size:26px}.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:6px}
+.q{background:#fbf1dc;color:#2b1a14;border-radius:18px;padding:14px;margin:10px 0}.q .l{font-size:46px;font-weight:900;color:#c4581e}.q .t{font-size:20px;font-weight:800;margin:6px 0}.q .an{font-size:22px;font-weight:900;color:#2e7d32;margin-top:8px}
+.rs{width:100%;font:inherit;font-weight:900;font-size:24px;padding:18px;border-radius:18px;border:0;background:#c62828;color:#fff;margin-top:8px}
+.hide{display:none}
+</style></head><body><div class="w">
+<h1 id="ttl">🔔 الجرس</h1><div class="st" id="st">⏳ جاري الاتصال…</div>
+<div id="join" class="hide"><input id="nm" placeholder="اكتب اسمك" maxlength="16"><div class="tm"><button class="a" data-t="1" id="t1">الفريق 1</button><button class="b" data-t="2" id="t2">الفريق 2</button></div><button class="go" id="go">دخول</button></div>
+<div id="play" class="hide"><div id="who" style="font-weight:800"></div><button id="bz">اضغط!</button><div class="msg" id="pm"></div></div>
+<div id="host" class="hide"><div class="q" id="hq"><div class="t">ما فيه سؤال مفتوح الحين</div></div><ul class="ord" id="ord"></ul><button class="rs" id="rs">🔄 صفّر الجرس</button></div>
+</div>
+<script src="mqtt.min.js"></script><script src="rt.js"></script>
+<script>
+const P=new URLSearchParams(location.search),room=P.get('r'),isHost=P.get('h')==='1',$=id=>document.getElementById(id);
+const C={'1':'#2e9b4f','2':'#e8742c'};let meta={t1:'الفريق 1',t2:'الفريق 2'},n=0,buzzes=[],me=JSON.parse(localStorage.getItem('ajbz_me')||'null'),myId=localStorage.getItem('ajbz_id')||Math.random().toString(36).slice(2,10);localStorage.setItem('ajbz_id',myId);
+if(!room){$('st').textContent='الرابط ناقص، صوّر الباركود من شاشة اللعبة'}else{
+RT.connect(room,s=>{$('st').textContent=s==='on'?'🟢 متصل · الغرفة '+room:s==='wait'?'⏳ جاري الاتصال…':'🔴 انقطع الاتصال، يحاول يرجع…'});
+RT.on('meta',d=>{meta=d;$('t1').textContent=d.t1||'الفريق 1';$('t2').textContent=d.t2||'الفريق 2';drawWho()});
+RT.on('ctl',d=>{if(d.n!==n){n=d.n;buzzes=[];render()}});
+RT.on('buzz',d=>{if(d.n!==n||buzzes.some(b=>b.id===d.id))return;buzzes.push(d);render();if(buzzes.length===1&&navigator.vibrate)navigator.vibrate(d.id===myId?[80,40,80]:40)});
+RT.on('q',d=>{if(!isHost)return;$('hq').innerHTML=d&&d.l?`<div class="l">${d.l}</div><div class="t">${esc(d.q)}</div><div class="an">✅ ${esc(d.a)}</div>`:'<div class="t">ما فيه سؤال مفتوح الحين</div>'});
+if(isHost){$('ttl').textContent='🎙️ شاشة المضيف';$('host').classList.remove('hide')}else if(me){$('play').classList.remove('hide');drawWho()}else $('join').classList.remove('hide')}
+function esc(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+let pick='';document.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{pick=b.dataset.t;document.querySelectorAll('.tm button').forEach(x=>x.classList.toggle('sel',x===b))});
+$('go').onclick=()=>{const nm=$('nm').value.trim();if(!nm){$('nm').focus();return}if(!pick){$('st').textContent='اختر فريقك';return}me={name:nm,team:pick};localStorage.setItem('ajbz_me',JSON.stringify(me));$('join').classList.add('hide');$('play').classList.remove('hide');drawWho()};
+function drawWho(){if(!me)return;$('who').innerHTML=`<span class="dot" style="background:${C[me.team]}"></span>${esc(me.name)} · ${esc(me.team==='1'?meta.t1:meta.t2)} <a href="#" id="chg" style="color:#f3c66b;font-size:13px">تغيير</a>`;$('bz').style.background=C[me.team];$('chg').onclick=e=>{e.preventDefault();localStorage.removeItem('ajbz_me');location.reload()}}
+$('bz').onclick=()=>{if(!me||buzzes.length)return;RT.pub('buzz',{n,id:myId,name:me.name,team:me.team,t:Date.now()})};
+$('rs').onclick=()=>{RT.pub('ctl',{n:Date.now()},true)};
+function render(){const f=buzzes[0];
+  if(!isHost){$('bz').classList.toggle('lock',!!f);$('pm').innerHTML=!f?'':f.id===myId?'<span class="me">🎉 أنت الأول!</span>':`🔒 ${esc(f.name)} سبقك`}
+  else $('ord').innerHTML=buzzes.map((b,i)=>`<li><span><span class="dot" style="background:${C[b.team]}"></span>${i+1}. ${esc(b.name)}</span><span>${esc(b.team==='1'?meta.t1:meta.t2)}</span></li>`).join('')}
+</script></body></html>

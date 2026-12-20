@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حروف · ألعاب عبدالرحمن</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#4a2a1e,#1c110c);color:#fbf1dc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+button{font:inherit;cursor:pointer}.hide{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;flex-wrap:wrap}
+.top a,.top button{color:#2b1a14;background:#f3c66b;border:0;border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none;font-size:15px}
+.sc{display:flex;gap:10px;align-items:center}.tb{border-radius:14px;padding:6px 14px;font-weight:900;font-size:18px;color:#fff;display:flex;gap:8px;align-items:center}
+.tb b{font-size:24px}.g{background:#2e9b4f}.o{background:#e8742c}
+#setup{max-width:460px;margin:30px auto;background:#fbf1dc;color:#2b1a14;border-radius:22px;padding:22px;text-align:center}
+#setup h2{margin:0 0 6px}#setup input{width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:2px solid #e3c99a;margin:6px 0;text-align:center}
+#setup .go{width:100%;padding:14px;border-radius:999px;border:0;background:#c4581e;color:#fff;font-weight:900;font-size:20px;margin-top:10px}
+#setup .nt{font-size:14px;color:#7a5a45;margin-top:10px}
+.bw{display:flex;justify-content:center;padding:6px 10px 20px}
+.board{position:relative;padding:22px 30px;direction:ltr}
+.board::before,.board::after{content:'';position:absolute;top:22px;bottom:22px;width:14px;border-radius:8px;background:#2e9b4f}.board::before{left:0}.board::after{right:0}
+.eb{position:absolute;left:30px;right:30px;height:14px;border-radius:8px;background:#e8742c}.eb.t{top:0}.eb.b{bottom:0}
+.row{display:flex;gap:6px;margin-bottom:-14px}.row.odd{margin-left:calc(var(--h)*0.5 + 3px)}
+.hx{width:var(--h);height:calc(var(--h)*1.1547);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#fbf1dc;color:#2b1a14;border:0;font-size:calc(var(--h)*0.42);font-weight:900;display:grid;place-items:center;transition:transform .1s}
+.hx:hover{transform:scale(1.05)}.hx.g{background:#2e9b4f;color:#fff}.hx.o{background:#e8742c;color:#fff}.hx.cur{background:#f3c66b}
+:root{--h:min(15vw,13vh,120px)}
+.md{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:10;padding:14px}
+.mc{background:#fbf1dc;color:#2b1a14;border-radius:24px;padding:22px;width:min(760px,100%);text-align:center}
+.mc .L{font-size:84px;font-weight:900;color:#c4581e;line-height:1}.mc .Q{font-size:clamp(22px,3.4vw,34px);font-weight:800;margin:12px 0}.mc .A{font-size:30px;font-weight:900;color:#2e7d32;min-height:40px}
+.bz{font-size:24px;font-weight:900;min-height:38px;margin:6px 0}.row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.row2 button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;font-size:18px}
+.bA{background:#f3c66b;color:#2b1a14}.bS{background:#e3c99a;color:#2b1a14}.bG{background:#2e9b4f;color:#fff}.bO{background:#e8742c;color:#fff}.bX{background:#999;color:#fff}
+.qrw{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.qrw div{background:#fff;border-radius:16px;padding:12px;color:#2b1a14;font-weight:900}.qrw svg{display:block;margin:8px auto 0;width:220px;height:220px}
+.win{font-size:42px;font-weight:900}
+</style></head><body>
+<div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 الجرس</button> <button id="bnew">🔄 جولة جديدة</button></div></div>
+<div id="setup"><h2>حروف 🔤</h2><div>اكتبوا اسم الفريقين</div><input id="n1" placeholder="اسم الفريق الأخضر (يوصل يمين ويسار)" maxlength="18"><input id="n2" placeholder="اسم الفريق البرتقالي (يوصل فوق وتحت)" maxlength="18"><button class="go" id="start">يلا نبدأ</button><div class="nt">الفريق الأخضر لازم يوصل بين الجهة اليمين واليسار، والبرتقالي بين فوق وتحت.</div></div>
+<div class="bw hide" id="bw"><div class="board" id="board"></div></div>
+<div class="md hide" id="mq"><div class="mc"><div class="L" id="mL"></div><div class="Q" id="mQ"></div><div class="bz" id="mB"></div><div class="A" id="mA"></div>
+<div class="row2"><button class="bA" id="bRev">اكشف الإجابة</button><button class="bS" id="bSkip">سؤال ثاني</button><button class="bS" id="bRst">🔔 صفّر الجرس</button></div>
+<div class="row2"><button class="bG" id="bG"></button><button class="bO" id="bO"></button><button class="bX" id="bC">رجوع</button></div></div></div>
+<div class="md hide" id="mqr"><div class="mc"><h2 style="margin:0">📱 الجرس</h2><div style="margin:6px 0 14px">اللاعبين يصورون باركود اللاعبين، والمضيف يصور باركود المضيف (يشوف مين ضغط أول، والسؤال والإجابة، ويصفّر الجرس)</div><div class="qrw"><div>👥 اللاعبين<span id="qP"></span></div><div>🎙️ المضيف<span id="qH"></span></div></div><div id="rst" style="margin-top:10px;font-size:14px"></div><div class="row2"><button class="bX" id="bQx">إغلاق</button></div></div></div>
+<div class="md hide" id="mw"><div class="mc"><div class="win" id="wT"></div><div class="row2"><button class="bA" id="bNext">جولة جديدة</button></div></div></div>
+<script src="hrf-bank.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const BANK={};HRF_BANK.trim().split('\n').forEach((l,i)=>{const p=l.split('|');if(p.length<4)return;(BANK[p[0]]=BANK[p[0]]||[]).push({i,q:p[2],a:p[3]})});
+const LET=Object.keys(BANK);
+let S=JSON.parse(localStorage.getItem('hrf_state')||'null');const used=new Set(JSON.parse(localStorage.getItem('hrf_used')||'[]'));
+const save=()=>{localStorage.setItem('hrf_state',JSON.stringify(S));localStorage.setItem('hrf_used',JSON.stringify([...used]))};
+function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newBoard(){S.cells=shuf(LET).slice(0,25).map(l=>({l,o:0}));save();draw()}
+let bz=[],ctlN=0,cur=null;
+function rtStart(){RT.connect(S.room,s=>{$('rst').textContent=s==='on'?'🟢 الجرس متصل':'⏳ جاري الاتصال بالجرس…'});
+  RT.pub('meta',{t1:S.t1,t2:S.t2},true);
+  RT.on('ctl',d=>{ctlN=d.n;bz=[];drawBz()});
+  RT.on('buzz',d=>{if(d.n!==ctlN||bz.some(b=>b.id===d.id))return;bz.push(d);drawBz()})}
+function resetBuzz(){ctlN=Date.now();RT.pub('ctl',{n:ctlN},true);bz=[];drawBz()}
+function drawBz(){const f=bz[0];$('mB').innerHTML=f?`🔔 <span style="color:${f.team==='1'?'#2e9b4f':'#e8742c'}">${esc(f.name)}</span> (${esc(f.team==='1'?S.t1:S.t2)}) ضغط أول`:''}
+function score(){$('sc').innerHTML=`<div class="tb g">${esc(S.t1)} <b>${S.score[0]}</b></div><div class="tb o">${esc(S.t2)} <b>${S.score[1]}</b></div>`}
+function draw(){score();const b=$('board');let h='<div class="eb t"></div>';
+  for(let r=0;r<5;r++){h+=`<div class="row${r%2?' odd':''}">`;for(let c=0;c<5;c++){const k=r*5+c,x=S.cells[k];h+=`<button class="hx${x.o===1?' g':x.o===2?' o':''}${cur&&cur.k===k?' cur':''}" data-k="${k}">${x.l}</button>`}h+='</div>'}
+  b.innerHTML=h+'<div class="eb b"></div>';b.querySelectorAll('.hx').forEach(e=>e.onclick=()=>openQ(+e.dataset.k))}
+function pickQ(l){let L=BANK[l].filter(x=>!used.has(x.i));if(!L.length){BANK[l].forEach(x=>used.delete(x.i));L=BANK[l]}return L[Math.floor(Math.random()*L.length)]}
+function openQ(k){const x=S.cells[k];cur={k,q:pickQ(x.l)};used.add(cur.q.i);save();show();resetBuzz();draw()}
+function show(){const x=S.cells[cur.k];$('mL').textContent=x.l;$('mQ').textContent=cur.q.q;$('mA').textContent='';$('mq').classList.remove('hide');$('bG').textContent='✅ '+S.t1;$('bO').textContent='✅ '+S.t2;
+  RT.pub('q',{l:x.l,q:cur.q.q,a:cur.q.a},true)}
+$('bRev').onclick=()=>{$('mA').textContent='✅ '+cur.q.a};
+$('bSkip').onclick=()=>{cur.q=pickQ(S.cells[cur.k].l);used.add(cur.q.i);save();show();resetBuzz()};
+$('bRst').onclick=resetBuzz;
+function closeQ(){$('mq').classList.add('hide');cur=null;RT.pub('q',{},true);draw()}
+$('bC').onclick=closeQ;
+$('bG').onclick=()=>give(1);$('bO').onclick=()=>give(2);
+function give(t){S.cells[cur.k].o=t;save();closeQ();const w=winner();if(w){S.score[w-1]++;save();score();$('wT').innerHTML=`🏆 ${esc(w===1?S.t1:S.t2)} فاز بالجولة!`;$('mw').classList.remove('hide')}}
+function nb(k){const r=Math.floor(k/5),c=k%5,o=[[r,c-1],[r,c+1]];if(r%2===0)o.push([r-1,c-1],[r-1,c],[r+1,c-1],[r+1,c]);else o.push([r-1,c],[r-1,c+1],[r+1,c],[r+1,c+1]);return o.filter(([a,b])=>a>=0&&a<5&&b>=0&&b<5).map(([a,b])=>a*5+b)}
+function reach(t){const st=[],seen=new Set();for(let i=0;i<5;i++){const k=t===1?i*5:i;if(S.cells[k].o===t){st.push(k);seen.add(k)}}
+  while(st.length){const k=st.pop();if(t===1?k%5===4:Math.floor(k/5)===4)return true;for(const n of nb(k))if(!seen.has(n)&&S.cells[n].o===t){seen.add(n);st.push(n)}}return false}
+function winner(){return reach(1)?1:reach(2)?2:0}
+$('bNext').onclick=()=>{$('mw').classList.add('hide');newBoard()};
+$('bnew').onclick=()=>{if(S&&S.cells&&confirmNew())newBoard()};
+function confirmNew(){return S.cells.every(c=>!c.o)||window.confirm('تبون تبدأون جولة جديدة؟')}
+$('bqr').onclick=()=>{const base=location.href.replace(/[^/]*$/,'')+'buzz.html?r='+S.room;$('qP').innerHTML=qrSVG(base,220);$('qH').innerHTML=qrSVG(base+'&h=1',220);$('mqr').classList.remove('hide')};
+$('bQx').onclick=()=>$('mqr').classList.add('hide');
+$('start').onclick=()=>{const a=$('n1').value.trim(),b=$('n2').value.trim();if(!a||!b){(!a?$('n1'):$('n2')).focus();return}
+  S={t1:a,t2:b,room:(S&&S.room)||Math.random().toString(36).slice(2,7),score:[0,0]};save();begin();newBoard();$('bqr').click()};
+function begin(){$('setup').classList.add('hide');$('bw').classList.remove('hide');rtStart();if(S.cells)draw()}
+if(S&&S.cells){begin()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeQ()});
+</script></body></html>
