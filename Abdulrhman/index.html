@@ -760,7 +760,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .tcardIn.need{box-shadow:0 0 0 4px #ff5252,0 20px 50px rgba(0,0,0,.5);animation:needShake .45s}
 @keyframes needShake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
 .f2w.lp1{aspect-ratio:5/6;max-width:min(380px,100%);margin:auto}.lp2{display:flex;gap:12px;justify-content:center;align-items:flex-start}.lp2 img{width:48%;max-width:300px;aspect-ratio:5/6;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.yt.tap .ytw{opacity:1}.yt.tap .ytw iframe{pointer-events:auto}.yt.tap .ytc{display:none}.yt.tap .ytm{pointer-events:none;place-items:end center;padding-bottom:4%;font-size:18px;z-index:3;text-shadow:0 2px 6px #000}.goal .ytw{filter:grayscale(1) contrast(1.45) brightness(1.05)}.goal::after{content:'';position:absolute;left:0;right:0;bottom:0;height:13%;background:#000;z-index:1;pointer-events:none}
+.yt.tap .ytw{opacity:1}.yt.tap .ytw iframe{pointer-events:auto}.yt.tap .ytc{display:none}.yt.tap .ytm{pointer-events:none;place-items:end center;padding-bottom:4%;font-size:18px;z-index:3;text-shadow:0 2px 6px #000}.goal.fxs .ytw{filter:url(#sjEdge)}.goal.fxc .ytw{filter:grayscale(1) contrast(2.5) blur(1.4px)}.goal::after{content:'';position:absolute;left:0;right:0;bottom:0;height:13%;background:#000;z-index:1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1268,7 +1268,7 @@ function openQ(ci,x,btn){
   else if(kind==='duel'){im.classList.remove('hide');im.classList.add('pi');duelStart(im,code,q.l)}
   else if(kind==='lp'){im.innerHTML=`<div class="pic f2"><div class="f2w lp1"><img src="lp/${code}.webp" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi');cur.rev=()=>{im.innerHTML=`<div class="pic lp2"><img src="lp/${code}_a.webp" alt=""><img src="lp/${code}_b.webp" alt=""></div>`;return ''}}
   else if(kind==='nd'){im.innerHTML=`<div class="pic f2"><div class="f2w" style="aspect-ratio:16/9"><img src="nd/${code}.webp" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
-  else if(kind==='goal'){im.innerHTML=ytHTML(code).replace('pic yt','pic yt goal');im.classList.remove('hide');im.classList.add('pi');goalStart(im,code)}
+  else if(kind==='goal'){im.innerHTML=ytHTML(code).replace('pic yt','pic yt goal '+goalFx());im.classList.remove('hide');im.classList.add('pi');goalStart(im,code)}
   else if(kind==='fm'){const [a,b]=code.split('~');im.innerHTML=`<div class="pic f2"><div class="f2w" style="aspect-ratio:4/3"><img src="mf/${a}-${b}.webp" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='duo'){const[a,b,k]=code.split('-');im.innerHTML=`<div class="pic f2"><div class="f2w duo">${duoHTML(a,b,k)}</div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='flag2'){const [a,b]=code.split('~');im.innerHTML=`<div class="pic f2"><div class="f2w"><img src="${flagSrc(a)}" alt=""><img class="f2b" src="${flagSrc(b)}" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
@@ -1379,6 +1379,8 @@ function ytStart(im,code){ytStop();const [id,st]=code.split('@'),s=+st||0,fig=im
   }).catch(()=>{m.textContent='المقطع ما اشتغل، تأكد من النت'});
   r.onclick=()=>{if(!ytP)return;r.classList.add('hide');ytP.seekTo(s,true);ytP.playVideo();clearTimeout(ytTO);ytTO=setTimeout(done,10000)};
   sb.onclick=()=>{if(!ytP)return;ytP.unMute();ytP.setVolume(100);ytP.playVideo();sb.classList.add('hide')}}
+function goalFx(){const u=navigator.userAgent;if(/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)||(/Safari/.test(u)&&!/Chrome|Chromium|Edg|Android|Firefox/.test(u)))return 'fxc';
+  if(!document.getElementById('sjEdge')){const d=document.createElement('div');d.innerHTML='<svg width="0" height="0" style="position:absolute"><filter id="sjEdge" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 1 0"/><feGaussianBlur stdDeviation="0.7"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="-4" intercept="0.5"/><feFuncG type="linear" slope="-4" intercept="0.5"/><feFuncB type="linear" slope="-4" intercept="0.5"/></feComponentTransfer></filter></svg>';document.body.appendChild(d.firstChild)}return 'fxs'}
 function goalStart(im,code){ytStop();const [ids,st]=code.split('@'),L=ids.split(','),s=+st||0,fig=im.querySelector('.yt'),w=im.querySelector('.ytw'),r=im.querySelector('.ytr'),m=im.querySelector('.ytm');let k=0;
   const done=()=>{clearTimeout(ytTO);try{ytP.pauseVideo()}catch(e){}fig.classList.remove('on');r.classList.remove('hide')};
   const go=()=>{if(!w.isConnected)return;try{ytP&&ytP.destroy()}catch(e){}w.innerHTML='';const d=document.createElement('div');w.appendChild(d);let started=false;
