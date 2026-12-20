@@ -760,7 +760,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .tcardIn.need{box-shadow:0 0 0 4px #ff5252,0 20px 50px rgba(0,0,0,.5);animation:needShake .45s}
 @keyframes needShake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
 .f2w.lp1{aspect-ratio:5/6;max-width:min(380px,100%);margin:auto}.lp2{display:flex;gap:12px;justify-content:center;align-items:flex-start}.lp2 img{width:48%;max-width:300px;aspect-ratio:5/6;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.yt.tap .ytw{opacity:1}.yt.tap .ytw iframe{pointer-events:auto}.yt.tap .ytc{display:none}.yt.tap .ytm{pointer-events:none;place-items:end center;padding-bottom:4%;font-size:18px;z-index:3;text-shadow:0 2px 6px #000}.goal .ytw{filter:grayscale(1) contrast(4) brightness(1.1) blur(4px)}.goal.tap .ytm{background:#141414;place-items:center;font-size:22px;padding:10px}.goal::after{content:'';position:absolute;left:0;right:0;bottom:0;height:13%;background:#000;z-index:1;pointer-events:none}
+.yt.tap .ytw{opacity:1}.yt.tap .ytw iframe{pointer-events:auto}.yt.tap .ytc{display:none}.yt.tap .ytm{pointer-events:none;place-items:end center;padding-bottom:4%;font-size:18px;z-index:3;text-shadow:0 2px 6px #000}.goal .ytw{filter:grayscale(1) contrast(4) brightness(1.1) blur(4px)}.goal.edit .ytw{filter:none;opacity:1}.goal.edit .ytw iframe{pointer-events:auto;top:0;height:100%}.goal.edit .ytc,.goal.edit::after{display:none}.gedit{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;font-weight:800}.gedit div{width:100%;color:#f3c66b}.gedit button{font:inherit;font-size:14px;padding:6px 10px;border-radius:999px;border:0;background:#f3c66b;color:#2b1a14}.goal.tap .ytm{background:#141414;place-items:center;font-size:22px;padding:10px}.goal::after{content:'';position:absolute;left:0;right:0;bottom:0;height:13%;background:#000;z-index:1;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1380,16 +1380,30 @@ function ytStart(im,code){ytStop();const [id,st]=code.split('@'),s=+st||0,fig=im
   r.onclick=()=>{if(!ytP)return;r.classList.add('hide');ytP.seekTo(s,true);ytP.playVideo();clearTimeout(ytTO);ytTO=setTimeout(done,10000)};
   sb.onclick=()=>{if(!ytP)return;ytP.unMute();ytP.setVolume(100);ytP.playVideo();sb.classList.add('hide')}}
 function goalFx(){return 'fxc'}
-function goalStart(im,code){ytStop();const [ids,st]=code.split('@'),L=ids.split(','),s=+st||0,fig=im.querySelector('.yt'),w=im.querySelector('.ytw'),r=im.querySelector('.ytr'),m=im.querySelector('.ytm');let k=0;
-  const done=()=>{clearTimeout(ytTO);try{ytP.pauseVideo()}catch(e){}fig.classList.remove('on');r.classList.remove('hide')};
-  const go=()=>{if(!w.isConnected)return;try{ytP&&ytP.destroy()}catch(e){}w.innerHTML='';const d=document.createElement('div');w.appendChild(d);let started=false;
+const GCUT={};
+function gcut(){let o={};try{o=JSON.parse(localStorage.getItem('sjA_gcut')||'{}')}catch(e){}return Object.assign({},GCUT,o)}
+function goalStart(im,code){ytStop();const [ids,st]=code.split('@'),L=ids.split(','),fig=im.querySelector('.yt'),w=im.querySelector('.ytw'),r=im.querySelector('.ytr'),m=im.querySelector('.ytm');let k=0,s=+st||0,e2=s+30,iv=null;
+  const ed=location.hash.includes('edit');if(ed)fig.classList.add('edit');
+  const done=()=>{clearInterval(iv);try{ytP.pauseVideo()}catch(e){}if(!ed)fig.classList.remove('on');r.classList.remove('hide')};
+  const watch=()=>{clearInterval(iv);if(ed)return;iv=setInterval(()=>{try{if(ytP.getCurrentTime()>=e2-0.15)done()}catch(e){}},150)};
+  const go=()=>{if(!w.isConnected)return;try{ytP&&ytP.destroy()}catch(e){}w.innerHTML='';const c=gcut()[L[k]];if(c){s=c[0];e2=c[1]}else{s=+st||0;e2=s+30}
+    const d=document.createElement('div');w.appendChild(d);let started=false;
     ytP=new YT.Player(d,{host:'https://www.youtube-nocookie.com',videoId:L[k],width:'100%',height:'100%',
-      playerVars:{start:s,end:s+30,autoplay:1,mute:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,cc_load_policy:0,origin:location.origin},
-      events:{onReady:e=>{e.target.mute();e.target.playVideo();setTimeout(()=>{if(!started&&ytP===e.target){fig.classList.add('tap');m.textContent='اضغط ▶ عشان يشتغل المقطع'}},2500)},
-        onStateChange:e=>{if(e.data===1){if(!started){started=true;ytTO=setTimeout(done,30000)}fig.classList.remove('tap');fig.classList.add('on');m.textContent=''}if(e.data===0)done()},
-        onError:()=>{k++;if(k<L.length)go();else m.textContent='المقطع ما اشتغل 😕'}}})};
+      playerVars:Object.assign({start:Math.floor(s),autoplay:1,mute:1,controls:ed?1:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,cc_load_policy:0,origin:location.origin},ed?{}:{end:Math.ceil(e2)}),
+      events:{onReady:e=>{e.target.mute();if(s%1)e.target.seekTo(s,true);e.target.playVideo();setTimeout(()=>{if(!started&&ytP===e.target){fig.classList.add('tap');m.textContent='اضغط ▶ عشان يشتغل المقطع'}},2500)},
+        onStateChange:e=>{if(e.data===1){if(!started){started=true}watch();fig.classList.remove('tap');fig.classList.add('on');m.textContent=''}if(e.data===0)done()},
+        onError:()=>{k++;if(k<L.length)go();else m.textContent='المقطع ما اشتغل 😕'}}});
+    if(ed)edBar()};
+  const edBar=()=>{let b=fig.parentNode.querySelector('.gedit');if(!b){b=document.createElement('div');b.className='gedit';fig.after(b)}
+    const id=L[k],c=gcut()[id]||[s,e2],f=x=>(Math.round(x*10)/10)+'ث';
+    b.innerHTML=`<div>مقطع ${k+1}/${L.length} · من ${f(c[0])} إلى ${f(c[1])}</div><button data-a="s">⏮ الهدف يبدأ هنا</button><button data-a="e">⏹ يوقف هنا</button><button data-a="t">▶ جرّب</button><button data-a="n">⏭ مقطع ثاني</button><button data-a="c">📋 انسخ الأوقات</button>`;
+    b.onclick=ev=>{const a=ev.target.dataset.a;if(!a||!ytP)return;const o=JSON.parse(localStorage.getItem('sjA_gcut')||'{}'),cc=gcut()[id]||[s,e2];
+      if(a==='s'||a==='e'){const t=Math.round(ytP.getCurrentTime()*10)/10;if(a==='s'){cc[0]=t;if(cc[1]<=t)cc[1]=t+15}else cc[1]=t;o[id]=cc;localStorage.setItem('sjA_gcut',JSON.stringify(o));edBar()}
+      if(a==='t'){s=cc[0];e2=cc[1];ytP.seekTo(s,true);ytP.playVideo();clearInterval(iv);iv=setInterval(()=>{try{if(ytP.getCurrentTime()>=e2-0.15){clearInterval(iv);ytP.pauseVideo()}}catch(e){}},150)}
+      if(a==='n'){k=(k+1)%L.length;go()}
+      if(a==='c'){const t=JSON.stringify(o);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{ev.target.textContent='✅ انسخت'}).catch(()=>prompt('انسخ هذا:',t))}}};
   ytLoad().then(go).catch(()=>{m.textContent='المقطع ما اشتغل، تأكد من النت'});
-  r.onclick=()=>{if(!ytP)return;r.classList.add('hide');ytP.seekTo(s,true);ytP.playVideo();clearTimeout(ytTO);ytTO=setTimeout(done,30000)}}
+  r.onclick=()=>{if(!ytP)return;r.classList.add('hide');ytP.seekTo(s,true);ytP.playVideo();watch()}}
 /* ---- مين يعرف أكثر؟ (مبارزة بساعتين) ---- */
 let dz=null;
 function duelStop(){if(dz){clearInterval(dz.t);dz=null}}
