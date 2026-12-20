@@ -982,7 +982,7 @@ function resetCat(cn){const R=store.get('sj_reset',{}),U=store.get('sj_undo',{})
 function undoReset(cn){const U=store.get('sj_undo',{}),o=U[cn];if(!o)return;const R=store.get('sj_reset',{});if(o.r)R[cn]=o.r;else delete R[cn];store.set('sj_reset',R);RSK=R;for(const i of o.u)addU(cn,i);for(const k of o.k)SEEN.add(k);delete U[cn];store.set('sj_undo',U);saveUsed()}
 /* لو نزلت نسخة جديدة والصفحة مفتوحة من قبل: تحدّث نفسها (بس وهي مو في نص لعبة) */
 const MYV=(document.querySelector('script[src^="questions.js"]')||{getAttribute:()=>''}).getAttribute('src');
-async function chkV(){try{if(cur||!$('game').classList.contains('hide'))return;const t=await(await fetch('index.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/src="(questions\.js\?v=\d+)"/);if(m&&MYV&&m[1]!==MYV){saveUsed();location.reload()}}catch(e){}}
+async function chkV(){try{if(cur||!$('game').classList.contains('hide'))return;const t=await(await fetch('sj.html?t='+Date.now(),{cache:'no-store'})).text();const m=t.match(/src="(questions\.js\?v=\d+)"/);if(m&&MYV&&m[1]!==MYV){saveUsed();location.reload()}}catch(e){}}
 setInterval(chkV,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkV()});
 addEventListener('storage',e=>{if(e.key==='sj_reset'){const R=store.get('sj_reset',{});for(const cn in R)if((R[cn]||0)>(RSK[cn]||0))applyReset(cn);RSK=R;mergeUsed();mergeSeen();try{if(!$('setup').classList.contains('hide'))renderPick()}catch(_){}return}if(/^sj(2_used|_used_bak|_seen|_seen_bak|_undo)$/.test(e.key||'')){mergeUsed();mergeSeen();try{if(!$('setup').classList.contains('hide'))renderPick()}catch(_){}}});
 seenSync();
