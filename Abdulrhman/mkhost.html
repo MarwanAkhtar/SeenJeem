@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>مين يعرف أكثر · المضيف</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#1c110c;color:#fbf1dc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px;-webkit-user-select:none;user-select:none}
+h1{font-size:18px;color:#f3c66b;margin:0}.st{font-size:12px;opacity:.7}.ck{display:flex;gap:8px;margin:8px 0}.ck div{flex:1;border-radius:12px;padding:8px;text-align:center;font-weight:900;background:#ffffff14;opacity:.55;border:3px solid transparent}.ck div.on{opacity:1;border-color:#f3c66b}.ck b{display:block;font-size:30px}
+.cur{background:#fbf1dc;color:#2b1a14;border-radius:16px;padding:16px;text-align:center;font-size:30px;font-weight:900}.cur small{display:block;font-size:13px;opacity:.6}
+ol{margin:10px 0;padding-right:24px;font-size:18px;font-weight:700;opacity:.8}ol li{margin:4px 0}
+.c{display:flex;gap:10px;margin-top:10px}.c button{flex:1;border:0;border-radius:18px;padding:22px 8px;font:inherit;font-weight:900;font-size:22px}
+.bY{background:#2e9b4f;color:#fff}.bP{background:#e3c99a;color:#2b1a14}.bA{background:#f3c66b;color:#2b1a14;padding:12px!important;font-size:17px!important}</style></head><body>
+<h1>🎙️ مين يعرف أكثر · جوال المضيف</h1><div class="st" id="st">⏳</div><div class="ck" id="ck"></div>
+<div class="cur" id="cur"><small>الإجابة الحالية</small>—</div><div style="margin-top:10px;font-weight:800;opacity:.7">اللي بعدها بالترتيب:</div><ol id="nx"></ol>
+<div class="c"><button class="bY" id="ok">✅ صح</button><button class="bP" id="ps">⏭️ باس</button></div><div class="c"><button class="bA" id="go">▶️ ابدأ / ⏸️ وقّف</button></div>
+<script src="mqtt.min.js"></script><script src="rt.js"></script><script>
+const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),room=new URLSearchParams(location.search).get('r');
+RT.connect(room,s=>{$('st').textContent=s==='on'?'🟢 متصل':'⏳ جاري الاتصال…'});
+RT.on('st',d=>{$('ck').innerHTML=d.n.map((n,i)=>`<div class="${d.turn===i?'on':''}">${esc(n)}<b>${d.t[i]}</b>✅ ${d.ok[i]}</div>`).join('');
+  $('cur').innerHTML=`<small>الإجابة الحالية (${esc(d.cat)})</small>${esc(d.cur[0]||'—')}`;$('nx').innerHTML=d.cur.slice(1).map(a=>`<li>${esc(a)}</li>`).join('')});
+$('ok').onclick=()=>{RT.pub('cmd',{k:'ok'});navigator.vibrate&&navigator.vibrate(30)};$('ps').onclick=()=>RT.pub('cmd',{k:'pass'});$('go').onclick=()=>RT.pub('cmd',{k:'go'});
+</script></body></html>

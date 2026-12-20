@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>توب 10 · المضيف</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#1c110c;color:#fbf1dc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px}
+h1{font-size:18px;color:#f3c66b;margin:0}.st{font-size:12px;opacity:.7}.sc{display:flex;gap:8px;margin:8px 0}.tb{flex:1;border-radius:12px;padding:8px;font-weight:900;text-align:center;opacity:.6;border:3px solid transparent}.tb.on{opacity:1;border-color:#fff}.g{background:#2e9b4f}.o{background:#3b6fd8}
+.q{background:#fbf1dc;color:#2b1a14;border-radius:14px;padding:12px;font-weight:900;font-size:19px;text-align:center}
+.a{display:flex;align-items:center;gap:8px;background:#ffffff14;border-radius:12px;padding:10px;margin:6px 0;font-size:18px;font-weight:800;width:100%;border:0;color:inherit;text-align:right}
+.a .n{width:30px;height:30px;border-radius:50%;background:#f3c66b;color:#2b1a14;display:grid;place-items:center;flex:none}.a.neg .n{background:#c62828;color:#fff}.a .p{margin-inline-start:auto;opacity:.8}
+.a.r1{background:#2e9b4f}.a.r2{background:#3b6fd8}.a.r0{opacity:.45}
+.c{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.c button{flex:1;border:0;border-radius:999px;padding:14px 8px;font:inherit;font-weight:900;font-size:16px}
+.bX{background:#c62828;color:#fff}.bA{background:#f3c66b;color:#2b1a14}</style></head><body>
+<h1>🎙️ توب 10 · جوال المضيف</h1><div class="st" id="st">⏳</div><div class="sc" id="sc"></div><div class="q" id="q">اختاروا فئة من الشاشة</div><div id="L"></div>
+<div class="c"><button class="bX" id="m">❌ غلط</button><button class="bA" id="al">👀 اكشف الباقي</button><button class="bA" id="nx">⏭️ سؤال ثاني</button></div>
+<script src="mqtt.min.js"></script><script src="rt.js"></script><script>
+const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),room=new URLSearchParams(location.search).get('r');
+RT.connect(room,s=>{$('st').textContent=s==='on'?'🟢 متصل · اضغط على الإجابة اللي قالها الفريق':'⏳ جاري الاتصال…'});
+RT.on('st',d=>{$('sc').innerHTML=`<div class="tb g${d.turn===1?' on':''}">${esc(d.t1)} ${d.s[0]}</div><div class="tb o${d.turn===2?' on':''}">${esc(d.t2)} ${d.s[1]}</div>`;
+  $('q').textContent=d.q||'اختاروا فئة من الشاشة';
+  $('L').innerHTML=(d.a||[]).map((a,i)=>`<button class="a${d.p[i]<0?' neg':''}${d.rev[i]!==null&&d.rev[i]!==undefined?' r'+d.rev[i]:''}" data-i="${i}"><span class="n">${i+1}</span>${esc(a)}<span class="p">${d.p[i]>0?'+':''}${d.p[i]}</span></button>`).join('');
+  $('L').querySelectorAll('.a').forEach(b=>b.onclick=()=>RT.pub('cmd',{k:'rev',i:+b.dataset.i}))});
+$('m').onclick=()=>RT.pub('cmd',{k:'miss'});$('al').onclick=()=>RT.pub('cmd',{k:'all'});$('nx').onclick=()=>RT.pub('cmd',{k:'next'});
+</script></body></html>
