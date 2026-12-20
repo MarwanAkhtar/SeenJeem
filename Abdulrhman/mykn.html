@@ -18,6 +18,7 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 .ans{text-align:center;font-size:24px;font-weight:900;min-height:34px;color:#9fdcb0}
 .md{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:10;padding:14px}.mc{background:#fbf1dc;color:#2b1a14;border-radius:24px;padding:22px;width:min(560px,100%);text-align:center}.mc svg{width:240px;height:240px;display:block;margin:10px auto}
 .win{font-size:40px;font-weight:900}
+.mapw{width:100%;height:100%;display:flex;align-items:center;justify-content:center}.mapw svg{width:100%;height:100%;max-height:380px}.cmap{border-radius:14px;background:#cfe3ee}.cmap path{vector-effect:non-scaling-stroke}.capw{display:flex;flex-direction:column;align-items:center;gap:10px}.capw img{max-height:220px}.capw .cn{font-size:30px;font-weight:900;color:#2b1a14}
 </style></head><body>
 <div class="top"><a href="./">🏠 الرئيسية</a><b>⚡ مين يعرف أكثر؟</b><div><button id="bqr">📱 جوال المضيف</button> <button id="bset">⚙️ تحدي جديد</button></div></div>
 <div class="card" id="setup"><h2 style="margin:0 0 6px">مين يعرف أكثر؟ ⚡</h2>
@@ -31,7 +32,7 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 <div class="ctl"><button class="bA" id="bGo">▶️ ابدأ</button><button class="bY" id="bOk">✅ صح</button><button class="bP" id="bPass">⏭️ باس</button><button class="bP" id="bShow">👀 الإجابة</button></div></div>
 <div class="md hide" id="mqr"><div class="mc"><h2 style="margin:0">📱 جوال المضيف</h2><div>صوّر الباركود: تشوف الإجابة الحالية واللي بعدها بالترتيب، وتضغط صح أو باس.</div><span id="qH"></span><div id="rst" style="font-size:14px"></div><div class="ctl"><button class="bP" id="bQx">إغلاق</button></div></div></div>
 <div class="md hide" id="mw"><div class="mc"><div class="win" id="wT"></div><div class="ctl"><button class="bA" id="bAgain">تحدي جديد</button></div></div></div>
-<script src="mk-data.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
+<script src="mk-data.js"></script><script src="maps.js"></script><script src="mapsvg.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let S=JSON.parse(localStorage.getItem('mk_state')||'null'),cat=Object.keys(MK)[0],tick=null,last=0;const used=JSON.parse(localStorage.getItem('mk_used')||'{}');
@@ -42,7 +43,7 @@ $('cg').querySelectorAll('button').forEach(b=>b.onclick=()=>selCat(b.dataset.k))
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function deck(k){const U=new Set(used[k]||[]);let L=MK[k].map((x,i)=>i).filter(i=>!U.has(i));if(L.length<20){used[k]=[];L=MK[k].map((x,i)=>i)}
   const by=l=>shuf(L.filter(i=>MK[k][i][0]===l));return [...by(1),...by(2),...by(3)].slice(0,60).concat(shuf(L).slice(0,40))}
-function src(code){const [k,c]=code.split(':');return k==='flag'?`<img src="flags/${c}.svg">`:k==='club'?`<img src="clubs/${c}.webp">`:k==='logo'?`<img src="logos/${c}.svg">`:k==='pl'?`<img class="ph" src="pl/${c}.webp">`:k==='lm'?`<img class="ph" src="lm/${c}.webp">`:`<img src="ps/${c}.webp">`}
+function src(code){const [k,c,n]=code.split(':');if(k==='map')return `<div class="mapw">${mapSvg(c)}</div>`;if(k==='cap')return `<div class="capw"><img src="flags/${c}.svg"><div class="cn">${n}</div></div>`;return k==='flag'?`<img src="flags/${c}.svg">`:k==='club'?`<img src="clubs/${c}.webp">`:k==='logo'?`<img src="logos/${c}.svg">`:k==='pl'?`<img class="ph" src="pl/${c}.webp">`:k==='lm'?`<img class="ph" src="lm/${c}.webp">`:`<img src="ps/${c}.webp">`}
 function item(){return MK[S.cat][S.deck[S.pos]]}
 function draw(){$('k1').textContent=S.n[0];$('k2').textContent=S.n[1];[0,1].forEach(i=>{$('t'+(i+1)).textContent=Math.max(0,S.t[i]).toFixed(S.t[i]<10?1:0);$('s'+(i+1)).textContent='✅ '+S.ok[i];$('c'+(i+1)).classList.toggle('on',S.turn===i);$('c'+(i+1)).classList.toggle('low',S.t[i]<10)});
   const it=item();$('it').innerHTML=S.run||S.pos>0?src(it[1]):'<div style="color:#2b1a14;font-size:30px;font-weight:900">جاهزين؟ 🔥</div>';$('ans').textContent=S.show?it[2]:'';$('bGo').textContent=S.run?'⏸️ وقّف':'▶️ ابدأ';pub()}

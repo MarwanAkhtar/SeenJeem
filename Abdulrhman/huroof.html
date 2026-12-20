@@ -27,25 +27,27 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 .qrw{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.qrw div{background:#fff;border-radius:16px;padding:12px;color:#2b1a14;font-weight:900}.qrw svg{display:block;margin:8px auto 0;width:220px;height:220px}
 .win{font-size:42px;font-weight:900}
 </style></head><body>
-<div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 الجرس</button> <button id="bnew">🔄 جولة جديدة</button></div></div>
-<div id="setup"><h2>حروف 🔤</h2><div>اكتبوا اسم الفريقين</div><input id="n1" placeholder="اسم الفريق الأخضر (يوصل يمين ويسار)" maxlength="18"><input id="n2" placeholder="اسم الفريق البرتقالي (يوصل فوق وتحت)" maxlength="18"><button class="go" id="start">يلا نبدأ</button><div class="nt">الفريق الأخضر لازم يوصل بين الجهة اليمين واليسار، والبرتقالي بين فوق وتحت.</div></div>
+<div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 الجرس</button> <button id="bnew">🔄 جولة جديدة</button> <button id="bset">⚙️</button></div></div>
+<div id="setup"><h2>حروف 🔤</h2><div>اكتبوا اسم الفريقين</div><input id="n1" placeholder="اسم الفريق الأخضر (يوصل يمين ويسار)" maxlength="18"><input id="n2" placeholder="اسم الفريق البرتقالي (يوصل فوق وتحت)" maxlength="18"><select id="md" style="width:100%;font:inherit;font-size:18px;padding:10px;border-radius:12px;border:2px solid #e3c99a;margin:6px 0;text-align:center"><option value="g">📚 أسئلة عامة</option><option value="k">⚽ أسئلة كروية</option><option value="m">🔀 مختلطة</option></select><button class="go" id="start">يلا نبدأ</button><div class="nt">الفريق الأخضر لازم يوصل بين الجهة اليمين واليسار، والبرتقالي بين فوق وتحت.</div></div>
 <div class="bw hide" id="bw"><div class="board" id="board"></div></div>
 <div class="md hide" id="mq"><div class="mc"><div class="L" id="mL"></div><div class="Q" id="mQ"></div><div class="bz" id="mB"></div><div class="A" id="mA"></div>
 <div class="row2"><button class="bA" id="bRev">اكشف الإجابة</button><button class="bS" id="bSkip">سؤال ثاني</button><button class="bS" id="bRst">🔔 صفّر الجرس</button></div>
 <div class="row2"><button class="bG" id="bG"></button><button class="bO" id="bO"></button><button class="bX" id="bC">رجوع</button></div></div></div>
 <div class="md hide" id="mqr"><div class="mc"><h2 style="margin:0">📱 الجرس</h2><div style="margin:6px 0 14px">اللاعبين يصورون باركود اللاعبين، والمضيف يصور باركود المضيف (يشوف مين ضغط أول، والسؤال والإجابة، ويصفّر الجرس)</div><div class="qrw"><div>👥 اللاعبين<span id="qP"></span></div><div>🎙️ المضيف<span id="qH"></span></div></div><div id="rst" style="margin-top:10px;font-size:14px"></div><div class="row2"><button class="bX" id="bQx">إغلاق</button></div></div></div>
 <div class="md hide" id="mw"><div class="mc"><div class="win" id="wT"></div><div class="row2"><button class="bA" id="bNext">جولة جديدة</button></div></div></div>
-<script src="hrf-bank.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
+<script src="hrf-bank.js"></script><script src="hrfk-bank.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const BANK={};HRF_BANK.trim().split('\n').forEach((l,i)=>{const p=l.split('|');if(p.length<4)return;(BANK[p[0]]=BANK[p[0]]||[]).push({i,q:p[2],a:p[3]})});
-const LET=Object.keys(BANK);
+function mkBank(src,pre){const B={};src.trim().split('\n').forEach((l,i)=>{const p=l.split('|');if(p.length<4)return;(B[p[0]]=B[p[0]]||[]).push({i:pre+i,q:p[2],a:p[3]})});return B}
+const BG=mkBank(HRF_BANK,'g'),BK=mkBank(HRF_BANK_K,'k');let BANK=BG;
+function setMode(m){BANK={};for(const l in BG)BANK[l]=m==='g'?BG[l]:m==='k'?(BK[l]||[]):[...BG[l],...(BK[l]||[])]}
+const LET=Object.keys(BG);
 let S=JSON.parse(localStorage.getItem('hrf_state')||'null');const used=new Set(JSON.parse(localStorage.getItem('hrf_used')||'[]'));
 const save=()=>{localStorage.setItem('hrf_state',JSON.stringify(S));localStorage.setItem('hrf_used',JSON.stringify([...used]))};
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function newBoard(){S.cells=shuf(LET).slice(0,25).map(l=>({l,o:0}));save();draw()}
 let bz=[],ctlN=0,cur=null;
-function rtStart(){RT.connect(S.room,s=>{$('rst').textContent=s==='on'?'🟢 الجرس متصل':'⏳ جاري الاتصال بالجرس…'});
+let rtOn=false;function rtStart(){if(rtOn){RT.pub('meta',{t1:S.t1,t2:S.t2},true);return}rtOn=true;RT.connect(S.room,s=>{$('rst').textContent=s==='on'?'🟢 الجرس متصل':'⏳ جاري الاتصال بالجرس…'});
   RT.pub('meta',{t1:S.t1,t2:S.t2},true);
   RT.on('ctl',d=>{ctlN=d.n;bz=[];drawBz()});
   RT.on('buzz',d=>{if(d.n!==ctlN||bz.some(b=>b.id===d.id))return;bz.push(d);drawBz()})}
@@ -55,7 +57,7 @@ function score(){$('sc').innerHTML=`<div class="tb g">${esc(S.t1)} <b>${S.score[
 function draw(){score();const b=$('board');let h='<div class="eb t"></div>';
   for(let r=0;r<5;r++){h+=`<div class="row${r%2?' odd':''}">`;for(let c=0;c<5;c++){const k=r*5+c,x=S.cells[k];h+=`<button class="hx${x.o===1?' g':x.o===2?' o':''}${cur&&cur.k===k?' cur':''}" data-k="${k}">${x.l}</button>`}h+='</div>'}
   b.innerHTML=h+'<div class="eb b"></div>';b.querySelectorAll('.hx').forEach(e=>e.onclick=()=>openQ(+e.dataset.k))}
-function pickQ(l){let L=BANK[l].filter(x=>!used.has(x.i));if(!L.length){BANK[l].forEach(x=>used.delete(x.i));L=BANK[l]}return L[Math.floor(Math.random()*L.length)]}
+function pickQ(l){let P=BANK[l]&&BANK[l].length?BANK[l]:BG[l];let L=P.filter(x=>!used.has(x.i));if(!L.length){if(P!==BG[l]&&BG[l].some(x=>!used.has(x.i)))L=BG[l].filter(x=>!used.has(x.i));else{P.forEach(x=>used.delete(x.i));L=P}}return L[Math.floor(Math.random()*L.length)]}
 function openQ(k){const x=S.cells[k];cur={k,q:pickQ(x.l)};used.add(cur.q.i);save();show();resetBuzz();draw()}
 function show(){const x=S.cells[cur.k];$('mL').textContent=x.l;$('mQ').textContent=cur.q.q;$('mA').textContent='';$('mq').classList.remove('hide');$('bG').textContent='✅ '+S.t1;$('bO').textContent='✅ '+S.t2;
   RT.pub('q',{l:x.l,q:cur.q.q,a:cur.q.a},true)}
@@ -76,8 +78,9 @@ function confirmNew(){return S.cells.every(c=>!c.o)||window.confirm('تبون ت
 $('bqr').onclick=()=>{const base=location.href.replace(/[^/]*$/,'')+'buzz.html?r='+S.room;$('qP').innerHTML=qrSVG(base,220);$('qH').innerHTML=qrSVG(base+'&h=1',220);$('mqr').classList.remove('hide')};
 $('bQx').onclick=()=>$('mqr').classList.add('hide');
 $('start').onclick=()=>{const a=$('n1').value.trim(),b=$('n2').value.trim();if(!a||!b){(!a?$('n1'):$('n2')).focus();return}
-  S={t1:a,t2:b,room:(S&&S.room)||Math.random().toString(36).slice(2,7),score:[0,0]};save();begin();newBoard();$('bqr').click()};
-function begin(){$('setup').classList.add('hide');$('bw').classList.remove('hide');rtStart();if(S.cells)draw()}
+  const keep=S&&S.cells&&S.t1===a&&S.t2===b;S={t1:a,t2:b,mode:$('md').value,room:(S&&S.room)||Math.random().toString(36).slice(2,7),score:keep?S.score:[0,0],cells:keep?S.cells:null};save();begin();if(!keep){newBoard();$('bqr').click()}};
+function begin(){setMode(S.mode||'g');$('setup').classList.add('hide');$('bw').classList.remove('hide');rtStart();if(S.cells)draw()}
 if(S&&S.cells){begin()}
+$('bset').onclick=()=>{$('n1').value=S.t1;$('n2').value=S.t2;$('md').value=S.mode||'g';$('bw').classList.add('hide');$('setup').classList.remove('hide')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeQ()});
 </script></body></html>
