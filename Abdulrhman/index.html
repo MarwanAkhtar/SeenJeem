@@ -759,6 +759,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .tcardIn input::placeholder{color:rgba(255,255,255,.35)}
 .tcardIn.need{box-shadow:0 0 0 4px #ff5252,0 20px 50px rgba(0,0,0,.5);animation:needShake .45s}
 @keyframes needShake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.f2w.lp1{aspect-ratio:5/6;max-width:min(380px,100%);margin:auto}.lp2{display:flex;gap:12px;justify-content:center;align-items:flex-start}.lp2 img{width:48%;max-width:300px;aspect-ratio:5/6;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -1264,6 +1265,8 @@ function openQ(ci,x,btn){
   else if(kind==='path'){const ts=code.split('~');im.innerHTML=`<div class="pic pth">${ts.map(xtT).join('<i class="pta">←</i>')}</div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='taboo'){im.innerHTML=`<div class="pic tb"><div class="tbq"></div><div class="tbh">الشارح يمسح الباركود بجواله 📱</div><button type="button" class="tbs">أو اعرض الكلمة هنا (للشارح بس)</button><div class="tbw hide"></div></div>`;im.classList.remove('hide');im.classList.add('pi');tabooQR(im,q);cur.rev=()=>{}}
   else if(kind==='duel'){im.classList.remove('hide');im.classList.add('pi');duelStart(im,code,q.l)}
+  else if(kind==='lp'){im.innerHTML=`<div class="pic f2"><div class="f2w lp1"><img src="lp/${code}.webp" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi');cur.rev=()=>{im.innerHTML=`<div class="pic lp2"><img src="lp/${code}_a.webp" alt=""><img src="lp/${code}_b.webp" alt=""></div>`;return ''}}
+  else if(kind==='nd'){im.innerHTML=`<div class="pic f2"><div class="f2w" style="aspect-ratio:16/9"><img src="nd/${code}.webp" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='fm'){const [a,b]=code.split('~');im.innerHTML=`<div class="pic f2"><div class="f2w" style="aspect-ratio:4/3"><img src="mf/${a}-${b}.webp" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='duo'){const[a,b,k]=code.split('-');im.innerHTML=`<div class="pic f2"><div class="f2w duo">${duoHTML(a,b,k)}</div></div>`;im.classList.remove('hide');im.classList.add('pi')}
   else if(kind==='flag2'){const [a,b]=code.split('~');im.innerHTML=`<div class="pic f2"><div class="f2w"><img src="${flagSrc(a)}" alt=""><img class="f2b" src="${flagSrc(b)}" alt=""></div></div>`;im.classList.remove('hide');im.classList.add('pi')}
@@ -1278,12 +1281,12 @@ function openQ(ci,x,btn){
     $('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها!';$('word').textContent=q.q;$('word').classList.add('hide');
     $('showWord').textContent='اعرض الكلمة (للشارح بس)';$('wordBox').classList.remove('hide');$('reveal').classList.add('hide');$('who').textContent='عرفوها؟';
   }else{
-    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح';HINT=0;$('hintT').classList.add('hide');$('hintT').textContent='';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
+    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔 (اقرأ الصور من اليسار لليمين)':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح';HINT=0;$('hintT').classList.add('hide');$('hintT').textContent='';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
   cur.a=q.a;if(kind==='pick')cur.a='—';if(kind==='taboo'){$('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها ولا تقول أي كلمة ممنوعة! 🤐';cur.a='الكلمة: '+q.q+'\nالممنوع: '+q.a}if(kind==='path')$('qt').textContent=q.q.replace(/\((لاعب [^)]*)\)/,'– $1')+' (بدون الإعارات)';if(kind==='hint')$('qt').textContent=code==='d'?'وش الدولة؟ 🌍':'مين اللاعب؟ – '+(code==='r'?'لاعب معتزل':'لاعب حالي');if(kind==='vs')$('qt').textContent=q.q+' — كم كانت النتيجة؟';SFX.open();prepOv(btn);fit(im);if(kind==='duel'){stopT();cur.a='—';$('qt').textContent=q.q+' ⚡'}$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
 }
 const BOARD_SVG='<svg viewBox="0 0 120 90" width="1em" height="1em" aria-hidden="true"><rect x="4" y="6" width="112" height="70" rx="4" fill="#fff" stroke="#9aa4b1" stroke-width="5"/><circle cx="16" cy="18" r="3.5" fill="#e53935"/><circle cx="16" cy="28" r="3.5" fill="#43a047"/><circle cx="16" cy="38" r="3.5" fill="#1e88e5"/><rect x="20" y="78" width="80" height="6" rx="2" fill="#cfd5dc"/><rect x="30" y="74" width="16" height="5" rx="2" fill="#e53935"/><rect x="56" y="74" width="16" height="5" rx="2" fill="#1e88e5"/></svg>';
-function rebusHTML(code,ans){const ps=code.split('+'),R=window.SJ_RBP||{},F=window.SJ_FE||{};const m=(ans||'').match(/\(([^)]*)\)/),s0=m?m[1]:(ans||''),ltr=/[A-Za-z]/.test(s0)&&!/[\u0600-\u06FF]/.test(s0);return `<div class="rebus n${ps.length}"${ltr?' dir="ltr"':''}>`+ps.map(t=>{
+function rebusHTML(code,ans){const ps=code.split('+'),R=window.SJ_RBP||{},F=window.SJ_FE||{};const m=(ans||'').match(/\(([^)]*)\)/),s0=m?m[1]:(ans||''),ltr=/[A-Za-z]/.test(s0)&&!/[\u0600-\u06FF]/.test(s0);return `<div class="rebus n${ps.length}" dir="ltr">`+ps.map(t=>{
   const fk=t[0]==='#'?t:t.replace(/\uFE0F/g,'');if(F[fk])return `<span class="rbx fe"><img src="fe/${F[fk]}.webp" alt=""></span>`;
   if(t[0]==='#')return `<span class="rbx ph"><img src="rb/${esc(t.slice(1))}.webp" alt=""></span>`;
   if(t[0]==='=')return `<span class="rbx txt">${esc(t.slice(1))}</span>`;
