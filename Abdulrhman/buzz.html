@@ -13,12 +13,12 @@ input{width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;bor
 .ord li:first-child{background:#f3c66b;color:#2b1a14;font-size:26px}.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-left:6px}
 .q{background:#fbf1dc;color:#2b1a14;border-radius:18px;padding:14px;margin:10px 0}.q .l{font-size:46px;font-weight:900;color:#c4581e}.q .t{font-size:20px;font-weight:800;margin:6px 0}.q .an{font-size:22px;font-weight:900;color:#2e7d32;margin-top:8px}
 .rs{width:100%;font:inherit;font-weight:900;font-size:24px;padding:18px;border-radius:18px;border:0;background:#c62828;color:#fff;margin-top:8px}
-.hide{display:none}
+.hide{display:none}.nx{width:100%;font:inherit;font-weight:900;font-size:22px;padding:14px;border-radius:16px;border:0;background:#f3c66b;color:#2b1a14;margin:4px 0}.hb .tm button{opacity:1}
 </style></head><body><div class="w">
 <h1 id="ttl">🔔 الجرس</h1><div class="st" id="st">⏳ جاري الاتصال…</div>
 <div id="join" class="hide"><input id="nm" placeholder="اكتب اسمك" maxlength="16"><div class="tm"><button class="a" data-t="1" id="t1">الفريق 1</button><button class="b" data-t="2" id="t2">الفريق 2</button></div><button class="go" id="go">دخول</button></div>
 <div id="play" class="hide"><div id="who" style="font-weight:800"></div><button id="bz">اضغط!</button><div class="msg" id="pm"></div></div>
-<div id="host" class="hide"><div class="q" id="hq"><div class="t">ما فيه سؤال مفتوح الحين</div></div><ul class="ord" id="ord"></ul><button class="rs" id="rs">🔄 صفّر الجرس</button></div>
+<div id="host" class="hide"><div class="q" id="hq"><div class="t">ما فيه سؤال مفتوح الحين</div></div><div class="hb hide" id="hb"><button class="nx" id="hNext">⏭️ سؤال ثاني</button><div class="tm"><button class="a sel" id="hG1"></button><button class="b sel" id="hG2"></button></div></div><ul class="ord" id="ord"></ul><button class="rs" id="rs">🔄 صفّر الجرس</button></div>
 </div>
 <script src="mqtt.min.js"></script><script src="rt.js"></script>
 <script>
@@ -29,13 +29,14 @@ RT.connect(room,s=>{$('st').textContent=s==='on'?'🟢 متصل · الغرفة 
 RT.on('meta',d=>{meta=d;$('t1').textContent=d.t1||'الفريق 1';$('t2').textContent=d.t2||'الفريق 2';drawWho()});
 RT.on('ctl',d=>{if(d.n!==n){n=d.n;buzzes=[];render()}});
 RT.on('buzz',d=>{if(d.n!==n||buzzes.some(b=>b.id===d.id))return;buzzes.push(d);render();if(buzzes.length===1&&navigator.vibrate)navigator.vibrate(d.id===myId?[80,40,80]:40)});
-RT.on('q',d=>{if(!isHost)return;$('hq').innerHTML=d&&d.l?`<div class="l">${d.l}</div><div class="t">${esc(d.q)}</div><div class="an">✅ ${esc(d.a)}</div>`:'<div class="t">ما فيه سؤال مفتوح الحين</div>'});
+RT.on('q',d=>{if(!isHost)return;$('hb').classList.toggle('hide',!(d&&d.l));if(d&&d.t1){$('hG1').textContent='✅ '+d.t1;$('hG2').textContent='✅ '+d.t2}$('hq').innerHTML=d&&d.l?`<div class="l">${d.l}</div><div class="t">${esc(d.q)}</div><div class="an">✅ ${esc(d.a)}</div>`:'<div class="t">ما فيه سؤال مفتوح الحين</div>'});
 if(isHost){$('ttl').textContent='🎙️ شاشة المضيف';$('host').classList.remove('hide')}else if(me){$('play').classList.remove('hide');drawWho()}else $('join').classList.remove('hide')}
 function esc(s){return String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 let pick='';document.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{pick=b.dataset.t;document.querySelectorAll('.tm button').forEach(x=>x.classList.toggle('sel',x===b))});
 $('go').onclick=()=>{const nm=$('nm').value.trim();if(!nm){$('nm').focus();return}if(!pick){$('st').textContent='اختر فريقك';return}me={name:nm,team:pick};localStorage.setItem('ajbz_me',JSON.stringify(me));$('join').classList.add('hide');$('play').classList.remove('hide');drawWho()};
 function drawWho(){if(!me)return;$('who').innerHTML=`<span class="dot" style="background:${C[me.team]}"></span>${esc(me.name)} · ${esc(me.team==='1'?meta.t1:meta.t2)} <a href="#" id="chg" style="color:#f3c66b;font-size:13px">تغيير</a>`;$('bz').style.background=C[me.team];$('chg').onclick=e=>{e.preventDefault();localStorage.removeItem('ajbz_me');location.reload()}}
 $('bz').onclick=()=>{if(!me||buzzes.length)return;RT.pub('buzz',{n,id:myId,name:me.name,team:me.team,t:Date.now()})};
+const cmd=o=>RT.pub('cmd',Object.assign({at:Date.now()},o));$('hNext').onclick=()=>cmd({a:'next'});$('hG1').onclick=()=>cmd({a:'give',t:1});$('hG2').onclick=()=>cmd({a:'give',t:2});
 $('rs').onclick=()=>{RT.pub('ctl',{n:Date.now()},true)};
 function render(){const f=buzzes[0];
   if(!isHost){$('bz').classList.toggle('lock',!!f);$('pm').innerHTML=!f?'':f.id===myId?'<span class="me">🎉 أنت الأول!</span>':`🔒 ${esc(f.name)} سبقك`}

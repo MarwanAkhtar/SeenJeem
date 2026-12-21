@@ -24,7 +24,7 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 .mc svg{width:240px;height:240px;display:block;margin:10px auto}
 @media(max-width:640px){.sl{grid-template-columns:1fr}}
 </style></head><body>
-<div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 جوال المضيف</button> <button id="bcat">📚 الفئات</button></div></div>
+<div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 جوال المضيف</button> <button id="bcat">📚 الفئات</button> <button id="bclr">♻️ إعادة الأسئلة</button></div></div>
 <div class="card" id="setup"><h2 style="margin:0 0 6px">توب 10 🔟</h2><div>اكتبوا اسم الفريقين</div><input id="n1" placeholder="الفريق الأول" maxlength="18"><input id="n2" placeholder="الفريق الثاني" maxlength="18"><button class="go" id="start">يلا نبدأ</button>
 <div style="font-size:14px;color:#7a5a45;margin-top:10px">كل فريق بدوره يقول إجابة. المركز الأول = 10 نقاط، والعاشر = نقطة. المراكز 11 و12 و13 سالب 1 و2 و3. المضيف يصور الباركود ويشوف الإجابات في جواله.</div></div>
 <div class="cats hide" id="cats"></div>
@@ -63,4 +63,5 @@ $('start').onclick=()=>{const a=$('n1').value.trim(),b=$('n2').value.trim();if(!
   S={t1:a,t2:b,s:[0,0],turn:1,room:(S&&S.room)||Math.random().toString(36).slice(2,7),cur:null};save();begin();$('bqr').click()};
 function begin(){$('setup').classList.add('hide');rtStart();score();if(S.cur)show();else cats()}
 if(S&&S.t1)begin();
+$('bclr').onclick=()=>{if(!confirm('أكيد تبي ترجع كل قوائم توب 10 من جديد؟'))return;used.clear();save();if(!$('cats').classList.contains('hide'))cats();alert('رجعت كل القوائم ✅')};
 </script></body></html>

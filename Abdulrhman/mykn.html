@@ -20,7 +20,7 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 .win{font-size:40px;font-weight:900}
 .mapw{width:100%;height:100%;display:flex;align-items:center;justify-content:center}.mapw svg{width:100%;height:100%;max-height:380px}.cmap{border-radius:14px;background:#cfe3ee}.cmap path{vector-effect:non-scaling-stroke}.capw{display:flex;flex-direction:column;align-items:center;gap:10px}.capw img{max-height:220px}.capw .cn{font-size:30px;font-weight:900;color:#2b1a14}
 </style></head><body>
-<div class="top"><a href="./">🏠 الرئيسية</a><b>⚡ مين يعرف أكثر؟</b><div><button id="bqr">📱 جوال المضيف</button> <button id="bset">⚙️ تحدي جديد</button></div></div>
+<div class="top"><a href="./">🏠 الرئيسية</a><b>⚡ مين يعرف أكثر؟</b><div><button id="bqr">📱 جوال المضيف</button> <button id="bset">⚙️ تحدي جديد</button> <button id="bclr">♻️ إعادة الأسئلة</button></div></div>
 <div class="card" id="setup"><h2 style="margin:0 0 6px">مين يعرف أكثر؟ ⚡</h2>
 <input id="n1" placeholder="اسم اللاعب الأول" maxlength="16"><input id="n2" placeholder="اسم اللاعب الثاني" maxlength="16">
 <div style="font-weight:800;margin-top:8px">اختاروا الفئة</div><div class="cg" id="cg"></div>
@@ -64,4 +64,5 @@ $('start').onclick=()=>{const a=$('n1').value.trim(),b=$('n2').value.trim();if(!
 function begin(){$('setup').classList.add('hide');$('game').classList.remove('hide');S.run=false;rtStart();draw()}
 $('bset').onclick=$('bAgain').onclick=()=>{$('mw').classList.add('hide');if(S){run(false);$('n1').value=S.n[0];$('n2').value=S.n[1]}$('game').classList.add('hide');$('setup').classList.remove('hide')};
 if(S&&S.n&&!S.over)begin();
+$('bclr').onclick=()=>{if(!confirm('أكيد تبي ترجع كل الصور والأسئلة من جديد؟'))return;for(const k in used)delete used[k];save();alert('رجعت كل الأسئلة ✅')};
 </script></body></html>
