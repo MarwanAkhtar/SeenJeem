@@ -622,6 +622,7 @@ body.ingame .ov{padding-top:96px}
 .hintB:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a443}
 .hintT{margin:8px auto 0;max-width:560px;text-align:center;font-weight:800;font-size:clamp(16px,2vw,21px);background:rgba(255,224,138,.15);border:2px dashed #ffe08a;color:#ffe9b0;border-radius:14px;padding:8px 14px}
 .hide.hintB,.hide.hintT{display:none}
+.qbody>.hintT{animation:rise .3s var(--out) 0s both}
 
 /* أداء: الحركات على كرت الشاشة */
 .rays,[class*=ray],.pol,.tcardIn,.hit img,#wph img{will-change:transform;backface-visibility:hidden}
@@ -873,7 +874,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=80"></script>
+<script src="questions.js?v=81"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=27"></script>
 <script src="teams.js?v=5"></script>
@@ -1274,7 +1275,7 @@ function openQ(ci,x,btn){
     $('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها!';$('word').textContent=q.q;$('word').classList.add('hide');
     $('showWord').textContent='اعرض الكلمة (للشارح بس)';$('wordBox').classList.remove('hide');$('reveal').classList.add('hide');$('who').textContent='عرفوها؟';
   }else{
-    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح: نوعه';HINT=0;$('hintT').classList.toggle('hide',!rb);$('hintT').textContent=rb?'🧩 '+rebusHint1(q.a):'';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
+    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح 1';HINT=0;$('hintT').classList.add('hide');$('hintT').textContent='';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
   cur.a=q.a;if(kind==='pick')cur.a='—';if(kind==='taboo'){$('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها ولا تقول أي كلمة ممنوعة! 🤐';cur.a='الكلمة: '+q.q+'\nالممنوع: '+q.a}if(kind==='path')$('qt').textContent=q.q.replace(/\((لاعب [^)]*)\)/,'– $1')+' (بدون الإعارات)';if(kind==='hint')$('qt').textContent=code==='d'?'وش الدولة؟ 🌍':'مين اللاعب؟ – '+(code==='r'?'لاعب معتزل':'لاعب حالي');if(kind==='vs')$('qt').textContent=q.q+' — كم كانت النتيجة؟';SFX.open();prepOv(btn);fit(im);if(kind==='duel'){stopT();cur.a='—';$('qt').textContent=q.q+' ⚡'}$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
 }
@@ -1290,7 +1291,7 @@ function rebusHint1(a){const m=a.match(/\(([^)]*)\)/),s=m?m[1]:a;if(!m){const en
   const ps=s.split('+').map(x=>x.trim());const L=ps.map(x=>/[A-Za-z]/.test(x)?'إنجليزي':'عربي');
   return (ps.length===2?'صورتين':ps.length+' صور')+' من اليمين لليسار: '+L.join(' ثم ')}
 let HINT=0;
-$('hintB').onclick=()=>{const q=cur&&cur.q;if(!q)return;const t=$('hintT');t.classList.remove('hide');t.textContent='🧩 '+rebusHint1(q.a)+'  —  💡 نوعه: '+q.q;$('hintB').classList.add('hide')};
+$('hintB').onclick=()=>{const q=cur&&cur.q;if(!q)return;const t=$('hintT');HINT++;t.classList.remove('hide');if(HINT===1){t.textContent='🧩 '+rebusHint1(q.a);$('hintB').textContent='💡 تلميح 2'}else{t.innerHTML='';const a=document.createElement('div');a.textContent='🧩 '+rebusHint1(q.a);const b=document.createElement('div');b.textContent='💡 '+q.q;t.append(a,b);$('hintB').classList.add('hide')}};
 function qMode(on){$('hintB').classList.add('hide');$('hintT').classList.add('hide');for(const id of ['time','reveal','qA','who','award'])$(id).classList.toggle('hide',!on);$('qt').classList.remove('hide')}
 function openHexCell(ci,x,btn){
   const cell=S.cats[ci].cells[x];cur={ci,x,hexPick:true};

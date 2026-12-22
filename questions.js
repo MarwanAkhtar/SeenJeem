@@ -9066,126 +9066,126 @@ window.SJ_BANK=[
 0|أكل|صن فلاور سيدز (Sun + Flower + Seeds)|rebus:☀️+🌸+🌱
 0|لعبة|روكيت ليق (Rocket + League)|rebus:#rocket+🏆
 0|مكان|ساند بوكس (Sand + Box)|rebus:🏖+#box
-1|شامبو|هيد آند شولدرز (Head + Shoulders)|rebus:#human-face+#w-shoulder
-1|كرتون|كوكوميلون (Coco + Melon)|rebus:#w-coconut+#cantaloupe
-1|كرتون|بارني (Barn + Knee)|rebus:#w-barn+#w-knee
-1|كرتون|بن تن (Bin + Ten)|rebus:#oi-waste-container+=10
-1|رياضة|تنس (Ten + Knees)|rebus:=10+#w-knee
-1|رياضة|رقبي (Rug + Bee)|rebus:#w-carpet+#w-honey-bee
-1|تطبيق|ديسكورد (Disc + Cord)|rebus:#w-flying-disc+#w-power-cord
-1|سيارة|نيسان (Knee + Sun)|rebus:#w-knee+#w-sun
-1|مشروب|ليبتون (Lip + Ton)|rebus:#human-mouth+#w-weight-plate
-1|ماركة|كولجيت (Coal + Gate)|rebus:#w-coal+#w-gate
-1|مشروب|فانتا (Fan + Tea)|rebus:#w-mechanical-fan+#tea
-1|نادي|فولهام (Full + Ham)|rebus:#w-drinking-water+#w-ham
-1|كرتون|تان تان (Tin + Tin)|rebus:#oi-tin-can+#oi-tin-can-2
-1|نادي|ليفربول (Liver + Pool)|rebus:#w-liver+#w-swimming-pool
-1|مكسرات|بي نت (Pea + Nut)|rebus:#w-pea+#w-hazelnut
-1|شي نلبسه|آي قلاسز (Eye + Glasses)|rebus:#human-eye+#glasses
-1|محل|فوت لوكر (Foot + Locker)|rebus:#human-foot+#w-locker
-1|مشروب|ليمونيد (Lemon + Aid)|rebus:#w-lemon+#w-first-aid-kit
-1|كلمة|كيدناب (Kid + Nap)|rebus:#boy+#w-nap
-1|كلمة|كينقدم (King + Dome)|rebus:#crown+#w-geodesic-dome
-1|كورة|كابتن (Cap + Tin)|rebus:#w-baseball-cap+#oi-tin-can
-1|كورة|هاتريك (Hat + Trick)|rebus:#fedora+#w-playing-card
-1|مكسرات|وول نت (Wall + Nut)|rebus:#w-brick+#w-hazelnut
-1|شي بالمطبخ|إق كب (Egg + Cup)|rebus:#egg-food+#oi-coffee-cup
-1|كلب|شيب دوق (Sheep + Dog)|rebus:#sheep+#dog
-1|شي بالجزمة|شو ليس (Shoe + Lace)|rebus:#footwear+#w-lace
-1|شي للأذن|إير بلق (Ear + Plug)|rebus:#human-ear+#power-plugs-and-sockets
-1|كلمة|بير فوت (Bear + Foot)|rebus:#bear+#human-foot
-1|شي بالبر|بون فاير (Bone + Fire)|rebus:#w-bone+#w-fire
-1|شي بالمطبخ|إق شيل (Egg + Shell)|rebus:#egg-food+#w-seashell
-1|لعبة أطفال|سي سو (Sea + Saw)|rebus:#w-wind-wave+#w-hand-saw
-1|شي بالحلاق|هير كت (Hair + Cut)|rebus:#w-long-hair+#scissors
-1|كلمة|كات ناب (Cat + Nap)|rebus:#cat+#w-nap
-1|شي|كارد بورد (Card + Board)|rebus:#w-playing-card+#w-whiteboard
-1|شي بالمكتب|كليب بورد (Clip + Board)|rebus:#w-paper-clip+#w-whiteboard
-1|شي بالمطبخ|تي كب (Tea + Cup)|rebus:#tea+#oi-coffee-cup
-1|شي|كاو بل (Cow + Bell)|rebus:#cattle+#w-bell
-1|شي بالطبيعة|باين كون (Pine + Cone)|rebus:#w-pine+#w-traffic-cone
-1|شي بالطبيعة|آنت هيل (Ant + Hill)|rebus:#ant+#w-hill
-1|شي|شو بوكس (Shoe + Box)|rebus:#footwear+#box
-2|كرتون|تيمون (Tea + Moon)|rebus:#tea+#w-moon
-2|مشروب|نسكافيه (Nest + Café)|rebus:#w-bird-nest+#coffee
-2|دولة|هايتي (Hay + Tea)|rebus:#w-hay+#tea
-2|دولة|مالطا (Mall + Tea)|rebus:#w-shopping-mall+#tea
-2|دولة|بلجيكا (Bell + Gum)|rebus:#w-bell+#w-chewing-gum
-2|دولة|بولندا (Pole + Land)|rebus:#w-utility-pole+#w-meadow
-2|نادي|تشيلسي (Shell + Sea)|rebus:#w-seashell+#w-wind-wave
-2|لاعب|كانتي (Can + Tea)|rebus:#w-drink-can+#tea
-2|شي بالبيت|تيشو (Tea + Shoe)|rebus:#tea+#footwear
-2|لعبة|كيرم (Car + Ram)|rebus:#car+#sheep
-2|دواء|بنادول (Pan + Doll)|rebus:#frying-pan+#w-doll
-2|شي بالحمام|ماوث ووش (Mouth + Wash)|rebus:#human-mouth+#w-washing-machine
-2|خضار|كوسا (Cow + Saw)|rebus:#cattle+#w-hand-saw
-2|أكل|بسكت (Bus + Kit)|rebus:#bus+#w-first-aid-kit
-2|طير|بلبل (Bull + Bull)|rebus:#bull+#bull
-2|أكل|شاورما (Shower + ماء)|rebus:#shower+#w-drinking-water
-2|شي بالبيت|كرسي (Car + Sea)|rebus:#car+#w-wind-wave
-2|أكل|كرواسون (Crow + Sun)|rebus:#w-american-crow+#w-sun
-2|صوص|كاتشب (Cat + Chip)|rebus:#cat+#w-potato-chip
-2|حيوان|دلفين (Doll + Fin)|rebus:#w-doll+#shark
-2|شي بالحمام|سيفون (سيف + One)|rebus:#sword+=1
-2|حيوان|بابون (باب + One)|rebus:#door+=1
-2|مدينة|بيت لحم (بيت + لحم)|rebus:#house+#w-meat
-2|مدينة|طهران (Tea + Run)|rebus:#tea+#w-running
-2|مدينة|بيروت (Bee + Root)|rebus:#w-honey-bee+#w-root
-2|دولة|تونس (Tuna + Sea)|rebus:#w-tuna+#w-wind-wave
-2|مدينة|باريس (Pear + Ice)|rebus:#w-pear+#w-ice-cube
-2|مدينة|هيوستن (House + Ton)|rebus:#house+#w-weight-plate
-2|مكان|آيلاند (Eye + Land)|rebus:#human-eye+#w-meadow
-2|لاعب|راموس (Ram + Moss)|rebus:#sheep+#w-moss
-2|لاعب|توتي (Toe + Tea)|rebus:#w-toe+#tea
-2|لاعب|تيفيز (Tea + Vase)|rebus:#tea+#w-vase
-2|مدينة|دورتموند (Door + Moon)|rebus:#door+#w-moon
-2|مدينة|هامبورغ (Ham + Burger)|rebus:#w-ham+#hamburger
-2|لاعب|بوسكيتس (Bus + Kits)|rebus:#bus+#w-first-aid-kit
-2|لاعب|جيرارد (Jar + Rod)|rebus:#w-mason-jar+#w-fishing-rod
-2|أداة|بن نايف (Pen + Knife)|rebus:#w-ballpoint-pen+#oi-kitchen-knife
-2|لبس|صن هات (Sun + Hat)|rebus:#w-sun+#fedora
-2|مدينة|طوكيو (Toe + Key)|rebus:#w-toe+#w-key-lock
-2|دولة|بيرو (Pea + Roo)|rebus:#w-pea+#kangaroo
-3|لاعب|رامزي (Ram + Sea)|rebus:#sheep+#w-wind-wave
-3|لاعب|كانسيلو (Can + Cello)|rebus:#w-drink-can+#w-cello
-3|لاعب|مارسيلو (Mars + Cello)|rebus:#w-mars+#w-cello
-3|لاعب|بيلينغهام (Bell + Ink + Ham)|rebus:#w-bell+#w-ink+#w-ham
-3|لاعب|هيندرسون (Hen + Door + Sun)|rebus:#chicken+#door+#w-sun
-3|لاعب|بيكفورد (Pick + Ford)|rebus:#w-pickaxe+#w-ford-mustang
-3|مدينة|أمستردام (Hamster + Dam)|rebus:#hamster+#w-dam
-3|مدينة|واشنطن (Washing + Ton)|rebus:#w-washing-machine+#w-weight-plate
-3|دولة|إنقلترا (Ink + Land)|rebus:#w-ink+#w-meadow
-3|لاعب|ديمبيلي (Dam + Bell)|rebus:#w-dam+#w-bell
-3|لاعب|ديبالا (Die + Ball)|rebus:#dice+#w-ball
-3|لاعب|روبرتسون (Robot + Sun)|rebus:#w-robot+#w-sun
-3|لاعب|كوناتي (Cone + Tea)|rebus:#w-traffic-cone+#tea
-3|مدرب|أرتيتا (Art + Tea)|rebus:#w-painting+#tea
-3|مدرب|توخيل (Two + Shell)|rebus:=2+#w-seashell
-3|مدرب|بينيتيز (Bee + Knee + Tea)|rebus:#w-honey-bee+#w-knee+#tea
-3|مدينة|مرسيليا (Mars + Sail)|rebus:#w-mars+#w-sail
-3|مدينة|لشبونة (Lips + Bone)|rebus:#human-mouth+#w-bone
-3|مدينة|بكين (Pea + King)|rebus:#w-pea+#crown
-3|مدينة|أوتاوا (Otter + Water)|rebus:#w-otter+#w-drinking-water
-3|دولة|الكاميرون (Camera + Run)|rebus:#camera+#w-running
-3|شخصية|شكسبير (Shake + Spear)|rebus:#w-handshake+#w-javelin-throw
-3|شخصية|كولومبوس (Column + Bus)|rebus:#w-column+#bus
-3|شخصية|نابليون (Nap + Pole + Lion)|rebus:#w-nap+#w-utility-pole+#lion
-3|شخصية|صلاح الدين (Salad + Inn)|rebus:#oi-salad+#w-hotel
-3|كرتون|دورايمون (Door + Ray + Moon)|rebus:#door+#w-stingray+#w-moon
-3|مشروب|باربيكان (Bar + Bee + Can)|rebus:#w-chocolate-bar+#w-honey-bee+#w-drink-can
-3|مدينة|طرابلس (Tree + Polly)|rebus:#tree+#w-parrot
-3|مدينة|غلاسكو (Glass + Go)|rebus:#oi-wine-glass+#w-traffic-light
-3|شخصية|روبن هود (Robin + Hood)|rebus:#w-european-robin+#w-hood-headgear
-3|لاعب|بيركامب (Berg + Camp)|rebus:#w-iceberg+#tent
-3|لاعب|فان بيرسي (Van + Purse)|rebus:#w-van+#handbag
-3|لاعب|لاكازيت (Lace + Cassette)|rebus:#w-lace+#w-cassette-tape
-3|اسم|سلمان (سلم + Man)|rebus:#ladder+#man
-3|اسم|بندر (بن + در)|rebus:#w-coffee-bean+#w-pearl
-3|اسم|ماجد (ماء + جد)|rebus:#w-drinking-water+#w-grandparent
-3|بهار|قرنفل (قرن + فل)|rebus:#w-ibex+#w-jasminum-sambac
-3|حلى|شوكولا (شوك + Cola)|rebus:#w-cactus+#w-coca-cola
-3|شخص|فيلسوف (فيل + صوف)|rebus:#elephant+#w-wool
-3|دولة|الفلبين (فيل + Bean)|rebus:#elephant+#w-bean
+1|شامبو مشهور ضد القشرة|هيد آند شولدرز (Head + Shoulders)|rebus:#human-face+#w-shoulder
+1|كرتون أطفال فيه أغاني كثير|كوكوميلون (Coco + Melon)|rebus:#w-coconut+#cantaloupe
+1|كرتون ديناصور بنفسجي|بارني (Barn + Knee)|rebus:#w-barn+#w-knee
+1|كرتون ولد معه ساعة تحوّله لكائنات|بن تن (Bin + Ten)|rebus:#oi-waste-container+=10
+1|رياضة فيها مضرب وشبكة|تنس (Ten + Knees)|rebus:=10+#w-knee
+1|رياضة كورتها بيضاوية|رقبي (Rug + Bee)|rebus:#w-carpet+#w-honey-bee
+1|تطبيق للدردشة الصوتية وقت اللعب|ديسكورد (Disc + Cord)|rebus:#w-flying-disc+#w-power-cord
+1|ماركة سيارات يابانية|نيسان (Knee + Sun)|rebus:#w-knee+#w-sun
+1|ماركة شاي معروفة|ليبتون (Lip + Ton)|rebus:#human-mouth+#w-weight-plate
+1|معجون أسنان|كولجيت (Coal + Gate)|rebus:#w-coal+#w-gate
+1|مشروب غازي برتقالي|فانتا (Fan + Tea)|rebus:#w-mechanical-fan+#tea
+1|نادي إنجليزي من لندن|فولهام (Full + Ham)|rebus:#w-drinking-water+#w-ham
+1|كرتون صحفي شاب معه كلب أبيض|تان تان (Tin + Tin)|rebus:#oi-tin-can+#oi-tin-can-2
+1|نادي إنجليزي أحمر|ليفربول (Liver + Pool)|rebus:#w-liver+#w-swimming-pool
+1|مكسرات نحطها مع الزبدة|بي نت (Pea + Nut)|rebus:#w-pea+#w-hazelnut
+1|نلبسها عشان نشوف أوضح|آي قلاسز (Eye + Glasses)|rebus:#human-eye+#glasses
+1|محل جزم رياضية|فوت لوكر (Foot + Locker)|rebus:#human-foot+#w-locker
+1|مشروب صيفي حامض وحلو|ليمونيد (Lemon + Aid)|rebus:#w-lemon+#w-first-aid-kit
+1|جريمة خطف|كيدناب (Kid + Nap)|rebus:#boy+#w-nap
+1|بلد يحكمه ملك|كينقدم (King + Dome)|rebus:#crown+#w-geodesic-dome
+1|اللاعب اللي يلبس الشارة|كابتن (Cap + Tin)|rebus:#w-baseball-cap+#oi-tin-can
+1|ثلاث أهداف للاعب واحد بمباراة|هاتريك (Hat + Trick)|rebus:#fedora+#w-playing-card
+1|مكسرات شكلها يشبه المخ|وول نت (Wall + Nut)|rebus:#w-brick+#w-hazelnut
+1|نحط فيه شي من الفطور|إق كب (Egg + Cup)|rebus:#egg-food+#oi-coffee-cup
+1|كلب يرعى الغنم|شيب دوق (Sheep + Dog)|rebus:#sheep+#dog
+1|نربطها عشان الجزمة ما تطيح|شو ليس (Shoe + Lace)|rebus:#footwear+#w-lace
+1|شي يحمي الأذن من الإزعاج|إير بلق (Ear + Plug)|rebus:#human-ear+#power-plugs-and-sockets
+1|تمشي كذا على الرمل|بير فوت (Bear + Foot)|rebus:#bear+#human-foot
+1|نار كبيرة نوقدها بالبر|بون فاير (Bone + Fire)|rebus:#w-bone+#w-fire
+1|نرميها بعد ما ناكل البيض|إق شيل (Egg + Shell)|rebus:#egg-food+#w-seashell
+1|لعبة بالحديقة يطلع واحد وينزل الثاني|سي سو (Sea + Saw)|rebus:#w-wind-wave+#w-hand-saw
+1|نسويه عند الحلاق|هير كت (Hair + Cut)|rebus:#w-long-hair+#scissors
+1|قيلولة قصيرة|كات ناب (Cat + Nap)|rebus:#cat+#w-nap
+1|كرتون البوكسات البني|كارد بورد (Card + Board)|rebus:#w-playing-card+#w-whiteboard
+1|لوح نثبت عليه الأوراق|كليب بورد (Clip + Board)|rebus:#w-paper-clip+#w-whiteboard
+1|نشرب فيه|تي كب (Tea + Cup)|rebus:#tea+#oi-coffee-cup
+1|جرس معلّق بالرقبة|كاو بل (Cow + Bell)|rebus:#cattle+#w-bell
+1|ثمرة شجرة الصنوبر|باين كون (Pine + Cone)|rebus:#w-pine+#w-traffic-cone
+1|كومة تراب صغيرة تطلع منها حشرات|آنت هيل (Ant + Hill)|rebus:#ant+#w-hill
+1|علبة كرتون نشيلها من المحل|شو بوكس (Shoe + Box)|rebus:#footwear+#box
+2|شخصية كرتونية من الأسد الملك|تيمون (Tea + Moon)|rebus:#tea+#w-moon
+2|قهوة سريعة التحضير|نسكافيه (Nest + Café)|rebus:#w-bird-nest+#coffee
+2|دولة بالكاريبي|هايتي (Hay + Tea)|rebus:#w-hay+#tea
+2|دولة جزيرة بالبحر المتوسط|مالطا (Mall + Tea)|rebus:#w-shopping-mall+#tea
+2|دولة أوروبية مشهورة بالشوكولاتة|بلجيكا (Bell + Gum)|rebus:#w-bell+#w-chewing-gum
+2|دولة أوروبية عاصمتها وارسو|بولندا (Pole + Land)|rebus:#w-utility-pole+#w-meadow
+2|نادي إنجليزي أزرق من لندن|تشيلسي (Shell + Sea)|rebus:#w-seashell+#w-wind-wave
+2|لاعب وسط فرنسي فاز بكأس العالم|كانتي (Can + Tea)|rebus:#w-drink-can+#tea
+2|مناديل ورق|تيشو (Tea + Shoe)|rebus:#tea+#footwear
+2|لعبة لوح نضرب فيها الأقراص|كيرم (Car + Ram)|rebus:#car+#sheep
+2|حبوب للصداع|بنادول (Pan + Doll)|rebus:#frying-pan+#w-doll
+2|سائل نغرغر فيه بعد الفرشاة|ماوث ووش (Mouth + Wash)|rebus:#human-mouth+#w-washing-machine
+2|خضار أخضر نحشيه|كوسا (Cow + Saw)|rebus:#cattle+#w-hand-saw
+2|شي حلو ناكله مع الشاي|بسكت (Bus + Kit)|rebus:#bus+#w-first-aid-kit
+2|طير صغير صوته حلو|بلبل (Bull + Bull)|rebus:#bull+#bull
+2|أكل نلفه بخبز|شاورما (Shower + ماء)|rebus:#shower+#w-drinking-water
+2|شي نجلس عليه|كرسي (Car + Sea)|rebus:#car+#w-wind-wave
+2|معجنات فرنسية على شكل هلال|كرواسون (Crow + Sun)|rebus:#w-american-crow+#w-sun
+2|صلصة حمرا مع البطاطس|كاتشب (Cat + Chip)|rebus:#cat+#w-potato-chip
+2|حيوان بحري ذكي|دلفين (Doll + Fin)|rebus:#w-doll+#shark
+2|زر بالحمام نسحبه|سيفون (سيف + One)|rebus:#sword+=1
+2|نوع من القرود|بابون (باب + One)|rebus:#door+=1
+2|مدينة فلسطينية|بيت لحم (بيت + لحم)|rebus:#house+#w-meat
+2|عاصمة آسيوية|طهران (Tea + Run)|rebus:#tea+#w-running
+2|عاصمة عربية على البحر|بيروت (Bee + Root)|rebus:#w-honey-bee+#w-root
+2|دولة عربية بشمال أفريقيا|تونس (Tuna + Sea)|rebus:#w-tuna+#w-wind-wave
+2|عاصمة أوروبية|باريس (Pear + Ice)|rebus:#w-pear+#w-ice-cube
+2|مدينة أمريكية بتكساس|هيوستن (House + Ton)|rebus:#house+#w-weight-plate
+2|مكان محاط بالماء من كل الجهات|آيلاند (Eye + Land)|rebus:#human-eye+#w-meadow
+2|مدافع إسباني مشهور|راموس (Ram + Moss)|rebus:#sheep+#w-moss
+2|أسطورة إيطالية من روما|توتي (Toe + Tea)|rebus:#w-toe+#tea
+2|مهاجم أرجنتيني لعب بإنجلترا|تيفيز (Tea + Vase)|rebus:#tea+#w-vase
+2|مدينة ألمانية فيها نادي أصفر|دورتموند (Door + Moon)|rebus:#door+#w-moon
+2|مدينة ألمانية على الميناء|هامبورغ (Ham + Burger)|rebus:#w-ham+#hamburger
+2|لاعب وسط إسباني من برشلونة|بوسكيتس (Bus + Kits)|rebus:#bus+#w-first-aid-kit
+2|أسطورة ليفربول|جيرارد (Jar + Rod)|rebus:#w-mason-jar+#w-fishing-rod
+2|سكين صغيرة تنطوي|بن نايف (Pen + Knife)|rebus:#w-ballpoint-pen+#oi-kitchen-knife
+2|شي نلبسه على الراس عشان الشمس|صن هات (Sun + Hat)|rebus:#w-sun+#fedora
+2|عاصمة آسيوية|طوكيو (Toe + Key)|rebus:#w-toe+#w-key-lock
+2|دولة بأمريكا الجنوبية|بيرو (Pea + Roo)|rebus:#w-pea+#kangaroo
+3|لاعب وسط ويلزي|رامزي (Ram + Sea)|rebus:#sheep+#w-wind-wave
+3|ظهير برتغالي|كانسيلو (Can + Cello)|rebus:#w-drink-can+#w-cello
+3|ظهير برازيلي أسطورة ريال مدريد|مارسيلو (Mars + Cello)|rebus:#w-mars+#w-cello
+3|لاعب وسط إنجليزي شاب|بيلينغهام (Bell + Ink + Ham)|rebus:#w-bell+#w-ink+#w-ham
+3|لاعب وسط إنجليزي كان كابتن ليفربول|هيندرسون (Hen + Door + Sun)|rebus:#chicken+#door+#w-sun
+3|حارس منتخب إنجلترا|بيكفورد (Pick + Ford)|rebus:#w-pickaxe+#w-ford-mustang
+3|عاصمة أوروبية فيها قنوات مائية|أمستردام (Hamster + Dam)|rebus:#hamster+#w-dam
+3|عاصمة أمريكية|واشنطن (Washing + Ton)|rebus:#w-washing-machine+#w-weight-plate
+3|دولة أوروبية|إنقلترا (Ink + Land)|rebus:#w-ink+#w-meadow
+3|جناح فرنسي|ديمبيلي (Dam + Bell)|rebus:#w-dam+#w-bell
+3|مهاجم أرجنتيني|ديبالا (Die + Ball)|rebus:#dice+#w-ball
+3|ظهير أسكتلندي|روبرتسون (Robot + Sun)|rebus:#w-robot+#w-sun
+3|مدافع فرنسي|كوناتي (Cone + Tea)|rebus:#w-traffic-cone+#tea
+3|مدرب إسباني بالدوري الإنجليزي|أرتيتا (Art + Tea)|rebus:#w-painting+#tea
+3|مدرب ألماني|توخيل (Two + Shell)|rebus:=2+#w-seashell
+3|مدرب إسباني فاز بأبطال أوروبا|بينيتيز (Bee + Knee + Tea)|rebus:#w-honey-bee+#w-knee+#tea
+3|مدينة فرنسية على البحر|مرسيليا (Mars + Sail)|rebus:#w-mars+#w-sail
+3|عاصمة أوروبية|لشبونة (Lips + Bone)|rebus:#human-mouth+#w-bone
+3|عاصمة آسيوية|بكين (Pea + King)|rebus:#w-pea+#crown
+3|عاصمة بأمريكا الشمالية|أوتاوا (Otter + Water)|rebus:#w-otter+#w-drinking-water
+3|دولة أفريقية|الكاميرون (Camera + Run)|rebus:#camera+#w-running
+3|كاتب مسرحيات إنجليزي|شكسبير (Shake + Spear)|rebus:#w-handshake+#w-javelin-throw
+3|مستكشف وصل لأمريكا|كولومبوس (Column + Bus)|rebus:#w-column+#bus
+3|إمبراطور فرنسي|نابليون (Nap + Pole + Lion)|rebus:#w-nap+#w-utility-pole+#lion
+3|قائد مسلم حرّر القدس|صلاح الدين (Salad + Inn)|rebus:#oi-salad+#w-hotel
+3|كرتون قطوة زرقا من المستقبل|دورايمون (Door + Ray + Moon)|rebus:#door+#w-stingray+#w-moon
+3|مشروب بدون كحول|باربيكان (Bar + Bee + Can)|rebus:#w-chocolate-bar+#w-honey-bee+#w-drink-can
+3|مدينة عربية|طرابلس (Tree + Polly)|rebus:#tree+#w-parrot
+3|مدينة أسكتلندية|غلاسكو (Glass + Go)|rebus:#oi-wine-glass+#w-traffic-light
+3|بطل يسرق من الأغنياء ويعطي الفقراء|روبن هود (Robin + Hood)|rebus:#w-european-robin+#w-hood-headgear
+3|مهاجم هولندي أسطورة أرسنال|بيركامب (Berg + Camp)|rebus:#w-iceberg+#tent
+3|مهاجم هولندي لعب لأرسنال ومانشستر يونايتد|فان بيرسي (Van + Purse)|rebus:#w-van+#handbag
+3|مهاجم فرنسي لعب لأرسنال|لاكازيت (Lace + Cassette)|rebus:#w-lace+#w-cassette-tape
+3|اسم ولد، ومنه ملك سعودي|سلمان (سلم + Man)|rebus:#ladder+#man
+3|اسم ولد سعودي|بندر (بن + در)|rebus:#w-coffee-bean+#w-pearl
+3|اسم ولد، ومنه مطرب مشهور|ماجد (ماء + جد)|rebus:#w-drinking-water+#w-grandparent
+3|بهار ريحته قوية|قرنفل (قرن + فل)|rebus:#w-ibex+#w-jasminum-sambac
+3|حلى بني|شوكولا (شوك + Cola)|rebus:#w-cactus+#w-coca-cola
+3|شخص يفكر كثير|فيلسوف (فيل + صوف)|rebus:#elephant+#w-wool
+3|دولة آسيوية جزر|الفلبين (فيل + Bean)|rebus:#elephant+#w-bean
 `},
 {n:'أفلام وسينما',i:'film-slate',c:'#8e2430',q:`
 1|ما اسم السفينة اللي غرقت في فيلم جاك وروز؟|تايتانك
