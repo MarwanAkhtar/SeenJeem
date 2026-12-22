@@ -8555,323 +8555,323 @@ window.SJ_BANK=[
 3|وش اسم ولد ميريديث؟|جيك
 `},
 {n:'تحدي الصور',i:'images',c:'#ff7043',q:`
-1|شخصية|سبايدر مان (Spider + Man)|rebus:#spider+#man
-1|شخصية|باتمان (Bat + Man)|rebus:#bat-animal+#man
-1|شي نسويه|سنو مان (Snow + Man)|rebus:❄+#man
-1|مطعم|بيتزا هت (Pizza + Hat)|rebus:#pizza+#fedora
-1|مطعم|برجر كنج (Burger + King)|rebus:#hamburger+🤴
-1|جهاز|إكس بوكس (X + Box)|rebus:=X+#box
-1|أكل|تشيز كيك (Cheese + Cake)|rebus:#cheese+#cake
-1|أكل|بان كيك (Pan + Cake)|rebus:#frying-pan+#cake
-1|رياضة|فوتبول (Foot + Ball)|rebus:#human-foot+#football
-1|رياضة|هاندبول (Hand + Ball)|rebus:#human-hand+#football
-1|رياضة|باسكتبول (Basket + Ball)|rebus:#picnic-basket+#football
-1|كلمة نقولها|بيبي (Bee + Bee)|rebus:🐝+🐝
-1|جهاز|إيرفون (Ear + Phone)|rebus:#human-ear+#mobile-phone
-1|جهاز|آيفون (Eye + Phone)|rebus:#human-eye+#mobile-phone
-1|وظيفة|فاير مان (Fire + Man)|rebus:🔥+#man
-1|نبتة|صن فلاور (Sun + Flower)|rebus:☀+#flower
-1|حيوان|ستار فيش (Star + Fish)|rebus:⭐+#fish
-1|كرتون|دراغون بول (Dragon + Ball)|rebus:🐉+#football
-1|شخصية|أنت مان (Ant + Man)|rebus:#ant+#man
-1|شي نستخدمه|كي تشين (Key + Chain)|rebus:🔑+⛓
-1|شي في البيت|دور بل (Door + Bell)|rebus:#door+🔔
-1|شخصية|كاوبوي (Cow + Boy)|rebus:#cattle+#boy
-1|أكل|فيش آند تشيبس (Fish + Chips)|rebus:#fish+#french-fries
-1|شي نلبسه|صن قلاسز (Sun + Glasses)|rebus:☀+#glasses
-1|جهاز|آبل ووتش (Apple + Watch)|rebus:#apple+#watch
-1|بطولة|وورلد كب (World + Cup)|rebus:🌍+🏆
-1|مكان|تري هاوس (Tree + House)|rebus:#tree+#house
-1|أكل|آيس كريم (Ice + Cream)|rebus:🧊+#bottle
-1|أكل|آبل باي (Apple + Pie)|rebus:#apple+🥧
-1|شي نستخدمه|توث براش (Tooth + Brush)|rebus:🦷+#toothbrush
-1|شي نلبسه|تيشيرت (Tea + Shirt)|rebus:#tea+#shirt
-1|طبيعة|رينبو (Rain + Bow)|rebus:🌧+#bow-and-arrow
-1|حشرة|بترفلاي (Butter + Fly)|rebus:🧈+🪰
-1|فاكهة|باين آبل (Pine + Apple)|rebus:#christmas-tree+#apple
-1|فاكهة|ووتر ميلون (Water + Melon)|rebus:💧+#cantaloupe
+0|شخصية|سبايدر مان (Spider + Man)|rebus:#spider+#man
+0|شخصية|باتمان (Bat + Man)|rebus:#bat-animal+#man
+0|شي نسويه|سنو مان (Snow + Man)|rebus:❄+#man
+0|مطعم|بيتزا هت (Pizza + Hat)|rebus:#pizza+#fedora
+0|مطعم|برجر كنج (Burger + King)|rebus:#hamburger+🤴
+0|جهاز|إكس بوكس (X + Box)|rebus:=X+#box
+0|أكل|تشيز كيك (Cheese + Cake)|rebus:#cheese+#cake
+0|أكل|بان كيك (Pan + Cake)|rebus:#frying-pan+#cake
+0|رياضة|فوتبول (Foot + Ball)|rebus:#human-foot+#football
+0|رياضة|هاندبول (Hand + Ball)|rebus:#human-hand+#football
+0|رياضة|باسكتبول (Basket + Ball)|rebus:#picnic-basket+#football
+0|كلمة نقولها|بيبي (Bee + Bee)|rebus:🐝+🐝
+0|جهاز|إيرفون (Ear + Phone)|rebus:#human-ear+#mobile-phone
+0|جهاز|آيفون (Eye + Phone)|rebus:#human-eye+#mobile-phone
+0|وظيفة|فاير مان (Fire + Man)|rebus:🔥+#man
+0|نبتة|صن فلاور (Sun + Flower)|rebus:☀+#flower
+0|حيوان|ستار فيش (Star + Fish)|rebus:⭐+#fish
+0|كرتون|دراغون بول (Dragon + Ball)|rebus:🐉+#football
+0|شخصية|أنت مان (Ant + Man)|rebus:#ant+#man
+0|شي نستخدمه|كي تشين (Key + Chain)|rebus:🔑+⛓
+0|شي في البيت|دور بل (Door + Bell)|rebus:#door+🔔
+0|شخصية|كاوبوي (Cow + Boy)|rebus:#cattle+#boy
+0|أكل|فيش آند تشيبس (Fish + Chips)|rebus:#fish+#french-fries
+0|شي نلبسه|صن قلاسز (Sun + Glasses)|rebus:☀+#glasses
+0|جهاز|آبل ووتش (Apple + Watch)|rebus:#apple+#watch
+0|بطولة|وورلد كب (World + Cup)|rebus:🌍+🏆
+0|مكان|تري هاوس (Tree + House)|rebus:#tree+#house
+0|أكل|آيس كريم (Ice + Cream)|rebus:🧊+#bottle
+0|أكل|آبل باي (Apple + Pie)|rebus:#apple+🥧
+0|شي نستخدمه|توث براش (Tooth + Brush)|rebus:🦷+#toothbrush
+0|شي نلبسه|تيشيرت (Tea + Shirt)|rebus:#tea+#shirt
+0|طبيعة|رينبو (Rain + Bow)|rebus:🌧+#bow-and-arrow
+0|حشرة|بترفلاي (Butter + Fly)|rebus:🧈+🪰
+0|فاكهة|باين آبل (Pine + Apple)|rebus:#christmas-tree+#apple
+0|فاكهة|ووتر ميلون (Water + Melon)|rebus:💧+#cantaloupe
 0|مشروب|ميلك شيك (Milk + Shake)|rebus:🥛+🤝
 0|أكل|هوت دوق (Hot + Dog)|rebus:🥵+🐶
-1|أكل|كب كيك (Cup + Cake)|rebus:🏆+#cake
-1|تقنية|بلوتوث (Blue + Tooth)|rebus:%#1e5bd8+🦷
+0|أكل|كب كيك (Cup + Cake)|rebus:🏆+#cake
+0|تقنية|بلوتوث (Blue + Tooth)|rebus:%#1e5bd8+🦷
 0|جهاز|بلايستيشن (Play + Station)|rebus:▶️+🚉
-1|حلويات|كيت كات (Kite + Cat)|rebus:#kite+#cat
-1|مشروب|ريد بول (Red + Bull)|rebus:%#d62828+#bull
-1|جهاز|بلاك بيري (Black + Berry)|rebus:%#111111+#strawberry
-1|محل|كارفور (Car + Four)|rebus:#car+=4
-1|تطبيق|فيسبوك (Face + Book)|rebus:#human-face+#book
+0|حلويات|كيت كات (Kite + Cat)|rebus:#kite+#cat
+0|مشروب|ريد بول (Red + Bull)|rebus:%#d62828+#bull
+0|جهاز|بلاك بيري (Black + Berry)|rebus:%#111111+#strawberry
+0|محل|كارفور (Car + Four)|rebus:#car+=4
+0|تطبيق|فيسبوك (Face + Book)|rebus:#human-face+#book
 0|جهاز|كيبورد (Key + Board)|rebus:🔑+@board
-1|مركبة|دبّاب (دب + باب)|rebus:#bear+#door
-1|شي نستخدمه|بطاقة (بط + طاقة)|rebus:#duck+⚡
-1|مركبة|قطار (قط + طار)|rebus:#cat+#airplane
-1|دولة|قطر (قط + R)|rebus:#cat+=R
-1|مدينة|دبي (دب + B)|rebus:#bear+=B
-1|شي نتفرج عليه|فيلم (فيل + M)|rebus:#elephant+=M
-1|دولة|تركيا (Turkey = ديك رومي)|rebus:#turkey
-1|دولة|تشيلي (Chili = فلفل حار)|rebus:🌶
-1|دولة|المغرب (وقت المغرب)|rebus:🌇
-1|دولة|البحرين (بحر + بحر)|rebus:🌊+🌊
-1|مدينة|الخبر (خبر = جريدة)|rebus:📰
-1|مدينة|العين|rebus:#human-eye
-1|حشرة|ليدي باغ (Lady + Bug)|rebus:#woman+#caterpillar
+0|مركبة|دبّاب (دب + باب)|rebus:#bear+#door
+0|شي نستخدمه|بطاقة (بط + طاقة)|rebus:#duck+⚡
+0|مركبة|قطار (قط + طار)|rebus:#cat+#airplane
+0|دولة|قطر (قط + R)|rebus:#cat+=R
+0|مدينة|دبي (دب + B)|rebus:#bear+=B
+0|شي نتفرج عليه|فيلم (فيل + M)|rebus:#elephant+=M
+0|دولة|تركيا (Turkey = ديك رومي)|rebus:#turkey
+0|دولة|تشيلي (Chili = فلفل حار)|rebus:🌶
+0|دولة|المغرب (وقت المغرب)|rebus:🌇
+0|دولة|البحرين (بحر + بحر)|rebus:🌊+🌊
+0|مدينة|الخبر (خبر = جريدة)|rebus:📰
+0|مدينة|العين|rebus:#human-eye
+0|حشرة|ليدي باغ (Lady + Bug)|rebus:#woman+#caterpillar
 0|أكل|كورن فليكس (Corn + Flex)|rebus:🌽+💪
-1|شخصية|سنو وايت (Snow + White)|rebus:❄+%#ffffff
-1|برنامج|فايرفوكس (Fire + Fox)|rebus:🔥+#fox
-1|شي في المدرسة|هوم ورك (Home + Work)|rebus:#house+🛠
+0|شخصية|سنو وايت (Snow + White)|rebus:❄+%#ffffff
+0|برنامج|فايرفوكس (Fire + Fox)|rebus:🔥+#fox
+0|شي في المدرسة|هوم ورك (Home + Work)|rebus:#house+🛠
 0|أكل|ساندويتش (Sand + Witch)|rebus:🏖️+🧙
-1|حيوان|بولدوق (Bull + Dog)|rebus:#bull+#dog
-1|أكل|بينت بتر (Peanut + Butter)|rebus:🥜+🧈
-1|صفة|جمال (جمل ← جمال)|rebus:#camel+#camel
-1|لون|أسود (أسد ← أسود)|rebus:#lion+#lion
-2|مشروب|بيبسي (Bee + بسّة)|rebus:🐝+#cat
-2|شخص|شايب (شاي + B)|rebus:#tea+=B
-2|كلمة نقولها|تبوك (Tea + Book)|rebus:#tea+#book
-2|حيوان|بيتبول (بيت + Ball)|rebus:#house+#football
-1|لعبة|باربي (Bar + Bee)|rebus:🍫+🐝
-2|فيلم|تايتانك (Tie + Tank)|rebus:#tie+#barrel
+0|حيوان|بولدوق (Bull + Dog)|rebus:#bull+#dog
+0|أكل|بينت بتر (Peanut + Butter)|rebus:🥜+🧈
+0|صفة|جمال (جمل ← جمال)|rebus:#camel+#camel
+0|لون|أسود (أسد ← أسود)|rebus:#lion+#lion
+0|مشروب|بيبسي (Bee + بسّة)|rebus:🐝+#cat
+0|شخص|شايب (شاي + B)|rebus:#tea+=B
+0|كلمة نقولها|تبوك (Tea + Book)|rebus:#tea+#book
+0|حيوان|بيتبول (بيت + Ball)|rebus:#house+#football
+0|لعبة|باربي (Bar + Bee)|rebus:🍫+🐝
+0|فيلم|تايتانك (Tie + Tank)|rebus:#tie+#barrel
 0|جهاز|مايكرويف (Micro + Wave)|rebus:🔬+👋
-2|جهاز|مايكروفون (Micro + Phone)|rebus:🔬+#telephone
-2|كرتون|ون بيس (One + Piece)|rebus:=1+🧩
-1|لعبة|فورتنايت (Fort + Night)|rebus:#castle+🌃
-1|مقهى|ستاربكس (Star + Bucks)|rebus:⭐+💵
-2|برنامج|فوتوشوب (Photo + Shop)|rebus:#camera+🛍
+0|جهاز|مايكروفون (Micro + Phone)|rebus:🔬+#telephone
+0|كرتون|ون بيس (One + Piece)|rebus:=1+🧩
+0|لعبة|فورتنايت (Fort + Night)|rebus:#castle+🌃
+0|مقهى|ستاربكس (Star + Bucks)|rebus:⭐+💵
+0|برنامج|فوتوشوب (Photo + Shop)|rebus:#camera+🛍
 0|مكان|داون تاون (Down + Town)|rebus:⬇️+🏘️
-1|موقع|يوتيوب (You + Tube)|rebus:=U+🧪
+0|موقع|يوتيوب (You + Tube)|rebus:=U+🧪
 0|شي نستخدمه|رزنامة (رز + نامَ)|rebus:🍚+😴
-2|شي نستخدمه|دبوس (دب + بوس)|rebus:#bear+#human-mouth
+0|شي نستخدمه|دبوس (دب + بوس)|rebus:#bear+#human-mouth
 0|حيوان|بطريق (بط + ريق)|rebus:🦆+🤤
 0|فاكهة|بطيخ (بط + يخ)|rebus:🦆+🤢
-2|أداة|سنارة (سن + نار)|rebus:🦷+🔥
+0|أداة|سنارة (سن + نار)|rebus:🦷+🔥
 0|كتاب|قاموس (قام + موس)|rebus:🧍+🪒
 0|مدينة|مسقط (مسّ + قط)|rebus:👆+🐱
 0|دولة|العراق (عَرَق)|rebus:💦
-2|دولة|البرتغال (برتقال)|rebus:#orange
-2|دولة|مالي (مال + ي)|rebus:💰
-2|مدينة|صور|rebus:#camera
-2|خضار|إيق بلانت (Egg + Plant)|rebus:#egg-food+#houseplant
+0|دولة|البرتغال (برتقال)|rebus:#orange
+0|دولة|مالي (مال + ي)|rebus:💰
+0|مدينة|صور|rebus:#camera
+0|خضار|إيق بلانت (Egg + Plant)|rebus:#egg-food+#houseplant
 0|رقصة|مون ووك (Moon + Walk)|rebus:🌙+🚶
-2|مكان|لايت هاوس (Light + House)|rebus:#light-bulb+#house
-2|حيوان|كات فيش (Cat + Fish)|rebus:#cat+#fish
-1|حيوان|سي هورس (Sea + Horse)|rebus:🌊+#horse
-1|شي نستخدمه|هاند باق (Hand + Bag)|rebus:#human-hand+#handbag
+0|مكان|لايت هاوس (Light + House)|rebus:#light-bulb+#house
+0|حيوان|كات فيش (Cat + Fish)|rebus:#cat+#fish
+0|حيوان|سي هورس (Sea + Horse)|rebus:🌊+#horse
+0|شي نستخدمه|هاند باق (Hand + Bag)|rebus:#human-hand+#handbag
 0|أكل|بوب كورن (Pop + Corn)|rebus:💥+🌽
-1|فيلم|ستار وورز (Star + Wars)|rebus:⭐+#sword
-1|شي نلبسه|رين كوت (Rain + Coat)|rebus:🌧+#coat
-1|شخص|روك ستار (Rock + Star)|rebus:🪨+⭐
-1|طبيعة|مون لايت (Moon + Light)|rebus:🌙+#light-bulb
-1|مناسبة|هني مون (Honey + Moon)|rebus:#honeycomb+🌙
-1|شي نستخدمه|هورس شو (Horse + Shoe)|rebus:#horse+👞
-1|لعبة|سنيكس آند لادرز (Snakes + Ladders)|rebus:#snake+#ladder
-1|مناسبة|فاير ووركس (Fire + Works)|rebus:🔥+🛠
+0|فيلم|ستار وورز (Star + Wars)|rebus:⭐+#sword
+0|شي نلبسه|رين كوت (Rain + Coat)|rebus:🌧+#coat
+0|شخص|روك ستار (Rock + Star)|rebus:🪨+⭐
+0|طبيعة|مون لايت (Moon + Light)|rebus:🌙+#light-bulb
+0|مناسبة|هني مون (Honey + Moon)|rebus:#honeycomb+🌙
+0|شي نستخدمه|هورس شو (Horse + Shoe)|rebus:#horse+👞
+0|لعبة|سنيكس آند لادرز (Snakes + Ladders)|rebus:#snake+#ladder
+0|مناسبة|فاير ووركس (Fire + Works)|rebus:🔥+🛠
 0|تقنية|ويب سايت (Web + Site)|rebus:🕸️+📍
 0|شي في جسمك|فنقر برنت (Finger + Print)|rebus:👆+🖨️
-1|أثر|فوت برنت (Foot + Print)|rebus:#human-foot+#printer
-1|مكان|كار بارك (Car + Park)|rebus:#car+🏞
-1|أكل|كورن دوق (Corn + Dog)|rebus:🌽+#dog
-1|شي في المطبخ|تي سبون (Tea + Spoon)|rebus:#tea+#spoon
-1|حيوان|سي لاين (Sea + Lion)|rebus:🌊+#lion
-1|شي من البحر|سي شيل (Sea + Shell)|rebus:🌊+🐚
+0|أثر|فوت برنت (Foot + Print)|rebus:#human-foot+#printer
+0|مكان|كار بارك (Car + Park)|rebus:#car+🏞
+0|أكل|كورن دوق (Corn + Dog)|rebus:🌽+#dog
+0|شي في المطبخ|تي سبون (Tea + Spoon)|rebus:#tea+#spoon
+0|حيوان|سي لاين (Sea + Lion)|rebus:🌊+#lion
+0|شي من البحر|سي شيل (Sea + Shell)|rebus:🌊+🐚
 0|وقت|صن رايز (Sun + Rise)|rebus:☀️+⬆️
-1|دولة|كوبا (كوب + A)|rebus:🥤+=A
-1|مدينة|أبوظبي (أبو + ظبي)|rebus:🧔+#deer
-1|مدينة|الخرطوم (خرطوم الفيل)|rebus:#elephant
-1|دولة|الجزائر (جزر)|rebus:🏝+🏝
-1|مدينة|فاس (فأس)|rebus:🪓
+0|دولة|كوبا (كوب + A)|rebus:🥤+=A
+0|مدينة|أبوظبي (أبو + ظبي)|rebus:🧔+#deer
+0|مدينة|الخرطوم (خرطوم الفيل)|rebus:#elephant
+0|دولة|الجزائر (جزر)|rebus:🏝+🏝
+0|مدينة|فاس (فأس)|rebus:🪓
 0|شخصية|توث فيري (Tooth + Fairy)|rebus:🦷+🧚
-2|حشرة|بد بق (Bed + Bug)|rebus:#bed+#caterpillar
+0|حشرة|بد بق (Bed + Bug)|rebus:#bed+#caterpillar
 0|مكان|كات ووك (Cat + Walk)|rebus:🐱+🚶
-2|شي نسويه|برين ستورم (Brain + Storm)|rebus:🧠+🌪
-2|مسابقة|بطولة (بط + طول)|rebus:#duck+#ruler
-2|شخصية|سندباد (سن + دب)|rebus:🦷+#bear
-2|دولة|جزر القمر (جزر + قمر)|rebus:#carrot+🌙
-2|دولة|غينيا (Guinea pig)|rebus:#hamster
-2|دولة|بنما (بُن + ماء)|rebus:#coffee+💧
+0|شي نسويه|برين ستورم (Brain + Storm)|rebus:🧠+🌪
+0|مسابقة|بطولة (بط + طول)|rebus:#duck+#ruler
+0|شخصية|سندباد (سن + دب)|rebus:🦷+#bear
+0|دولة|جزر القمر (جزر + قمر)|rebus:#carrot+🌙
+0|دولة|غينيا (Guinea pig)|rebus:#hamster
+0|دولة|بنما (بُن + ماء)|rebus:#coffee+💧
 0|مدينة|الدمام (دم + أم)|rebus:🩸+👩
 0|مدينة|المنامة (منام = نوم)|rebus:😴
-2|مدينة|الرباط (رباط = شريطة)|rebus:🎀
-2|مدينة|حلب (حلب البقرة)|rebus:#cattle+#milk
-2|مدينة|درعا (درع)|rebus:🛡
-2|مدينة|الزرقاء|rebus:%#1e5bd8
-2|مدينة|الفجيرة (فجر)|rebus:🌅
-1|شي نسويه|سنو بول (Snow + Ball)|rebus:❄+#football
-1|فيلم|لاين كنج (Lion + King)|rebus:#lion+#crown
-1|مشروب|آيس تي (Ice + Tea)|rebus:🧊+#tea
-1|مشروب|آيس كوفي (Ice + Coffee)|rebus:🧊+#coffee
-1|لعبة|دبدوب (دب + دب)|rebus:#bear+#bear
-1|طبيعة|رين دروب (Rain + Drop)|rebus:🌧+💧
+0|مدينة|الرباط (رباط = شريطة)|rebus:🎀
+0|مدينة|حلب (حلب البقرة)|rebus:#cattle+#milk
+0|مدينة|درعا (درع)|rebus:🛡
+0|مدينة|الزرقاء|rebus:%#1e5bd8
+0|مدينة|الفجيرة (فجر)|rebus:🌅
+0|شي نسويه|سنو بول (Snow + Ball)|rebus:❄+#football
+0|فيلم|لاين كنج (Lion + King)|rebus:#lion+#crown
+0|مشروب|آيس تي (Ice + Tea)|rebus:🧊+#tea
+0|مشروب|آيس كوفي (Ice + Coffee)|rebus:🧊+#coffee
+0|لعبة|دبدوب (دب + دب)|rebus:#bear+#bear
+0|طبيعة|رين دروب (Rain + Drop)|rebus:🌧+💧
 0|رياضة|سنو بورد (Snow + Board)|rebus:❄️+@board
 0|لعبة|سكيت بورد (Skate + Board)|rebus:🛼+@board
-1|شي من الأكل|فيش بون (Fish + Bone)|rebus:#fish+🦴
-1|كتاب|فون بوك (Phone + Book)|rebus:#telephone+#book
-1|محل|بوك ستور (Book + Store)|rebus:#book+🏬
-1|وقت|بد تايم (Bed + Time)|rebus:#bed+#alarm-clock
-1|رياضة|آيس هوكي (Ice + Hockey)|rebus:🧊+🏒
-1|اسم|مالك (مال + ك)|rebus:💰+=U
+0|شي من الأكل|فيش بون (Fish + Bone)|rebus:#fish+🦴
+0|كتاب|فون بوك (Phone + Book)|rebus:#telephone+#book
+0|محل|بوك ستور (Book + Store)|rebus:#book+🏬
+0|وقت|بد تايم (Bed + Time)|rebus:#bed+#alarm-clock
+0|رياضة|آيس هوكي (Ice + Hockey)|rebus:🧊+🏒
+0|اسم|مالك (مال + ك)|rebus:💰+=U
 0|شي في البيت|كي هول (Key + Hole)|rebus:🔑+🕳️
-2|وظيفة|فروق مان (Frog + Man)|rebus:#frog+#man
-2|شخص|بوك وورم (Book + Worm)|rebus:#book+#caterpillar
-2|شي نستخدمه|سكرين بروتكتر (Screen + Protector)|rebus:#computer-monitor+🛡
-2|حلويات|كوتن كاندي (Cotton + Candy)|rebus:☁+🍬
+0|وظيفة|فروق مان (Frog + Man)|rebus:#frog+#man
+0|شخص|بوك وورم (Book + Worm)|rebus:#book+#caterpillar
+0|شي نستخدمه|سكرين بروتكتر (Screen + Protector)|rebus:#computer-monitor+🛡
+0|حلويات|كوتن كاندي (Cotton + Candy)|rebus:☁+🍬
 0|وظيفة|بيبي سيتر (Baby + Sitter)|rebus:👶+🪑
-1|أكل|سي فود (Sea + Food)|rebus:🌊+#plate
-1|طبيعة|صن لايت (Sun + Light)|rebus:☀+#light-bulb
-1|أكل|تشيز برجر (Cheese + Burger)|rebus:#cheese+#hamburger
-1|أكل|تشكن برجر (Chicken + Burger)|rebus:#chicken+#hamburger
-1|أكل|تشوكلت كيك (Chocolate + Cake)|rebus:🍫+#cake
-1|مشروب|تشوكلت ميلك (Chocolate + Milk)|rebus:🍫+#milk
+0|أكل|سي فود (Sea + Food)|rebus:🌊+#plate
+0|طبيعة|صن لايت (Sun + Light)|rebus:☀+#light-bulb
+0|أكل|تشيز برجر (Cheese + Burger)|rebus:#cheese+#hamburger
+0|أكل|تشكن برجر (Chicken + Burger)|rebus:#chicken+#hamburger
+0|أكل|تشوكلت كيك (Chocolate + Cake)|rebus:🍫+#cake
+0|مشروب|تشوكلت ميلك (Chocolate + Milk)|rebus:🍫+#milk
 0|شخصية|سوبرمان (Super + Man)|rebus:🦸+👨
 0|محل|سوبرماركت (Super + Market)|rebus:🦸+🏪
 0|شخص|سوبر ستار (Super + Star)|rebus:🦸+⭐
-1|مكان|ووتر بارك (Water + Park)|rebus:💧+🏞
-1|مقهى|كوفي شوب (Coffee + Shop)|rebus:#coffee+🏪
-1|مشروب|أورنج جوس (Orange + Juice)|rebus:#orange+🧃
-1|مشروب|آبل جوس (Apple + Juice)|rebus:#apple+🧃
+0|مكان|ووتر بارك (Water + Park)|rebus:💧+🏞
+0|مقهى|كوفي شوب (Coffee + Shop)|rebus:#coffee+🏪
+0|مشروب|أورنج جوس (Orange + Juice)|rebus:#orange+🧃
+0|مشروب|آبل جوس (Apple + Juice)|rebus:#apple+🧃
 0|تطبيق|سناب شات (Snap + Chat)|rebus:🫰+💬
 0|لعبة|أنقري بيردز (Angry + Birds)|rebus:😡+🐦
 0|لعبة|كاندي كراش (Candy + Crush)|rebus:🍬+💥
-1|لعبة|فروت نينجا (Fruit + Ninja)|rebus:#watermelon+🥷
-1|فيلم|كونغ فو باندا (Kung Fu + Panda)|rebus:🥋+#panda
+0|لعبة|فروت نينجا (Fruit + Ninja)|rebus:#watermelon+🥷
+0|فيلم|كونغ فو باندا (Kung Fu + Panda)|rebus:🥋+#panda
 0|مشروب|سفن أب (7 + Up)|rebus:7️⃣+⬆️
 0|نادي|الهلال|rebus:🌙
-1|محل|بنده (Panda)|rebus:#panda
-1|فيلم|كارز (Cars)|rebus:#car+#car
-1|فيلم|توي ستوري (Toy + Story)|rebus:#teddy-bear+#book
-1|شي يصير لك|صن بيرن (Sun + Burn)|rebus:☀+🔥
-1|مكان|دوق هاوس (Dog + House)|rebus:#dog+#house
-1|مكان|بيرد هاوس (Bird + House)|rebus:#bird+#house
-1|شي نستخدمه|فاير وود (Fire + Wood)|rebus:🔥+🪵
-1|شي نستخدمه|ووتر كلر (Water + Color)|rebus:💧+🎨
-1|أكل|كورن بريد (Corn + Bread)|rebus:🌽+#bread
-1|جهاز|قيم بوي (Game + Boy)|rebus:🎮+#boy
-1|شي نلبسه|إير رنق (Ear + Ring)|rebus:#human-ear+💍
+0|محل|بنده (Panda)|rebus:#panda
+0|فيلم|كارز (Cars)|rebus:#car+#car
+0|فيلم|توي ستوري (Toy + Story)|rebus:#teddy-bear+#book
+0|شي يصير لك|صن بيرن (Sun + Burn)|rebus:☀+🔥
+0|مكان|دوق هاوس (Dog + House)|rebus:#dog+#house
+0|مكان|بيرد هاوس (Bird + House)|rebus:#bird+#house
+0|شي نستخدمه|فاير وود (Fire + Wood)|rebus:🔥+🪵
+0|شي نستخدمه|ووتر كلر (Water + Color)|rebus:💧+🎨
+0|أكل|كورن بريد (Corn + Bread)|rebus:🌽+#bread
+0|جهاز|قيم بوي (Game + Boy)|rebus:🎮+#boy
+0|شي نلبسه|إير رنق (Ear + Ring)|rebus:#human-ear+💍
 0|شي في السيارة|هورس باور (Horse + Power)|rebus:🐎+💪
-1|رياضة|آيس سكيتنق (Ice + Skating)|rebus:🧊+⛸
-1|طبيعة|رين فورست (Rain + Forest)|rebus:🌧+#christmas-tree
-1|شي نستخدمه|ستوب ووتش (Stop + Watch)|rebus:#stop-sign+#watch
-1|لعبة|فري فاير (Free + Fire)|rebus:=FREE+🔥
-1|لعبة|بنانا بوت (Banana + Boat)|rebus:#banana+#boat
-1|أكل|بنانا بريد (Banana + Bread)|rebus:#banana+#bread
-1|دولة|آيسلندا (Ice + Land)|rebus:🧊+🏝
-1|دولة|تايلاند (Tie + Land)|rebus:#tie+🏝
+0|رياضة|آيس سكيتنق (Ice + Skating)|rebus:🧊+⛸
+0|طبيعة|رين فورست (Rain + Forest)|rebus:🌧+#christmas-tree
+0|شي نستخدمه|ستوب ووتش (Stop + Watch)|rebus:#stop-sign+#watch
+0|لعبة|فري فاير (Free + Fire)|rebus:=FREE+🔥
+0|لعبة|بنانا بوت (Banana + Boat)|rebus:#banana+#boat
+0|أكل|بنانا بريد (Banana + Bread)|rebus:#banana+#bread
+0|دولة|آيسلندا (Ice + Land)|rebus:🧊+🏝
+0|دولة|تايلاند (Tie + Land)|rebus:#tie+🏝
 0|دولة|هولندا (Hole + Land)|rebus:🕳️+🏝️
-1|مكان|غرينلاند (Green + Land)|rebus:%#2e9e44+🏝
+0|مكان|غرينلاند (Green + Land)|rebus:%#2e9e44+🏝
 0|دولة|هنغاريا (Hungary ≈ Hungry)|rebus:😋
-1|مكان|ويلز (Wales ≈ Whales)|rebus:#whale
-1|دولة|إيران (I + Ran)|rebus:#human-eye+🏃
+0|مكان|ويلز (Wales ≈ Whales)|rebus:#whale
+0|دولة|إيران (I + Ran)|rebus:#human-eye+🏃
 0|دولة|عُمان (Oh + Man)|rebus:😮+👨
 0|مدينة|بغداد (Bag + Dad)|rebus:👜+👨‍👧
-1|ماركة|بوما (Puma)|rebus:#cheetah+#footwear
-1|ماركة|جاكوار (Jaguar)|rebus:#cheetah+#car
-1|شركة|شل (Shell)|rebus:🐚+⛽
+0|ماركة|بوما (Puma)|rebus:#cheetah+#footwear
+0|ماركة|جاكوار (Jaguar)|rebus:#cheetah+#car
+0|شركة|شل (Shell)|rebus:🐚+⛽
 0|تطبيق|واتساب (What's + App)|rebus:❓+📱
 0|تطبيق|تويتر|rebus:🐦
-1|تطبيق|نتفليكس (Net + Flix)|rebus:🥅+🎬
-1|ماركة|فيراري (حصان + سيارة سباق)|rebus:#horse+#car
+0|تطبيق|نتفليكس (Net + Flix)|rebus:🥅+🎬
+0|ماركة|فيراري (حصان + سيارة سباق)|rebus:#horse+#car
 0|ماركة|لاكوست|rebus:🐊+👕
-1|حلويات|مارس (Mars)|rebus:🪐+🍫
-1|حلويات|جالكسي (Galaxy)|rebus:🌌+🍫
-1|مشروب|ماونتن ديو (Mountain + Dew)|rebus:⛰+💧
+0|حلويات|مارس (Mars)|rebus:🪐+🍫
+0|حلويات|جالكسي (Galaxy)|rebus:🌌+🍫
+0|مشروب|ماونتن ديو (Mountain + Dew)|rebus:⛰+💧
 0|مطعم|فايف قايز (Five + Guys)|rebus:5️⃣+👬
-1|متجر|نون (Noon = الظهر)|rebus:#clock
+0|متجر|نون (Noon = الظهر)|rebus:#clock
 0|تطبيق|هنقرستيشن (Hunger + Station)|rebus:😋+🚉
-1|لعبة|صب واي سيرفرز (Subway + Surfers)|rebus:🚇+🏄
+0|لعبة|صب واي سيرفرز (Subway + Surfers)|rebus:🚇+🏄
 0|لعبة|تمبل رن (Temple + Run)|rebus:🛕+🏃
 0|فيلم|أب (Up)|rebus:⬆️
 0|نادي|النصر|rebus:✌️
 0|نادي|الاتحاد|rebus:🤝
-1|جهاز|تلفون (تل + Phone)|rebus:⛰+#telephone
-1|كلمة نقولها|حبيب (حب + بي)|rebus:❤+🐝
+0|جهاز|تلفون (تل + Phone)|rebus:⛰+#telephone
+0|كلمة نقولها|حبيب (حب + بي)|rebus:❤+🐝
 0|فيلم|توب غن (Top + Gun)|rebus:🔝+🔫
-2|مشروب|بتر ميلك (Butter + Milk)|rebus:🧈+#milk
-2|مكان|هاوس بوت (House + Boat)|rebus:#house+#boat
-2|دولة|فنلندا (Fin + Land)|rebus:#shark+🏝
+0|مشروب|بتر ميلك (Butter + Milk)|rebus:🧈+#milk
+0|مكان|هاوس بوت (House + Boat)|rebus:#house+#boat
+0|دولة|فنلندا (Fin + Land)|rebus:#shark+🏝
 0|دولة|النرويج (No + Way)|rebus:🚫+🛣️
-2|مدينة|موسكو (Mos + Cow)|rebus:🦟+#cattle
-2|دولة|توغو (To Go)|rebus:🥡
+0|مدينة|موسكو (Mos + Cow)|rebus:🦟+#cattle
+0|دولة|توغو (To Go)|rebus:🥡
 0|ماركة|لامبورغيني|rebus:🐂+🏎️
 0|ماركة|بيجو|rebus:🦁+🚗
-2|ماركة|دوف (Dove)|rebus:#bird+🧼
+0|ماركة|دوف (Dove)|rebus:#bird+🧼
 0|مشروب|سبرايت (Sprite = جنية)|rebus:🧚+🥤
 0|مطعم|شيك شاك (Shake + Shack)|rebus:🤝+🛖
-2|كرتون|بيبا بيغ (Pepper + Pig)|rebus:🌶+🐷
-2|شخصية|هاري بوتر (Hairy + Potter)|rebus:#monkey+🏺
+0|كرتون|بيبا بيغ (Pepper + Pig)|rebus:🌶+🐷
+0|شخصية|هاري بوتر (Hairy + Potter)|rebus:#monkey+🏺
 0|نادي|الأهلي (أهل)|rebus:👨‍👩‍👧
 0|نادي|الفتح|rebus:🔓
-2|شي في البيت|بطانية (بط + آنية)|rebus:#duck+#teapot
-2|أكل|سنبوسة (سن + بوسة)|rebus:🦷+#human-mouth
-2|فاكهة|مشمش (مش + مش)|rebus:=X+=X
-2|خضار|فلفل (فل + فل)|rebus:#flower+#flower
-2|أكل|بندق (بن + دق)|rebus:#coffee+🥁
-2|أكل|بسكوت (بس + Coat)|rebus:#cat+#coat
+0|شي في البيت|بطانية (بط + آنية)|rebus:#duck+#teapot
+0|أكل|سنبوسة (سن + بوسة)|rebus:🦷+#human-mouth
+0|فاكهة|مشمش (مش + مش)|rebus:=X+=X
+0|خضار|فلفل (فل + فل)|rebus:#flower+#flower
+0|أكل|بندق (بن + دق)|rebus:#coffee+🥁
+0|أكل|بسكوت (بس + Coat)|rebus:#cat+#coat
 0|شي في المطبخ|فنجان (فن + جان)|rebus:🎨+🧞
-2|مكان|مخيم (مخ + يمّ)|rebus:🧠+🌊
-2|شي نستخدمه|فرشاة (فرش + شاة)|rebus:#bed+#sheep
+0|مكان|مخيم (مخ + يمّ)|rebus:🧠+🌊
+0|شي نستخدمه|فرشاة (فرش + شاة)|rebus:#bed+#sheep
 0|حشرة|ناموس (نام + موس)|rebus:😴+🪒
-2|شي يصير لك|كابوس (Cap + بوس)|rebus:🧢+#human-mouth
-2|شي نستخدمه|كرتون (Car + تون)|rebus:#car+#fish
-1|شركة|أبل (Apple)|rebus:#apple+#laptop
-1|برنامج|ويندوز (Windows)|rebus:#window
-1|برنامج|أندرويد (Android = روبوت)|rebus:🤖
+0|شي يصير لك|كابوس (Cap + بوس)|rebus:🧢+#human-mouth
+0|شي نستخدمه|كرتون (Car + تون)|rebus:#car+#fish
+0|شركة|أبل (Apple)|rebus:#apple+#laptop
+0|برنامج|ويندوز (Windows)|rebus:#window
+0|برنامج|أندرويد (Android = روبوت)|rebus:🤖
 0|ماركة|نايكي|rebus:👟+✔️
 0|كرتون|هلو كيتي (Hello + Kitty)|rebus:👋+🐱
-1|مسلسل|سكويد قيم (Squid + Game)|rebus:🦑+🎮
-1|فيلم|جوراسيك بارك (Jurassic + Park)|rebus:🦖+🏞
+0|مسلسل|سكويد قيم (Squid + Game)|rebus:🦑+🎮
+0|فيلم|جوراسيك بارك (Jurassic + Park)|rebus:🦖+🏞
 0|قصة|علاء الدين|rebus:🧞+🪔
 0|كرتون|توم وجيري|rebus:🐱+🐭
 0|كرتون|كابتن ماجد|rebus:⚽+👨‍✈️
 0|كرتون|المحقق كونان|rebus:🔍+👦
 0|شخصية|باباي|rebus:💪+🥬
 0|كرتون|النمر الوردي|rebus:🩷+🐆
-1|جهاز|ماوس (Mouse)|rebus:#mouse+#laptop
+0|جهاز|ماوس (Mouse)|rebus:#mouse+#laptop
 0|شخص|بوي فريند (Boy + Friend)|rebus:👦+👫
 0|شخص|قيرل فريند (Girl + Friend)|rebus:👧+👫
-1|شي في الجوال|وول بيبر (Wall + Paper)|rebus:🧱+📄
-1|لعبة|بيبر بلين (Paper + Plane)|rebus:📄+#airplane
+0|شي في الجوال|وول بيبر (Wall + Paper)|rebus:🧱+📄
+0|لعبة|بيبر بلين (Paper + Plane)|rebus:📄+#airplane
 0|جهاز|هيدفون (Head + Phone)|rebus:🤯+📞
-1|شي نستخدمه|فلاش لايت (Flash + Light)|rebus:⚡+#light-bulb
+0|شي نستخدمه|فلاش لايت (Flash + Light)|rebus:⚡+#light-bulb
 0|شي نستخدمه|سيرف بورد (Surf + Board)|rebus:🏄+@board
-1|رياضة|كريكيت (Cricket = صرصور الليل)|rebus:🦗
-1|حلويات|كاندي آبل (Candy + Apple)|rebus:🍬+#apple
-1|أكل|شيتوس (Cheetah)|rebus:#cheetah+#popcorn
+0|رياضة|كريكيت (Cricket = صرصور الليل)|rebus:🦗
+0|حلويات|كاندي آبل (Candy + Apple)|rebus:🍬+#apple
+0|أكل|شيتوس (Cheetah)|rebus:#cheetah+#popcorn
 0|مشروب|مونستر (Monster)|rebus:👹
-1|برنامج|سفاري (Safari)|rebus:#lion+#car
+0|برنامج|سفاري (Safari)|rebus:#lion+#car
 0|ماركة|أديداس|rebus:👟+3️⃣
 0|ماركة|رولكس|rebus:👑+⌚
 0|ماركة|تسلا|rebus:⚡+🚗
 0|شركة|الاتحاد للطيران|rebus:🤝+✈️
 0|مسلسل|موني هايست (Money + Heist)|rebus:💰+🦹
-1|شخصية|بلاك بانثر (Black + Panther)|rebus:%#111111+#cheetah
-1|فيلم|فايندنق نيمو (Finding + Nemo)|rebus:🔍+#goldfish
+0|شخصية|بلاك بانثر (Black + Panther)|rebus:%#111111+#cheetah
+0|فيلم|فايندنق نيمو (Finding + Nemo)|rebus:🔍+#goldfish
 0|فيلم|آيس إيج (Ice + Age)|rebus:🧊+👴
 0|فيلم|ترانسفورمرز|rebus:🚗+🤖
 0|فيلم|هوم ألون (Home + Alone)|rebus:🏠+🧍
 0|فيلم|فاست آند فيوريس (Fast + Furious)|rebus:🏎️+😡
 0|كرتون|غريندايزر|rebus:🤖+🛸
 0|كرتون|السنافر|rebus:🔵+👶
-1|طائر|حمامة (حمّام + ة)|rebus:#shower
-1|شي نستخدمه|مسبحة (مسبح + ة)|rebus:🏊
-1|شي نستخدمه|شمسية (شمس + ية)|rebus:☀
-2|شخص|تشيرمان (Chair + Man)|rebus:#chair+#man
-2|وظيفة|دور مان (Door + Man)|rebus:#door+#man
-2|تقنية|فاير وول (Fire + Wall)|rebus:🔥+🧱
-2|شي في المكتب|بيبر كلب (Paper + Clip)|rebus:📄+📎
-2|جهاز|فلاش درايف (Flash + Drive)|rebus:⚡+#car
-2|أكل|شل فيش (Shell + Fish)|rebus:🐚+#fish
-2|شي من البحر|سي ويد (Sea + Weed)|rebus:🌊+🌿
+0|طائر|حمامة (حمّام + ة)|rebus:#shower
+0|شي نستخدمه|مسبحة (مسبح + ة)|rebus:🏊
+0|شي نستخدمه|شمسية (شمس + ية)|rebus:☀
+0|شخص|تشيرمان (Chair + Man)|rebus:#chair+#man
+0|وظيفة|دور مان (Door + Man)|rebus:#door+#man
+0|تقنية|فاير وول (Fire + Wall)|rebus:🔥+🧱
+0|شي في المكتب|بيبر كلب (Paper + Clip)|rebus:📄+📎
+0|جهاز|فلاش درايف (Flash + Drive)|rebus:⚡+#car
+0|أكل|شل فيش (Shell + Fish)|rebus:🐚+#fish
+0|شي من البحر|سي ويد (Sea + Weed)|rebus:🌊+🌿
 0|جهاز|جوي ستيك (Joy + Stick)|rebus:😊+🪄
 0|مطعم|بوب آيز (Pop + Eyes)|rebus:💥+👀
-2|مطعم|ديري كوين (Dairy + Queen)|rebus:#cattle+👸
-2|مقهى|دانكن (Dunk + Donut)|rebus:🏀+#doughnut
-2|تطبيق|إير بي إن بي (Air + Bed + Breakfast)|rebus:💨+#bed+#frying-pan
-2|شركة|الخطوط القطرية (قط + R + طيارة)|rebus:#cat+=R+#airplane
-2|مسلسل|قيم أوف ثرونز (Game of Thrones)|rebus:🎮+#crown+#chair
+0|مطعم|ديري كوين (Dairy + Queen)|rebus:#cattle+👸
+0|مقهى|دانكن (Dunk + Donut)|rebus:🏀+#doughnut
+0|تطبيق|إير بي إن بي (Air + Bed + Breakfast)|rebus:💨+#bed+#frying-pan
+0|شركة|الخطوط القطرية (قط + R + طيارة)|rebus:#cat+=R+#airplane
+0|مسلسل|قيم أوف ثرونز (Game of Thrones)|rebus:🎮+#crown+#chair
 0|أكل|بتر بوب كورن (Butter + Pop + Corn)|rebus:🧈+💥+🌽
-2|فاكهة|هني ديو (Honey + Dew)|rebus:#honeycomb+💧
-2|مكان|بوكسنق رنق (Boxing + Ring)|rebus:#box+💍
-2|حشرة|فراشة (فراش + ة)|rebus:#bed
-2|كلمة نقولها|نمرة (نمر + ة)|rebus:#tiger
+0|فاكهة|هني ديو (Honey + Dew)|rebus:#honeycomb+💧
+0|مكان|بوكسنق رنق (Boxing + Ring)|rebus:#box+💍
+0|حشرة|فراشة (فراش + ة)|rebus:#bed
+0|كلمة نقولها|نمرة (نمر + ة)|rebus:#tiger
 0|مركبة|بايسكل (Bi + Cycle)|rebus:🐝+♻️
-2|مركبة|تاكسي (Tax + I)|rebus:🧾+#human-eye
+0|مركبة|تاكسي (Tax + I)|rebus:🧾+#human-eye
 0|محل|بنشر (بن + شر)|rebus:☕+😈
 0|شي في البيت|كبت (Cup + Board)|rebus:🏆+@board
 0|اسم|نور|rebus:💡
@@ -8879,7 +8879,7 @@ window.SJ_BANK=[
 0|اسم|صقر|rebus:🦅
 0|اسم|فهد|rebus:🐆
 0|اسم|ذيب|rebus:🐺
-1|اسم|بدر (القمر المكتمل)|rebus:🌕
+0|اسم|بدر (القمر المكتمل)|rebus:🌕
 0|اسم|رعد|rebus:⚡
 0|اسم|سيف|rebus:⚔️
 0|اسم|أميرة|rebus:👸
@@ -8897,9 +8897,9 @@ window.SJ_BANK=[
 0|اسم|زين|rebus:👍
 0|اسم|حلا|rebus:🍬
 0|اسم|فجر|rebus:🌄
-1|وقت|صنداي (Sun + Day)|rebus:☀+📅
-1|شي في المدرسة|نوت بوك (Note + Book)|rebus:📝+#book
-1|شي نستخدمه|ليب ستيك (Lip + Stick)|rebus:#human-mouth+🪄
+0|وقت|صنداي (Sun + Day)|rebus:☀+📅
+0|شي في المدرسة|نوت بوك (Note + Book)|rebus:📝+#book
+0|شي نستخدمه|ليب ستيك (Lip + Stick)|rebus:#human-mouth+🪄
 0|مركبة|بيك أب (Pick + Up)|rebus:⛏️+⬆️
 0|اسم|سهيل|rebus:⭐
 0|اسم|ثريا|rebus:✨
@@ -8910,162 +8910,282 @@ window.SJ_BANK=[
 0|اسم|مشاعل|rebus:🔥+🔥
 0|اسم|ريان|rebus:🥤
 0|اسم|غيث|rebus:🌦️
-2|وقت|منداي (Moon + Day)|rebus:🌙+📅
+0|وقت|منداي (Moon + Day)|rebus:🌙+📅
 0|شي نستخدمه|بوك مارك (Book + Mark)|rebus:📖+✔️
-2|شي نستخدمه|توث بيك (Tooth + Pick)|rebus:🦷+⛏
-2|شي في السيارة|سيت بلت (Seat + Belt)|rebus:💺+🥋
-3|شي نستخدمه|توث بيست (Tooth + Paste)|rebus:🦷+#pasta
-3|شي في البيت|كاربت (Car + Pet)|rebus:#car+#dog
-3|شي نقرأه|كتالوج (Cat + Log)|rebus:#cat+🪵
+0|شي نستخدمه|توث بيك (Tooth + Pick)|rebus:🦷+⛏
+0|شي في السيارة|سيت بلت (Seat + Belt)|rebus:💺+🥋
+0|شي نستخدمه|توث بيست (Tooth + Paste)|rebus:🦷+#pasta
+0|شي في البيت|كاربت (Car + Pet)|rebus:#car+#dog
+0|شي نقرأه|كتالوج (Cat + Log)|rebus:#cat+🪵
 0|مركبة|بلدوزر (Bull + Dozer)|rebus:🐂+😴
-3|وقت|سيزن (See + Sun = Season)|rebus:#human-eye+☀
-3|حشرة|دراغون فلاي (Dragon + Fly) يعسوب|rebus:🐉+🪰
-3|حيوان|قولد فيش (Gold + Fish)|rebus:🥇+#fish
-3|طائر|كينغ فيشر (King + Fisher)|rebus:#crown+🎣
-3|شي من الطبيعة|هني كوم (Honey + Comb)|rebus:#honeycomb+🪮
-3|شي في جسمك|هارت بيت (Heart + Beat)|rebus:❤+🥁
+0|وقت|سيزن (See + Sun = Season)|rebus:#human-eye+☀
+0|حشرة|دراغون فلاي (Dragon + Fly) يعسوب|rebus:🐉+🪰
+0|حيوان|قولد فيش (Gold + Fish)|rebus:🥇+#fish
+0|طائر|كينغ فيشر (King + Fisher)|rebus:#crown+🎣
+0|شي من الطبيعة|هني كوم (Honey + Comb)|rebus:#honeycomb+🪮
+0|شي في جسمك|هارت بيت (Heart + Beat)|rebus:❤+🥁
 0|شي نستخدمه|ميل بوكس (Mail + Box)|rebus:📧+📦
-3|دولة|فلسطين (فلس + طين)|rebus:#coin+%#7a4a22
-3|شجرة|زيتون (زيت + One)|rebus:#barrel+=1
+0|دولة|فلسطين (فلس + طين)|rebus:#coin+%#7a4a22
+0|شجرة|زيتون (زيت + One)|rebus:#barrel+=1
 0|مدينة|جدة|rebus:👵
-3|حشرة|قراس هوبر (Grass + Hopper)|rebus:🌿+#kangaroo
-3|شي في المطبخ|تيبل سبون (Table + Spoon)|rebus:#chair+#spoon
+0|حشرة|قراس هوبر (Grass + Hopper)|rebus:🌿+#kangaroo
+0|شي في المطبخ|تيبل سبون (Table + Spoon)|rebus:#chair+#spoon
 0|شي في البيت|باور بلق (Power + Plug)|rebus:💪+🔌
-3|حيوان|هامستر (Ham + Star)|rebus:🍖+⭐
-3|فاكهة|قريب فروت (Grape + Fruit)|rebus:#grape+#watermelon
-3|طبيعة|زلزال (Earth + Quack = Earthquake)|rebus:🌍+#duck
-3|حشرة|يراعة (Fire + Fly = Firefly)|rebus:🔥+🪰
-3|طبيعة|جبل جليد (Ice + Burg = Iceberg)|rebus:🧊+#hamburger
-3|أكل|مشروم (Mush + Room)|rebus:#bowl+#door
-3|حيوان|وايل شارك (Whale + Shark)|rebus:#whale+#shark
-3|شي نستخدمه|هير براش (Hair + Brush)|rebus:💇+🖌
+0|حيوان|هامستر (Ham + Star)|rebus:🍖+⭐
+0|فاكهة|قريب فروت (Grape + Fruit)|rebus:#grape+#watermelon
+0|طبيعة|زلزال (Earth + Quack = Earthquake)|rebus:🌍+#duck
+0|حشرة|يراعة (Fire + Fly = Firefly)|rebus:🔥+🪰
+0|طبيعة|جبل جليد (Ice + Burg = Iceberg)|rebus:🧊+#hamburger
+0|أكل|مشروم (Mush + Room)|rebus:#bowl+#door
+0|حيوان|وايل شارك (Whale + Shark)|rebus:#whale+#shark
+0|شي نستخدمه|هير براش (Hair + Brush)|rebus:💇+🖌
 0|كلمتين إنجليزي، شي تسمعه بالأذن|هيدفون (Head + Phone)|rebus:🗣️+📱
-3|شي نلبسه|آي باتش (Eye + Patch)|rebus:#human-eye+🩹
-3|لعبة|جمب روب (Jump + Rope)|rebus:#kangaroo+🪢
+0|شي نلبسه|آي باتش (Eye + Patch)|rebus:#human-eye+🩹
+0|لعبة|جمب روب (Jump + Rope)|rebus:#kangaroo+🪢
 0|شي نستخدمه|آور قلاس (Hour + Glass)|rebus:🕐+🥛
-3|لعبة|سنو فايت (Snow + Fight)|rebus:❄+🥊
-3|شي في البيت|بيد شيت (Bed + Sheet)|rebus:#bed+📄
-3|حيوان|فلاينق فيش (Flying + Fish)|rebus:#airplane+#fish
-3|شي في المكتب|ماوس باد (Mouse + Pad)|rebus:#mouse+📝
-3|مكان|بولز آي (Bull + Eye)|rebus:#bull+#human-eye
-3|شخص|موفي ستار (Movie + Star)|rebus:🎬+⭐
-3|طبيعة|ثندر بولت (Thunder + Bolt)|rebus:⛈+🔩
-3|شي نستخدمه|صن سكرين (Sun + Screen)|rebus:☀+#computer-monitor
-3|شي في المطبخ|تشوب ستيكس (Chop + Sticks)|rebus:🪓+🪵
-3|وقت|ويك إند (Week + End)|rebus:📅+=END
-3|مكان|ديزني لاند (Disney + Land)|rebus:#mouse+🏝
-3|جهاز|ألارم كلوك (Alarm + Clock)|rebus:🚨+#clock
-3|شي في الشارع|ستريت لايت (Street + Light)|rebus:🛣+#light-bulb
+0|لعبة|سنو فايت (Snow + Fight)|rebus:❄+🥊
+0|شي في البيت|بيد شيت (Bed + Sheet)|rebus:#bed+📄
+0|حيوان|فلاينق فيش (Flying + Fish)|rebus:#airplane+#fish
+0|شي في المكتب|ماوس باد (Mouse + Pad)|rebus:#mouse+📝
+0|مكان|بولز آي (Bull + Eye)|rebus:#bull+#human-eye
+0|شخص|موفي ستار (Movie + Star)|rebus:🎬+⭐
+0|طبيعة|ثندر بولت (Thunder + Bolt)|rebus:⛈+🔩
+0|شي نستخدمه|صن سكرين (Sun + Screen)|rebus:☀+#computer-monitor
+0|شي في المطبخ|تشوب ستيكس (Chop + Sticks)|rebus:🪓+🪵
+0|وقت|ويك إند (Week + End)|rebus:📅+=END
+0|مكان|ديزني لاند (Disney + Land)|rebus:#mouse+🏝
+0|جهاز|ألارم كلوك (Alarm + Clock)|rebus:🚨+#clock
+0|شي في الشارع|ستريت لايت (Street + Light)|rebus:🛣+#light-bulb
 0|كلمتين إنجليزي، حيوان بحري شكله نجمة|ستار فيش (Star + Fish)|rebus:⭐+🐟
 0|كلمتين إنجليزي، حشرة بجناحين ملونة|باترفلاي (Butter + Fly)|rebus:🧈+🪰
-2|مكان|بيدروم (Bed + Room)|rebus:#bed+#door
-1|شي نستخدمه|باك باك (Back + Pack)|rebus:=BACK+#backpack
-1|شي نسويه|ساند كاسل (Sand + Castle)|rebus:🏖+#castle
-1|مركبة|فاير تراك (Fire + Truck)|rebus:🔥+#truck
-1|مكان|باث روم (Bath + Room)|rebus:#bathtub+#door
-1|شي في البيت|فيش بول (Fish + Bowl)|rebus:#fish+#bowl
-1|فاكهة|بلو بيري (Blue + Berry)|rebus:%#1e5bd8+🫐
-2|شي نستخدمه|ويل تشير (Wheel + Chair)|rebus:#tire+#chair
+0|مكان|بيدروم (Bed + Room)|rebus:#bed+#door
+0|شي نستخدمه|باك باك (Back + Pack)|rebus:=BACK+#backpack
+0|شي نسويه|ساند كاسل (Sand + Castle)|rebus:🏖+#castle
+0|مركبة|فاير تراك (Fire + Truck)|rebus:🔥+#truck
+0|مكان|باث روم (Bath + Room)|rebus:#bathtub+#door
+0|شي في البيت|فيش بول (Fish + Bowl)|rebus:#fish+#bowl
+0|فاكهة|بلو بيري (Blue + Berry)|rebus:%#1e5bd8+🫐
+0|شي نستخدمه|ويل تشير (Wheel + Chair)|rebus:#tire+#chair
 0|شي في البيت|آرم تشير (Arm + Chair)|rebus:💪+🪑
 0|وظيفة|ميل مان (Mail + Man)|rebus:📧+👨
-2|شي في المطبخ|آيس كيوب (Ice + Cube)|rebus:🧊+#dice
-2|حيوان|سورد فيش (Sword + Fish)|rebus:#dagger+#fish
-2|فاكهة|دراغون فروت (Dragon + Fruit)|rebus:🐉+#strawberry
-2|فاكهة|سترو بيري (Straw + Berry)|rebus:🥤+🫐
-2|حلويات|جيلي بين (Jelly + Bean)|rebus:🍮+🫘
-2|شي نسويه|هاند شيك (Hand + Shake)|rebus:#human-hand+🥤
-2|شي في المطبخ|تي بوت (Tea + Pot)|rebus:#tea+🍲
-2|شي نلبسه|بو تاي (Bow + Tie)|rebus:🎀+#tie
-3|طائر|بي كوك (Pea + Cock)|rebus:🫛+#chicken
-3|حيوان|إيرث وورم (Earth + Worm)|rebus:🌍+🪱
-3|طبيعة|ووتر فول (Water + Fall)|rebus:💧+🍂
+0|شي في المطبخ|آيس كيوب (Ice + Cube)|rebus:🧊+#dice
+0|حيوان|سورد فيش (Sword + Fish)|rebus:#dagger+#fish
+0|فاكهة|دراغون فروت (Dragon + Fruit)|rebus:🐉+#strawberry
+0|فاكهة|سترو بيري (Straw + Berry)|rebus:🥤+🫐
+0|حلويات|جيلي بين (Jelly + Bean)|rebus:🍮+🫘
+0|شي نسويه|هاند شيك (Hand + Shake)|rebus:#human-hand+🥤
+0|شي في المطبخ|تي بوت (Tea + Pot)|rebus:#tea+🍲
+0|شي نلبسه|بو تاي (Bow + Tie)|rebus:🎀+#tie
+0|طائر|بي كوك (Pea + Cock)|rebus:🫛+#chicken
+0|حيوان|إيرث وورم (Earth + Worm)|rebus:🌍+🪱
+0|طبيعة|ووتر فول (Water + Fall)|rebus:💧+🍂
 0|شي يصير لك|توث إيك (Tooth + Ache)|rebus:🦷+🤕
-3|وظيفة|لايف قارد (Life + Guard)|rebus:❤+💂
-1|مشروب|ووتر ميلون جوس (Water + Melon + Juice)|rebus:💧+#cantaloupe+🧃
+0|وظيفة|لايف قارد (Life + Guard)|rebus:❤+💂
+0|مشروب|ووتر ميلون جوس (Water + Melon + Juice)|rebus:💧+#cantaloupe+🧃
 0|مشروب|باين آبل جوس (Pine + Apple + Juice)|rebus:🌲+🍎+🧃
-1|لعبة|روك بيبر سيزرز (Rock + Paper + Scissors)|rebus:🪨+📄+#scissors
-1|حيوان|جيلي فيش (Jelly + Fish)|rebus:🍮+#fish
-1|حلويات|كاروت كيك (Carrot + Cake)|rebus:#carrot+#cake
-1|أكل|ميت بول (Meat + Ball)|rebus:🍖+#football
-1|مشروب|هوت تشوكلت (Hot + Chocolate)|rebus:🔥+🍫
-1|مكان|بس ستوب (Bus + Stop)|rebus:#bus+#stop-sign
-1|شي نستخدمه|تول بوكس (Tool + Box)|rebus:🔨+#box
+0|لعبة|روك بيبر سيزرز (Rock + Paper + Scissors)|rebus:🪨+📄+#scissors
+0|حيوان|جيلي فيش (Jelly + Fish)|rebus:🍮+#fish
+0|حلويات|كاروت كيك (Carrot + Cake)|rebus:#carrot+#cake
+0|أكل|ميت بول (Meat + Ball)|rebus:🍖+#football
+0|مشروب|هوت تشوكلت (Hot + Chocolate)|rebus:🔥+🍫
+0|مكان|بس ستوب (Bus + Stop)|rebus:#bus+#stop-sign
+0|شي نستخدمه|تول بوكس (Tool + Box)|rebus:🔨+#box
 0|شي في البيت|فاير بليس (Fire + Place)|rebus:🔥+📍
-1|شي نسويه|كامب فاير (Camp + Fire)|rebus:#tent+🔥
-1|جهاز|سمارت ووتش (Smart + Watch)|rebus:🧠+#watch
-1|شي في المطبخ|تي باق (Tea + Bag)|rebus:#tea+#handbag
-1|أكل|بطاطا حلوة (بطاطا + حلوة)|rebus:#potato+🍬
+0|شي نسويه|كامب فاير (Camp + Fire)|rebus:#tent+🔥
+0|جهاز|سمارت ووتش (Smart + Watch)|rebus:🧠+#watch
+0|شي في المطبخ|تي باق (Tea + Bag)|rebus:#tea+#handbag
+0|أكل|بطاطا حلوة (بطاطا + حلوة)|rebus:#potato+🍬
 0|مكان|البيت الأبيض (بيت + أبيض)|rebus:🏠+⚪
-1|مكان|البحر الميت (بحر + ميت)|rebus:🌊+#skull
-1|مشروب|ماء الورد (ماء + ورد)|rebus:💧+#rose
-1|أكل|ورق عنب (ورق + عنب)|rebus:📄+#grape
-1|شخصية|كات وومن (Cat + Woman)|rebus:#cat+#woman
-1|مكان|كار ووش (Car + Wash)|rebus:#car+🧼
+0|مكان|البحر الميت (بحر + ميت)|rebus:🌊+#skull
+0|مشروب|ماء الورد (ماء + ورد)|rebus:💧+#rose
+0|أكل|ورق عنب (ورق + عنب)|rebus:📄+#grape
+0|شخصية|كات وومن (Cat + Woman)|rebus:#cat+#woman
+0|مكان|كار ووش (Car + Wash)|rebus:#car+🧼
 0|دولة|مدغشقر (Mad + A + Gas + Car)|rebus:😠+A+⛽+🚗
-2|دولة|الكويت (Q + Wait)|rebus:=Q+⏳
-2|طبيعة|ساند ستورم (Sand + Storm)|rebus:🏖+⛈
-2|شي نستخدمه|ساند بيبر (Sand + Paper)|rebus:🏖+📄
-2|مكان|باسكتبول كورت (Basket + Ball + Court)|rebus:#picnic-basket+🏀+👩‍⚖
-2|مركبة|آيس كريم تراك (Ice + Cream + Truck)|rebus:🧊+#bottle+#truck
-2|أكل|صن فلاور أويل (Sun + Flower + Oil)|rebus:☀+#flower+#barrel
+0|دولة|الكويت (Q + Wait)|rebus:=Q+⏳
+0|طبيعة|ساند ستورم (Sand + Storm)|rebus:🏖+⛈
+0|شي نستخدمه|ساند بيبر (Sand + Paper)|rebus:🏖+📄
+0|مكان|باسكتبول كورت (Basket + Ball + Court)|rebus:#picnic-basket+🏀+👩‍⚖
+0|مركبة|آيس كريم تراك (Ice + Cream + Truck)|rebus:🧊+#bottle+#truck
+0|أكل|صن فلاور أويل (Sun + Flower + Oil)|rebus:☀+#flower+#barrel
 0|فيلم|توي ستوري 4 (Toy + Story + 4)|rebus:🧸+📖+4️⃣
-2|جسم|آي بول (Eye + Ball)|rebus:#human-eye+#football
-2|جسم|ني كاب (Knee + Cap)|rebus:🦵+🧢
-2|جسم|إير درم (Ear + Drum)|rebus:#human-ear+🥁
-2|مكان|إير بورت (Air + Port)|rebus:💨+⚓
-2|حيوان|بول فروق (Bull + Frog)|rebus:#bull+#frog
+0|جسم|آي بول (Eye + Ball)|rebus:#human-eye+#football
+0|جسم|ني كاب (Knee + Cap)|rebus:🦵+🧢
+0|جسم|إير درم (Ear + Drum)|rebus:#human-ear+🥁
+0|مكان|إير بورت (Air + Port)|rebus:💨+⚓
+0|حيوان|بول فروق (Bull + Frog)|rebus:#bull+#frog
 0|أكل|تشيك بي (Chick + Pea)|rebus:🐤+🫛
-2|حلويات|ببل قم (Bubble + Gum)|rebus:🫧+🦷
-2|حلويات|كاندي كين (Candy + Cane)|rebus:🍬+🦯
-2|أكل|فيش فنقرز (Fish + Finger)|rebus:#fish+☝
-2|شي في السيارة|إير باق (Air + Bag)|rebus:💨+#handbag
-2|شي في البيت|بين باق (Bean + Bag)|rebus:🫘+#handbag
-2|مركبة|سنو موبايل (Snow + Mobile)|rebus:❄+#mobile-phone
-2|مكان|قرين هاوس (Green + House)|rebus:%#2e9e44+#house
-2|مكان|بلاي قراوند (Play + Ground)|rebus:🎮+%#7a4a22
-2|شي نستخدمه|سوت كيس (Suit + Case)|rebus:🤵+#briefcase
-2|شي في البيت|بوك كيس (Book + Case)|rebus:#book+#briefcase
+0|حلويات|ببل قم (Bubble + Gum)|rebus:🫧+🦷
+0|حلويات|كاندي كين (Candy + Cane)|rebus:🍬+🦯
+0|أكل|فيش فنقرز (Fish + Finger)|rebus:#fish+☝
+0|شي في السيارة|إير باق (Air + Bag)|rebus:💨+#handbag
+0|شي في البيت|بين باق (Bean + Bag)|rebus:🫘+#handbag
+0|مركبة|سنو موبايل (Snow + Mobile)|rebus:❄+#mobile-phone
+0|مكان|قرين هاوس (Green + House)|rebus:%#2e9e44+#house
+0|مكان|بلاي قراوند (Play + Ground)|rebus:🎮+%#7a4a22
+0|شي نستخدمه|سوت كيس (Suit + Case)|rebus:🤵+#briefcase
+0|شي في البيت|بوك كيس (Book + Case)|rebus:#book+#briefcase
 0|كلمة نقولها|ديدلاين (Dead + Line)|rebus:💀+➖
 0|تقنية|تاتش سكرين (Touch + Screen)|rebus:👆+🖥️
-2|تطبيق|دروب بوكس (Drop + Box)|rebus:💧+#box
-2|لعبة|ماين كرافت (Mine + Craft)|rebus:⛏+🎨
+0|تطبيق|دروب بوكس (Drop + Box)|rebus:💧+#box
+0|لعبة|ماين كرافت (Mine + Craft)|rebus:⛏+🎨
 0|لعبة|فول قايز (Fall + Guys)|rebus:🍂+👬
-2|لعبة|باك مان (Pac + Man)|rebus:#backpack+#man
-2|شخصية|ديدبول (Dead + Pool)|rebus:#skull+🏊
-2|شخصية|أكوامان (Aqua + Man)|rebus:💧+#man
-2|كرتون|بقز باني (Bugs + Bunny)|rebus:#caterpillar+#rabbit
-2|كرتون|رود رنر (Road + Runner)|rebus:🛣+🏃
+0|لعبة|باك مان (Pac + Man)|rebus:#backpack+#man
+0|شخصية|ديدبول (Dead + Pool)|rebus:#skull+🏊
+0|شخصية|أكوامان (Aqua + Man)|rebus:💧+#man
+0|كرتون|بقز باني (Bugs + Bunny)|rebus:#caterpillar+#rabbit
+0|كرتون|رود رنر (Road + Runner)|rebus:🛣+🏃
 0|حيوان|بنقوين (Pen + Gun)|rebus:🖊️+🔫
-2|جهاز|بطارية (Bat + Tree)|rebus:#bat-animal+#tree
-2|أكل|بيض عيون (بيض + عيون)|rebus:#egg-food+#human-eye
+0|جهاز|بطارية (Bat + Tree)|rebus:#bat-animal+#tree
+0|أكل|بيض عيون (بيض + عيون)|rebus:#egg-food+#human-eye
 0|حلويات|شعر البنات (شعر + بنات)|rebus:💇‍♀️+👧
-2|حلويات|لقمة القاضي (لقمة + قاضي)|rebus:🍙+👨‍⚖
+0|حلويات|لقمة القاضي (لقمة + قاضي)|rebus:🍙+👨‍⚖
 0|مشروب|تمر هندي (تمر + هندي)|rebus:🌴+🇮🇳
-2|مكان|بيت الشعر (بيت + شعر)|rebus:#house+💇
+0|مكان|بيت الشعر (بيت + شعر)|rebus:#house+💇
 0|مدينة|رأس الخيمة (رأس + خيمة)|rebus:🗣️+⛺
-2|شي نشوفه في السماء|صحن طائر (صحن + طائر)|rebus:#plate+#bird
-3|شخصية|هوك آي (Hawk + Eye)|rebus:#eagle+#human-eye
-3|شخصية|قرين لانترن (Green + Lantern)|rebus:%#2e9e44+🏮
-3|مركبة|بات موبيل (Bat + Mobile)|rebus:#bat-animal+#mobile-phone
+0|شي نشوفه في السماء|صحن طائر (صحن + طائر)|rebus:#plate+#bird
+0|شخصية|هوك آي (Hawk + Eye)|rebus:#eagle+#human-eye
+0|شخصية|قرين لانترن (Green + Lantern)|rebus:%#2e9e44+🏮
+0|مركبة|بات موبيل (Bat + Mobile)|rebus:#bat-animal+#mobile-phone
 0|كرتون|باور باف قيرلز (Power + Puff + Girls)|rebus:💪+💨+👧
 0|حيوان|هامر هيد (Hammer + Head)|rebus:🔨+🗣️
-3|كلمة نقولها|نايت مير (Night + Mare)|rebus:🌃+#horse
-3|لعبة|دك دك قوس (Duck + Duck + Goose)|rebus:#duck+#duck+#goose
-3|أكل|موون كيك (Moon + Cake)|rebus:🌙+#cake
+0|كلمة نقولها|نايت مير (Night + Mare)|rebus:🌃+#horse
+0|لعبة|دك دك قوس (Duck + Duck + Goose)|rebus:#duck+#duck+#goose
+0|أكل|موون كيك (Moon + Cake)|rebus:🌙+#cake
 0|مدينة|الدوحة (Dough + Ha)|rebus:🥟+😂
-3|مدينة|حائل (Hail)|rebus:🌨
-3|حشرة|أم أربعة وأربعين (أم + 4 + 40)|rebus:#woman+=4+=40
-3|أكل|عين الجمل (عين + جمل)|rebus:#human-eye+#camel
-3|حلويات|بنت الصحن (بنت + صحن)|rebus:#girl+#plate
-3|حلويات|عيش السرايا (عيش + سرايا)|rebus:#bowl+#castle
-3|حلويات|كعب الغزال (كعب + غزال)|rebus:#high-heels+#deer
-3|حيوان|قنفذ البحر (قنفذ + بحر)|rebus:#hedgehog+🌊
+0|مدينة|حائل (Hail)|rebus:🌨
+0|حشرة|أم أربعة وأربعين (أم + 4 + 40)|rebus:#woman+=4+=40
+0|أكل|عين الجمل (عين + جمل)|rebus:#human-eye+#camel
+0|حلويات|بنت الصحن (بنت + صحن)|rebus:#girl+#plate
+0|حلويات|عيش السرايا (عيش + سرايا)|rebus:#bowl+#castle
+0|حلويات|كعب الغزال (كعب + غزال)|rebus:#high-heels+#deer
+0|حيوان|قنفذ البحر (قنفذ + بحر)|rebus:#hedgehog+🌊
 0|مدينة|رأس تنورة (رأس + تنورة)|rebus:🗣️+👗
-3|مكان|باب البحرين (باب + بحر + بحر)|rebus:#door+🌊+🌊
+0|مكان|باب البحرين (باب + بحر + بحر)|rebus:#door+🌊+🌊
 0|أكل|بيناببل بيتزا (Pine + Apple + Pizza)|rebus:🌲+🍎+🍕
 0|أكل|صن فلاور سيدز (Sun + Flower + Seeds)|rebus:☀️+🌸+🌱
-3|لعبة|روكيت ليق (Rocket + League)|rebus:#rocket+🏆
-3|مكان|ساند بوكس (Sand + Box)|rebus:🏖+#box
+0|لعبة|روكيت ليق (Rocket + League)|rebus:#rocket+🏆
+0|مكان|ساند بوكس (Sand + Box)|rebus:🏖+#box
+1|شامبو|هيد آند شولدرز (Head + Shoulders)|rebus:#human-face+#w-shoulder
+1|كرتون|كوكوميلون (Coco + Melon)|rebus:#w-coconut+#cantaloupe
+1|كرتون|بارني (Barn + Knee)|rebus:#w-barn+#w-knee
+1|كرتون|بن تن (Bin + Ten)|rebus:#oi-waste-container+=10
+1|رياضة|تنس (Ten + Knees)|rebus:=10+#w-knee
+1|رياضة|رقبي (Rug + Bee)|rebus:#w-carpet+#w-honey-bee
+1|تطبيق|ديسكورد (Disc + Cord)|rebus:#w-flying-disc+#w-power-cord
+1|سيارة|نيسان (Knee + Sun)|rebus:#w-knee+#w-sun
+1|مشروب|ليبتون (Lip + Ton)|rebus:#human-mouth+#w-weight-plate
+1|ماركة|كولجيت (Coal + Gate)|rebus:#w-coal+#w-gate
+1|مشروب|فانتا (Fan + Tea)|rebus:#w-mechanical-fan+#tea
+1|نادي|فولهام (Full + Ham)|rebus:#w-drinking-water+#w-ham
+1|كرتون|تان تان (Tin + Tin)|rebus:#oi-tin-can+#oi-tin-can-2
+1|نادي|ليفربول (Liver + Pool)|rebus:#w-liver+#w-swimming-pool
+1|مكسرات|بي نت (Pea + Nut)|rebus:#w-pea+#w-hazelnut
+1|شي نلبسه|آي قلاسز (Eye + Glasses)|rebus:#human-eye+#glasses
+1|محل|فوت لوكر (Foot + Locker)|rebus:#human-foot+#w-locker
+1|مشروب|ليمونيد (Lemon + Aid)|rebus:#w-lemon+#w-first-aid-kit
+1|كلمة|كيدناب (Kid + Nap)|rebus:#boy+#w-nap
+1|كلمة|كينقدم (King + Dome)|rebus:#crown+#w-geodesic-dome
+1|كورة|كابتن (Cap + Tin)|rebus:#w-baseball-cap+#oi-tin-can
+1|كورة|هاتريك (Hat + Trick)|rebus:#fedora+#w-playing-card
+1|مكسرات|وول نت (Wall + Nut)|rebus:#w-brick+#w-hazelnut
+1|شي بالمطبخ|إق كب (Egg + Cup)|rebus:#egg-food+#oi-coffee-cup
+1|كلب|شيب دوق (Sheep + Dog)|rebus:#sheep+#dog
+1|شي بالجزمة|شو ليس (Shoe + Lace)|rebus:#footwear+#w-lace
+1|شي للأذن|إير بلق (Ear + Plug)|rebus:#human-ear+#power-plugs-and-sockets
+1|كلمة|بير فوت (Bear + Foot)|rebus:#bear+#human-foot
+1|شي بالبر|بون فاير (Bone + Fire)|rebus:#w-bone+#w-fire
+1|شي بالمطبخ|إق شيل (Egg + Shell)|rebus:#egg-food+#w-seashell
+1|لعبة أطفال|سي سو (Sea + Saw)|rebus:#w-wind-wave+#w-hand-saw
+1|شي بالحلاق|هير كت (Hair + Cut)|rebus:#w-long-hair+#scissors
+1|كلمة|كات ناب (Cat + Nap)|rebus:#cat+#w-nap
+1|شي|كارد بورد (Card + Board)|rebus:#w-playing-card+#w-whiteboard
+1|شي بالمكتب|كليب بورد (Clip + Board)|rebus:#w-paper-clip+#w-whiteboard
+1|شي بالمطبخ|تي كب (Tea + Cup)|rebus:#tea+#oi-coffee-cup
+1|شي|كاو بل (Cow + Bell)|rebus:#cattle+#w-bell
+1|شي بالطبيعة|باين كون (Pine + Cone)|rebus:#w-pine+#w-traffic-cone
+1|شي بالطبيعة|آنت هيل (Ant + Hill)|rebus:#ant+#w-hill
+1|شي|شو بوكس (Shoe + Box)|rebus:#footwear+#box
+2|كرتون|تيمون (Tea + Moon)|rebus:#tea+#w-moon
+2|مشروب|نسكافيه (Nest + Café)|rebus:#w-bird-nest+#coffee
+2|دولة|هايتي (Hay + Tea)|rebus:#w-hay+#tea
+2|دولة|مالطا (Mall + Tea)|rebus:#w-shopping-mall+#tea
+2|دولة|بلجيكا (Bell + Gum)|rebus:#w-bell+#w-chewing-gum
+2|دولة|بولندا (Pole + Land)|rebus:#w-utility-pole+#w-meadow
+2|نادي|تشيلسي (Shell + Sea)|rebus:#w-seashell+#w-wind-wave
+2|لاعب|كانتي (Can + Tea)|rebus:#w-drink-can+#tea
+2|شي بالبيت|تيشو (Tea + Shoe)|rebus:#tea+#footwear
+2|لعبة|كيرم (Car + Ram)|rebus:#car+#sheep
+2|دواء|بنادول (Pan + Doll)|rebus:#frying-pan+#w-doll
+2|شي بالحمام|ماوث ووش (Mouth + Wash)|rebus:#human-mouth+#w-washing-machine
+2|خضار|كوسا (Cow + Saw)|rebus:#cattle+#w-hand-saw
+2|أكل|بسكت (Bus + Kit)|rebus:#bus+#w-first-aid-kit
+2|طير|بلبل (Bull + Bull)|rebus:#bull+#bull
+2|أكل|شاورما (Shower + ماء)|rebus:#shower+#w-drinking-water
+2|شي بالبيت|كرسي (Car + Sea)|rebus:#car+#w-wind-wave
+2|أكل|كرواسون (Crow + Sun)|rebus:#w-american-crow+#w-sun
+2|صوص|كاتشب (Cat + Chip)|rebus:#cat+#w-potato-chip
+2|حيوان|دلفين (Doll + Fin)|rebus:#w-doll+#shark
+2|شي بالحمام|سيفون (سيف + One)|rebus:#sword+=1
+2|حيوان|بابون (باب + One)|rebus:#door+=1
+2|مدينة|بيت لحم (بيت + لحم)|rebus:#house+#w-meat
+2|مدينة|طهران (Tea + Run)|rebus:#tea+#w-running
+2|مدينة|بيروت (Bee + Root)|rebus:#w-honey-bee+#w-root
+2|دولة|تونس (Tuna + Sea)|rebus:#w-tuna+#w-wind-wave
+2|مدينة|باريس (Pear + Ice)|rebus:#w-pear+#w-ice-cube
+2|مدينة|هيوستن (House + Ton)|rebus:#house+#w-weight-plate
+2|مكان|آيلاند (Eye + Land)|rebus:#human-eye+#w-meadow
+2|لاعب|راموس (Ram + Moss)|rebus:#sheep+#w-moss
+2|لاعب|توتي (Toe + Tea)|rebus:#w-toe+#tea
+2|لاعب|تيفيز (Tea + Vase)|rebus:#tea+#w-vase
+2|مدينة|دورتموند (Door + Moon)|rebus:#door+#w-moon
+2|مدينة|هامبورغ (Ham + Burger)|rebus:#w-ham+#hamburger
+2|لاعب|بوسكيتس (Bus + Kits)|rebus:#bus+#w-first-aid-kit
+2|لاعب|جيرارد (Jar + Rod)|rebus:#w-mason-jar+#w-fishing-rod
+2|أداة|بن نايف (Pen + Knife)|rebus:#w-ballpoint-pen+#oi-kitchen-knife
+2|لبس|صن هات (Sun + Hat)|rebus:#w-sun+#fedora
+2|مدينة|طوكيو (Toe + Key)|rebus:#w-toe+#w-key-lock
+2|دولة|بيرو (Pea + Roo)|rebus:#w-pea+#kangaroo
+3|لاعب|رامزي (Ram + Sea)|rebus:#sheep+#w-wind-wave
+3|لاعب|كانسيلو (Can + Cello)|rebus:#w-drink-can+#w-cello
+3|لاعب|مارسيلو (Mars + Cello)|rebus:#w-mars+#w-cello
+3|لاعب|بيلينغهام (Bell + Ink + Ham)|rebus:#w-bell+#w-ink+#w-ham
+3|لاعب|هيندرسون (Hen + Door + Sun)|rebus:#chicken+#door+#w-sun
+3|لاعب|بيكفورد (Pick + Ford)|rebus:#w-pickaxe+#w-ford-mustang
+3|مدينة|أمستردام (Hamster + Dam)|rebus:#hamster+#w-dam
+3|مدينة|واشنطن (Washing + Ton)|rebus:#w-washing-machine+#w-weight-plate
+3|دولة|إنقلترا (Ink + Land)|rebus:#w-ink+#w-meadow
+3|لاعب|ديمبيلي (Dam + Bell)|rebus:#w-dam+#w-bell
+3|لاعب|ديبالا (Die + Ball)|rebus:#dice+#w-ball
+3|لاعب|روبرتسون (Robot + Sun)|rebus:#w-robot+#w-sun
+3|لاعب|كوناتي (Cone + Tea)|rebus:#w-traffic-cone+#tea
+3|مدرب|أرتيتا (Art + Tea)|rebus:#w-painting+#tea
+3|مدرب|توخيل (Two + Shell)|rebus:=2+#w-seashell
+3|مدرب|بينيتيز (Bee + Knee + Tea)|rebus:#w-honey-bee+#w-knee+#tea
+3|مدينة|مرسيليا (Mars + Sail)|rebus:#w-mars+#w-sail
+3|مدينة|لشبونة (Lips + Bone)|rebus:#human-mouth+#w-bone
+3|مدينة|بكين (Pea + King)|rebus:#w-pea+#crown
+3|مدينة|أوتاوا (Otter + Water)|rebus:#w-otter+#w-drinking-water
+3|دولة|الكاميرون (Camera + Run)|rebus:#camera+#w-running
+3|شخصية|شكسبير (Shake + Spear)|rebus:#w-handshake+#w-javelin-throw
+3|شخصية|كولومبوس (Column + Bus)|rebus:#w-column+#bus
+3|شخصية|نابليون (Nap + Pole + Lion)|rebus:#w-nap+#w-utility-pole+#lion
+3|شخصية|صلاح الدين (Salad + Inn)|rebus:#oi-salad+#w-hotel
+3|كرتون|دورايمون (Door + Ray + Moon)|rebus:#door+#w-stingray+#w-moon
+3|مشروب|باربيكان (Bar + Bee + Can)|rebus:#w-chocolate-bar+#w-honey-bee+#w-drink-can
+3|مدينة|طرابلس (Tree + Polly)|rebus:#tree+#w-parrot
+3|مدينة|غلاسكو (Glass + Go)|rebus:#oi-wine-glass+#w-traffic-light
+3|شخصية|روبن هود (Robin + Hood)|rebus:#w-european-robin+#w-hood-headgear
+3|لاعب|بيركامب (Berg + Camp)|rebus:#w-iceberg+#tent
+3|لاعب|فان بيرسي (Van + Purse)|rebus:#w-van+#handbag
+3|لاعب|لاكازيت (Lace + Cassette)|rebus:#w-lace+#w-cassette-tape
+3|اسم|سلمان (سلم + Man)|rebus:#ladder+#man
+3|اسم|بندر (بن + در)|rebus:#w-coffee-bean+#w-pearl
+3|اسم|ماجد (ماء + جد)|rebus:#w-drinking-water+#w-grandparent
+3|بهار|قرنفل (قرن + فل)|rebus:#w-ibex+#w-jasminum-sambac
+3|حلى|شوكولا (شوك + Cola)|rebus:#w-cactus+#w-coca-cola
+3|شخص|فيلسوف (فيل + صوف)|rebus:#elephant+#w-wool
+3|دولة|الفلبين (فيل + Bean)|rebus:#elephant+#w-bean
 `},
 {n:'أفلام وسينما',i:'film-slate',c:'#8e2430',q:`
 1|ما اسم السفينة اللي غرقت في فيلم جاك وروز؟|تايتانك
