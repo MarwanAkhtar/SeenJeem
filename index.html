@@ -874,7 +874,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=84"></script>
+<script src="questions.js?v=85"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=28"></script>
 <script src="teams.js?v=5"></script>
@@ -1289,7 +1289,7 @@ function rebusHTML(code,ans){const ps=code.split('+'),R=window.SJ_RBP||{},F=wind
 function rebusPhotos(root){root.querySelectorAll('.rbx[data-w]').forEach(async el=>{const u=await wikiImg([el.dataset.w]);const fail=()=>{if(el.isConnected){el.classList.remove('ld');el.textContent=el.dataset.e}};if(!u)return fail();const im=new Image();im.alt='';im.onload=()=>{if(el.isConnected){el.classList.remove('ld');el.textContent='';el.appendChild(im);el.classList.add('ph')}};im.onerror=fail;im.src=u})}
 function rebusHint1(a){const m=a.match(/\(([^)]*)\)/),s=m?m[1]:a;if(!m){const en=/[A-Za-z]/.test(s);return (en?'إنجليزي':'عربي')}
   const ps=s.split('+').map(x=>x.trim());const L=ps.map(x=>/[A-Za-z]/.test(x)?'إنجليزي':'عربي');
-  return (ps.length===2?'صورتين':ps.length+' صور')+' من اليمين لليسار: '+L.join(' ثم ')}
+  if(ps.length===1)return 'صورة وحدة: '+L[0];return (ps.length===2?'صورتين':ps.length+' صور')+' من اليمين لليسار: '+L.join(' ثم ')}
 let HINT=0;
 $('hintB').onclick=()=>{const q=cur&&cur.q;if(!q)return;const t=$('hintT');HINT++;t.classList.remove('hide');if(HINT===1){t.textContent='🧩 '+rebusHint1(q.a);$('hintB').textContent='💡 تلميح 2'}else{t.innerHTML='';const a=document.createElement('div');a.textContent='🧩 '+rebusHint1(q.a);const b=document.createElement('div');b.textContent='💡 '+q.q;t.append(a,b);$('hintB').classList.add('hide')}};
 function qMode(on){$('hintB').classList.add('hide');$('hintT').classList.add('hide');for(const id of ['time','reveal','qA','who','award'])$(id).classList.toggle('hide',!on);$('qt').classList.remove('hide')}
