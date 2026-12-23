@@ -14177,6 +14177,52 @@ window.SJ_BANK=[
 2|وش اسم هالفيلم؟|الحرب العالمية زد|ps:world-war-z-film
 2|وش اسم هالفيلم؟|إكس مين: أيام الماضي المستقبلي|ps:x-men-days-of-future-past
 3|وش اسم هالفيلم؟|اسمك (Your Name)|ps:your-name
+1|وش اسم هالفيلم؟|أفاتار: طريق الماء|ps:avatar-the-way-of-water
+2|وش اسم هالفيلم؟|باتمان ضد سوبرمان|ps:batman-v-superman-dawn-of-justice
+1|وش اسم هالفيلم؟|النمر الأسود: واكاندا للأبد|ps:black-panther-wakanda-forever
+2|وش اسم هالفيلم؟|الأرملة السوداء (Black Widow)|ps:black-widow-2021-film
+2|وش اسم هالفيلم؟|بامبلبي|ps:bumblebee-film
+1|وش اسم هالفيلم؟|سيارات 3 (Cars 3)|ps:cars-3
+3|وش اسم هالفيلم؟|الاستخبارات المركزية (Central Intelligence)|ps:central-intelligence
+2|وش اسم هالفيلم؟|كرويلا|ps:cruella-film
+1|وش اسم هالفيلم؟|أنا الحقير 4|ps:despicable-me-4
+2|وش اسم هالفيلم؟|كثيب 2 (Dune 2)|ps:dune-part-two
+3|وش اسم هالفيلم؟|إينولا هولمز|ps:enola-holmes-film
+1|وش اسم هالفيلم؟|فروزن 2|ps:frozen-ii
+3|وش اسم هالفيلم؟|هيتش|ps:hitch-film
+3|وش اسم هالفيلم؟|هوبز وشو|ps:hobbs-shaw
+1|وش اسم هالفيلم؟|الخارقون 2|ps:incredibles-2
+2|وش اسم هالفيلم؟|جومانجي: مرحباً بكم في الأدغال|ps:jumanji-welcome-to-the-jungle
+2|وش اسم هالفيلم؟|رحلة الأدغال (Jungle Cruise)|ps:jungle-cruise-film
+2|وش اسم هالفيلم؟|فرقة العدالة (Justice League)|ps:justice-league-film
+2|وش اسم هالفيلم؟|كونغ: جزيرة الجمجمة|ps:kong-skull-island
+3|وش اسم هالفيلم؟|عمر المختار (أسد الصحراء)|ps:lion-of-the-desert
+1|وش اسم هالفيلم؟|مدغشقر 3|ps:madagascar-3-europe-s-most-wanted
+3|وش اسم هالفيلم؟|مارلي وأنا (Marley & Me)|ps:marley-me-film
+1|وش اسم هالفيلم؟|المينيونز: صعود غرو|ps:minions-the-rise-of-gru
+1|وش اسم هالفيلم؟|موانا 2|ps:moana-2
+3|وش اسم هالفيلم؟|الكنز الوطني (National Treasure)|ps:national-treasure-film
+2|وش اسم هالفيلم؟|أونوارد|ps:onward-film
+3|وش اسم هالفيلم؟|أمير فارس|ps:prince-of-persia-the-sands-of-time
+1|وش اسم هالفيلم؟|القط ذو الجزمة: الأمنية الأخيرة|ps:puss-in-boots-the-last-wish
+2|وش اسم هالفيلم؟|رايا والتنين الأخير|ps:raya-and-the-last-dragon
+3|وش اسم هالفيلم؟|الفولاذ الحقيقي (Real Steel)|ps:real-steel
+3|وش اسم هالفيلم؟|سان أندرياس|ps:san-andreas-film
+2|وش اسم هالفيلم؟|شانغ تشي|ps:shang-chi-and-the-legend-of-the-ten-rings
+1|وش اسم هالفيلم؟|شريك 2|ps:shrek-2
+1|وش اسم هالفيلم؟|سبايدرمان: في عالم العنكبوت|ps:spider-man-into-the-spider-verse
+1|وش اسم هالفيلم؟|سبايدرمان: لا طريق للعودة|ps:spider-man-no-way-home
+2|وش اسم هالفيلم؟|فرقة الانتحار (Suicide Squad)|ps:suicide-squad-2016-film
+3|وش اسم هالفيلم؟|مشروع آدم (The Adam Project)|ps:the-adam-project
+1|وش اسم هالفيلم؟|فيلم الطيور الغاضبة|ps:the-angry-birds-movie
+2|وش اسم هالفيلم؟|عائلة كرودز|ps:the-croods
+1|وش اسم هالفيلم؟|فارس الظلام ينهض|ps:the-dark-knight-rises
+2|وش اسم هالفيلم؟|ذا فلاش|ps:the-flash-film
+3|وش اسم هالفيلم؟|الرجل الرمادي (The Gray Man)|ps:the-gray-man-2022-film
+3|وش اسم هالفيلم؟|المومياء (1999)|ps:the-mummy-1999-film
+3|وش اسم هالفيلم؟|العرض (The Proposal)|ps:the-proposal-2009-film
+1|وش اسم هالفيلم؟|ثور: راغناروك|ps:thor-ragnarok
+2|وش اسم هالفيلم؟|المتحولون: صعود الوحوش|ps:transformers-rise-of-the-beasts
 `},
 {n:'كلمات معكوسة',i:'arrows-left-right',c:'#5b4b8a',q:`
 2|اقرأها بالمقلوب: «يلديص»|صيدلي
