@@ -26,7 +26,7 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 </style><link rel="stylesheet" href="catart.css"><script src="catart.js"></script></head><body>
 <div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 جوال المضيف</button> <button id="bcat">📚 الفئات</button> <button id="bclr">♻️ إعادة الأسئلة</button></div></div>
 <div class="card" id="setup"><h2 style="margin:0 0 6px">توب 10 🔟</h2><div>اكتبوا اسم الفريقين</div><input id="n1" placeholder="الفريق الأول" maxlength="18"><input id="n2" placeholder="الفريق الثاني" maxlength="18"><button class="go" id="start">يلا نبدأ</button>
-<div style="font-size:14px;color:#7a5a45;margin-top:10px">كل فريق بدوره يقول إجابة. المركز الأول = 10 نقاط، والعاشر = نقطة. المراكز 11 و12 و13 سالب 1 و2 و3. المضيف يصور الباركود ويشوف الإجابات في جواله.</div></div>
+<div style="font-size:14px;color:#7a5a45;margin-top:10px">كل فريق بدوره يقول إجابة. المركز الأول = 10 نقاط، والعاشر = نقطة. المضيف يصور الباركود ويشوف الإجابات في جواله.</div></div>
 <div class="cats hide" id="cats"></div>
 <div class="qz hide" id="qz"><div class="qt" id="qt"></div><div class="sl" id="sl"></div>
 <div class="ctl"><button class="bX" id="bMiss">❌ غلط (الدور للثاني)</button><button class="bS" id="bTurn">🔄 بدّل الدور</button><button class="bA" id="bAll">👀 اكشف الباقي</button><button class="bS" id="bNext">⏭️ سؤال ثاني</button></div></div>
@@ -34,7 +34,7 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 <script src="t10-data.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const DEF=[10,9,8,7,6,5,4,3,2,1,-1,-2,-3];
+const DEF=[10,9,8,7,6,5,4,3,2,1];
 let S=JSON.parse(localStorage.getItem('t10_state')||'null');const used=new Set(JSON.parse(localStorage.getItem('t10_used')||'[]'));
 const save=()=>{localStorage.setItem('t10_state',JSON.stringify(S));localStorage.setItem('t10_used',JSON.stringify([...used]))};
 const CATS=[...new Set(T10.map(x=>x.c))];
