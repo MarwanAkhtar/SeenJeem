@@ -48,6 +48,11 @@ Object.assign(A,{
 'اسم اللاعب الأول':sky('#dff3e0','#bfe6c2')+jersey(80,90,'#57b26b','')+`<g ${S}><rect x="40" y="16" width="80" height="30" rx="8" fill="#fff"/></g>`+T(80,38,18,'الاسم؟'),
 });
 // نفس الرسومات القديمة بأسماء الفقرات الجديدة
+Object.assign(A,{
+'شعارات سيارات':`${sky('#7cc4e8','#5aa9d4')}<g ${S}><path d="M28 104l10-26q4-10 16-10h52q12 0 16 10l10 26z" fill="#e8453c"/><rect x="22" y="100" width="116" height="26" rx="10" fill="#e8453c"/><path d="M48 80h64l6 18H42z" fill="#bfe6ff"/><circle cx="50" cy="128" r="13" fill="#2b2d3a"/><circle cx="110" cy="128" r="13" fill="#2b2d3a"/><circle cx="80" cy="112" r="8" fill="#ddd"/></g>`,
+'شعارات تطبيقات':`${sky('#c9b6f2','#a98fe6')}<g ${S}><rect x="44" y="18" width="72" height="126" rx="14" fill="#2b2d3a"/><rect x="51" y="30" width="58" height="100" rx="6" fill="#fff"/><rect x="57" y="38" width="20" height="20" rx="5" fill="#e8453c"/><rect x="83" y="38" width="20" height="20" rx="5" fill="#3fb950"/><rect x="57" y="64" width="20" height="20" rx="5" fill="#2f81f7"/><rect x="83" y="64" width="20" height="20" rx="5" fill="#f5b82e"/><rect x="57" y="90" width="20" height="20" rx="5" fill="#a371f7"/><rect x="83" y="90" width="20" height="20" rx="5" fill="#ff7b72"/></g>`,
+});
+if(A['شعارات عالمية']&&!A['ماركات عالمية'])A['ماركات عالمية']=A['شعارات عالمية'];
 const alias={'حروف':'حروف عامة','ولا كلمة رياضية':'ولا كلمة رياضة','حيوانات':'عالم الحيوان','أكل وطبخات':'أكل وطبخ','دين':'تاريخ إسلامي'};
 for(const k in alias)if(!A[k]&&A[alias[k]])A[k]=A[alias[k]];
 })();
