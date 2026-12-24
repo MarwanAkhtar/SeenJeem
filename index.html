@@ -874,9 +874,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=86"></script>
+<script src="questions.js?v=87"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=28"></script>
+<script src="art.js?v=29"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -944,6 +944,7 @@ const DESC={
 'معالم العالم':'صورة معلم مشهور، وأنتم تقولون في أي دولة.',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
+'الكلمة الناقصة':'كلمة وحدة تكمّل الثلاث عبارات كلها. مثلاً: ___ القدم • ___ السلة • ___ الطائرة = كرة.',
 'كلمات معكوسة':'كلمة أو اسم مكتوب بالمقلوب (من اليسار لليمين)، وأنتم تقرونه صح. كلمات وأماكن وأسماء مشهورة، وكل ما زادت النقاط طالت الكلمة.',
 'NBA':'أسئلة عن دوري كرة السلة الأمريكي: لاعبين، فرق، أرقام وبطولات.',
 'من اللاعب؟':'3 تلميحات عن لاعب، وأنتم تخمنون مين.',
@@ -1222,7 +1223,7 @@ async function wikiImg(ts){for(const t of ts){if(!t)continue;if(t in WIMG){if(WI
     const j=await r.json(),o=j.originalimage,th=j.thumbnail&&j.thumbnail.source;
     const u=o&&o.width<=1100?o.source:(th?th.replace(/\/\d+px-/,'/640px-'):'');WIMG[t]=u;store.set('sj_wimg',WIMG);if(u)return u}catch(e){}}return ''}
 function picFor(q,c){
-  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','اذكر 3','وين لعبوا مع بعض؟','مزاد كروي','كأس العالم 2026','NBA','نهائيات دوري الأبطال','قصة فيلم أو مسلسل','لهجات سعودية','أبطال أوروبا','كلمات معكوسة'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
+  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','اذكر 3','وين لعبوا مع بعض؟','مزاد كروي','كأس العالم 2026','NBA','نهائيات دوري الأبطال','قصة فيلم أو مسلسل','لهجات سعودية','أبطال أوروبا','كلمات معكوسة','الكلمة الناقصة'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
   const inA=k=>an.includes(k);let wt=null,ix=1e9;
   if(c.n==='The Office'){const noActor=/ممثل|ممثلة|أدى|أدت|أداها|يلعبها|تلعبها|لعب دور|لعبها/.test(q.q);
     for(const[ks,a,b]of d.o)for(const[re,k]of ks){const m=qt.match(re);if(m&&!inA(k)&&m.index<ix){ix=m.index;wt=noActor?[a]:[a,b]}}}
@@ -1275,7 +1276,7 @@ function openQ(ci,x,btn){
     $('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها!';$('word').textContent=q.q;$('word').classList.add('hide');
     $('showWord').textContent='اعرض الكلمة (للشارح بس)';$('wordBox').classList.remove('hide');$('reveal').classList.add('hide');$('who').textContent='عرفوها؟';
   }else{
-    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح 1';HINT=0;$('hintT').classList.add('hide');$('hintT').textContent='';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
+    const rb=kind==='rebus';$('qt').textContent=rb?'وش الكلمة؟ 🤔':q.q;if(cat&&cat.n==='الكلمة الناقصة'){$('qt').textContent='';q.q.split(' • ').forEach(t=>{const e=document.createElement('div');e.textContent=t;e.style.whiteSpace='nowrap';$('qt').append(e)})}$('wordBox').classList.add('hide');$('hintB').classList.toggle('hide',!rb);$('hintB').textContent='💡 تلميح 1';HINT=0;$('hintT').classList.add('hide');$('hintT').textContent='';$('reveal').classList.remove('hide');$('who').textContent='مين جاوب صح؟';
   }
   cur.a=q.a;if(kind==='pick')cur.a='—';if(kind==='taboo'){$('qt').textContent='اشرح الكلمة لفريقك بدون ما تقولها ولا تقول أي كلمة ممنوعة! 🤐';cur.a='الكلمة: '+q.q+'\nالممنوع: '+q.a}if(kind==='path')$('qt').textContent=q.q.replace(/\((لاعب [^)]*)\)/,'– $1')+' (بدون الإعارات)';if(kind==='hint')$('qt').textContent=code==='d'?'وش الدولة؟ 🌍':'مين اللاعب؟ – '+(code==='r'?'لاعب معتزل':'لاعب حالي');if(kind==='vs')$('qt').textContent=q.q+' — كم كانت النتيجة؟';SFX.open();prepOv(btn);fit(im);if(kind==='duel'){stopT();cur.a='—';$('qt').textContent=q.q+' ⚡'}$('qc').classList.toggle('hasImg',!im.classList.contains('hide'));$('qc').style.setProperty('--cc',c.cc||'#6e3a2e');
 }
