@@ -879,7 +879,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 </div>
 <script src="questions.js?v=1"></script>
 <script src="letters.js?v=1"></script>
-<script src="art2.js?v=1"></script>
+<script src="art2.js?v=2"></script>
 <script>window.SJ_ART2=window.SJ_ART||{};window.SJ_ART={};</script>
 <script src="art.js?v=26"></script>
 <script src="pics.js?v=1"></script>
@@ -1050,7 +1050,7 @@ function art(c,i){
   const st=` style="--i:${i||0}"`;
   if(c.n==='أعلام')return `<div class="art"${st}><div class="fl">${['sa','jp','br','ca'].map(f=>`<img src="${flagSrc(f)}" alt="">`).join('')}</div></div>`;
   if(c.hex)return `<div class="art ill hexart"${st}><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hexArt(c.n)}</svg></div>`;
-  const AR=window.SJ_ART||{},AR2=window.SJ_ART2||{},s=AR[c.n]||AR[ALIAS[c.n]]||AR2[c.n]||AR2[ALIAS[c.n]];
+  const AR=window.SJ_ART||{},AR2=window.SJ_ART2||{},s=AR2[c.n]||AR[c.n]||AR[ALIAS[c.n]]||AR2[ALIAS[c.n]];
   return s?`<div class="art ill"${st}><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg></div>`:`<div class="art"${st}></div>`;
 }
 

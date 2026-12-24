@@ -1,0 +1,13 @@
+.ccard{position:relative;overflow:hidden;isolation:isolate;border:0;cursor:pointer;border-radius:26px;padding:16px 12px 14px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:#fff;text-decoration:none;font-family:inherit;font-weight:900;text-align:center;
+background:radial-gradient(circle at 18% 12%,#ffffff40 0 22%,transparent 23%),radial-gradient(circle at 92% 88%,#00000026 0 30%,transparent 31%),radial-gradient(#ffffff22 1.5px,transparent 2px) 0 0/16px 16px,linear-gradient(155deg,var(--c1),var(--c2));
+box-shadow:0 8px 0 var(--c3,#0006),0 14px 26px #0005;transition:transform .15s,box-shadow .15s}
+.ccard:hover,.ccard:focus-visible{transform:translateY(-5px) rotate(-1deg);box-shadow:0 12px 0 var(--c3,#0006),0 20px 30px #0006}
+.ccard:active{transform:translateY(3px);box-shadow:0 3px 0 var(--c3,#0006)}
+.ccard::before{content:"";position:absolute;z-index:-1;width:120px;height:120px;right:-34px;top:-34px;border-radius:30px;background:#ffffff1f;transform:rotate(25deg)}
+.ccard::after{content:"";position:absolute;z-index:-1;width:46px;height:46px;left:14px;bottom:44px;border-radius:50%;border:6px solid #ffffff2a}
+.ccard .ci{width:min(96px,46%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 8px 8px #0005);animation:cfl 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.4s);margin-bottom:auto;margin-top:4px}
+.ccard b{font-size:clamp(19px,2.6vw,26px);line-height:1.15;text-shadow:0 3px 0 #0004}
+.ccard small{display:inline-block;font-size:13px;font-weight:800;background:#0000002e;border-radius:999px;padding:3px 12px;margin-top:4px;opacity:1}
+.ccard.sel{outline:5px solid #fff;outline-offset:3px}
+@keyframes cfl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.ccard .ci{animation:none}}
