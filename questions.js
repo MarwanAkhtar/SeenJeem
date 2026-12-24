@@ -14690,87 +14690,87 @@ window.SJ_BANK=[
 3|___ صالح • ___ البسوس • حليب ال___|ناقة
 3|___ جحا • ___ أخير في النعش • ___ وشاكوش|مسمار
 `},
-{n:'الوجه المدموج',i:'users',c:'#2f6fb0',q:`
+{n:'الوجه المدموج: كورة',i:'users',c:'#2f6fb0',q:`
 1|هالوجه مدموج من مين ومين؟|ميسي + كريستيانو رونالدو|fx:lionel-messi--cristiano-ronaldo
 1|هالوجه مدموج من مين ومين؟|نيمار + رونالدينيو|fx:neymar--ronaldinho
 1|هالوجه مدموج من مين ومين؟|محمد صلاح + رياض محرز|fx:mohamed-salah--riyad-mahrez
-1|هالوجه مدموج من مين ومين؟|ذا روك + فين ديزل|fx:dwayne-johnson--vin-diesel
-1|هالوجه مدموج من مين ومين؟|ويل سميث + كيفن هارت|fx:will-smith--kevin-hart
-1|هالوجه مدموج من مين ومين؟|ليوناردو دي كابريو + براد بيت|fx:leonardo-dicaprio--brad-pitt
-1|هالوجه مدموج من مين ومين؟|توم كروز + توم هولاند|fx:tom-cruise--tom-holland
-1|هالوجه مدموج من مين ومين؟|تايلور سويفت + سيلينا غوميز|fx:taylor-swift--selena-gomez
-1|هالوجه مدموج من مين ومين؟|شاكيرا + جينيفر لوبيز|fx:shakira--jennifer-lopez
-1|هالوجه مدموج من مين ومين؟|إيلون ماسك + مارك زوكربيرغ|fx:elon-musk--mark-zuckerberg
-1|هالوجه مدموج من مين ومين؟|مستر بين + جاكي شان|fx:rowan-atkinson--jackie-chan
-1|هالوجه مدموج من مين ومين؟|عبدالمجيد عبدالله + محمد عبده|fx:abdul-majeed-abdullah--mohammed-abdu
-1|هالوجه مدموج من مين ومين؟|عمرو دياب + تامر حسني|fx:amr-diab--tamer-hosny
-1|هالوجه مدموج من مين ومين؟|عادل إمام + ناصر القصبي|fx:adel-emam--nasser-al-qasabi
+0|هالوجه مدموج من مين ومين؟|ذا روك + فين ديزل|fx:dwayne-johnson--vin-diesel
+0|هالوجه مدموج من مين ومين؟|ويل سميث + كيفن هارت|fx:will-smith--kevin-hart
+0|هالوجه مدموج من مين ومين؟|ليوناردو دي كابريو + براد بيت|fx:leonardo-dicaprio--brad-pitt
+0|هالوجه مدموج من مين ومين؟|توم كروز + توم هولاند|fx:tom-cruise--tom-holland
+0|هالوجه مدموج من مين ومين؟|تايلور سويفت + سيلينا غوميز|fx:taylor-swift--selena-gomez
+0|هالوجه مدموج من مين ومين؟|شاكيرا + جينيفر لوبيز|fx:shakira--jennifer-lopez
+0|هالوجه مدموج من مين ومين؟|إيلون ماسك + مارك زوكربيرغ|fx:elon-musk--mark-zuckerberg
+0|هالوجه مدموج من مين ومين؟|مستر بين + جاكي شان|fx:rowan-atkinson--jackie-chan
+0|هالوجه مدموج من مين ومين؟|عبدالمجيد عبدالله + محمد عبده|fx:abdul-majeed-abdullah--mohammed-abdu
+0|هالوجه مدموج من مين ومين؟|عمرو دياب + تامر حسني|fx:amr-diab--tamer-hosny
+0|هالوجه مدموج من مين ومين؟|عادل إمام + ناصر القصبي|fx:adel-emam--nasser-al-qasabi
 1|هالوجه مدموج من مين ومين؟|زيدان + بنزيما|fx:zinedine-zidane--karim-benzema
 1|هالوجه مدموج من مين ومين؟|ديفيد بيكهام + واين روني|fx:david-beckham--wayne-rooney
 1|هالوجه مدموج من مين ومين؟|غوارديولا + مورينيو|fx:pep-guardiola--jos-mourinho
 1|هالوجه مدموج من مين ومين؟|كلوب + أنشيلوتي|fx:j-rgen-klopp--carlo-ancelotti
-1|هالوجه مدموج من مين ومين؟|ليبرون جيمس + مايكل جوردن|fx:lebron-james--michael-jordan
-1|هالوجه مدموج من مين ومين؟|نادال + فيدرر|fx:rafael-nadal--roger-federer
-1|هالوجه مدموج من مين ومين؟|ديوكوفيتش + زلاتان إبراهيموفيتش|fx:novak-djokovic--zlatan-ibrahimovi
+0|هالوجه مدموج من مين ومين؟|ليبرون جيمس + مايكل جوردن|fx:lebron-james--michael-jordan
+0|هالوجه مدموج من مين ومين؟|نادال + فيدرر|fx:rafael-nadal--roger-federer
+0|هالوجه مدموج من مين ومين؟|ديوكوفيتش + زلاتان إبراهيموفيتش|fx:novak-djokovic--zlatan-ibrahimovi
 1|هالوجه مدموج من مين ومين؟|مبابي + أشرف حكيمي|fx:kylian-mbapp--achraf-hakimi
 1|هالوجه مدموج من مين ومين؟|مودريتش + دي بروين|fx:luka-modri--kevin-de-bruyne
-1|هالوجه مدموج من مين ومين؟|إيما واتسون + سكارليت جوهانسون|fx:emma-watson--scarlett-johansson
-1|هالوجه مدموج من مين ومين؟|ريهانا + بيونسيه|fx:rihanna--beyonc
-1|هالوجه مدموج من مين ومين؟|حبيب نورمحمدوف + كونور ماكغريغور|fx:khabib-nurmagomedov--conor-mcgregor
+0|هالوجه مدموج من مين ومين؟|إيما واتسون + سكارليت جوهانسون|fx:emma-watson--scarlett-johansson
+0|هالوجه مدموج من مين ومين؟|ريهانا + بيونسيه|fx:rihanna--beyonc
+0|هالوجه مدموج من مين ومين؟|حبيب نورمحمدوف + كونور ماكغريغور|fx:khabib-nurmagomedov--conor-mcgregor
 1|هالوجه مدموج من مين ومين؟|لامين يامال + فينيسيوس|fx:lamine-yamal--vin-cius-j-nior
 1|هالوجه مدموج من مين ومين؟|بيلينغهام + ساكا|fx:jude-bellingham--bukayo-saka
 1|هالوجه مدموج من مين ومين؟|هالاند + فان دايك|fx:erling-haaland--virgil-van-dijk
 1|هالوجه مدموج من مين ومين؟|كول بالمر + فودين|fx:cole-palmer--phil-foden
 1|هالوجه مدموج من مين ومين؟|برونو فيرنانديز + سيرجيو راموس|fx:bruno-fernandes--sergio-ramos
-1|هالوجه مدموج من مين ومين؟|هاري كين + إد شيران|fx:harry-kane--ed-sheeran
-1|هالوجه مدموج من مين ومين؟|كيانو ريفز + هيو جاكمان|fx:keanu-reeves--hugh-jackman
-1|هالوجه مدموج من مين ومين؟|أنجلينا جولي + كيم كارداشيان|fx:angelina-jolie--kim-kardashian
-1|هالوجه مدموج من مين ومين؟|مايك تايسون + يوسين بولت|fx:mike-tyson--usain-bolt
-1|هالوجه مدموج من مين ومين؟|لويس هاميلتون + تييري هنري|fx:lewis-hamilton--thierry-henry
-1|هالوجه مدموج من مين ومين؟|مستر بيست + دانيال رادكليف|fx:mrbeast--daniel-radcliffe
-1|هالوجه مدموج من مين ومين؟|نانسي عجرم + إليسا|fx:nancy-ajram--elissa-singer
+0|هالوجه مدموج من مين ومين؟|هاري كين + إد شيران|fx:harry-kane--ed-sheeran
+0|هالوجه مدموج من مين ومين؟|كيانو ريفز + هيو جاكمان|fx:keanu-reeves--hugh-jackman
+0|هالوجه مدموج من مين ومين؟|أنجلينا جولي + كيم كارداشيان|fx:angelina-jolie--kim-kardashian
+0|هالوجه مدموج من مين ومين؟|مايك تايسون + يوسين بولت|fx:mike-tyson--usain-bolt
+0|هالوجه مدموج من مين ومين؟|لويس هاميلتون + تييري هنري|fx:lewis-hamilton--thierry-henry
+0|هالوجه مدموج من مين ومين؟|مستر بيست + دانيال رادكليف|fx:mrbeast--daniel-radcliffe
+0|هالوجه مدموج من مين ومين؟|نانسي عجرم + إليسا|fx:nancy-ajram--elissa-singer
 1|هالوجه مدموج من مين ومين؟|كاسياس + نوير|fx:iker-casillas--manuel-neuer
-1|هالوجه مدموج من مين ومين؟|ليفاندوفسكي + جيسون ستاثام|fx:robert-lewandowski--jason-statham
-2|هالوجه مدموج من مين ومين؟|مورغان فريمان + دينزل واشنطن|fx:morgan-freeman--denzel-washington
-2|هالوجه مدموج من مين ومين؟|كريس هيمسوورث + رايان رينولدز|fx:chris-hemsworth--ryan-reynolds
-2|هالوجه مدموج من مين ومين؟|مارغو روبي + أديل|fx:margot-robbie--adele
-2|هالوجه مدموج من مين ومين؟|زيندايا + ريهانا|fx:zendaya--rihanna
-2|هالوجه مدموج من مين ومين؟|فيرستابن + غريليش|fx:max-verstappen--jack-grealish
+0|هالوجه مدموج من مين ومين؟|ليفاندوفسكي + جيسون ستاثام|fx:robert-lewandowski--jason-statham
+0|هالوجه مدموج من مين ومين؟|مورغان فريمان + دينزل واشنطن|fx:morgan-freeman--denzel-washington
+0|هالوجه مدموج من مين ومين؟|كريس هيمسوورث + رايان رينولدز|fx:chris-hemsworth--ryan-reynolds
+0|هالوجه مدموج من مين ومين؟|مارغو روبي + أديل|fx:margot-robbie--adele
+0|هالوجه مدموج من مين ومين؟|زيندايا + ريهانا|fx:zendaya--rihanna
+0|هالوجه مدموج من مين ومين؟|فيرستابن + غريليش|fx:max-verstappen--jack-grealish
 2|هالوجه مدموج من مين ومين؟|بوغبا + صليبا|fx:paul-pogba--william-saliba
 2|هالوجه مدموج من مين ومين؟|أوزيل + ريان شرقي|fx:mesut-zil--rayan-cherki
 2|هالوجه مدموج من مين ومين؟|بوفون + دوناروما|fx:gianluigi-buffon--gianluigi-donnarumma
 2|هالوجه مدموج من مين ومين؟|سالم الدوسري + حكيم زياش|fx:salem-al-dawsari--hakim-ziyech
-2|هالوجه مدموج من مين ومين؟|أحلام + شاكيرا|fx:ahlam-singer--shakira
-2|هالوجه مدموج من مين ومين؟|ستيفن كوري + دريك|fx:stephen-curry--drake-musician
-2|هالوجه مدموج من مين ومين؟|جيف بيزوس + غوارديولا|fx:jeff-bezos--pep-guardiola
+0|هالوجه مدموج من مين ومين؟|أحلام + شاكيرا|fx:ahlam-singer--shakira
+0|هالوجه مدموج من مين ومين؟|ستيفن كوري + دريك|fx:stephen-curry--drake-musician
+0|هالوجه مدموج من مين ومين؟|جيف بيزوس + غوارديولا|fx:jeff-bezos--pep-guardiola
 2|هالوجه مدموج من مين ومين؟|كاكا + ريشارليسون|fx:kak--richarlison
 2|هالوجه مدموج من مين ومين؟|ديكلان رايس + بيكفورد|fx:declan-rice--jordan-pickford
 2|هالوجه مدموج من مين ومين؟|أليسون + دافيد رايا|fx:alisson-becker--david-raya
 2|هالوجه مدموج من مين ومين؟|عمر مرموش + محمد صلاح|fx:omar-marmoush--mohamed-salah
 2|هالوجه مدموج من مين ومين؟|رودري + سيرجيو راموس|fx:rodri--sergio-ramos
-2|هالوجه مدموج من مين ومين؟|ميتوما + جاكي شان|fx:kaoru-mitoma--jackie-chan
+0|هالوجه مدموج من مين ومين؟|ميتوما + جاكي شان|fx:kaoru-mitoma--jackie-chan
 2|هالوجه مدموج من مين ومين؟|غفارديول + مودريتش|fx:josko-gvardiol--luka-modri
 2|هالوجه مدموج من مين ومين؟|ماتيوس كونيا + نيمار|fx:matheus-cunha--neymar
 2|هالوجه مدموج من مين ومين؟|شيشكو + ليفاندوفسكي|fx:benjamin-sesko--robert-lewandowski
-2|هالوجه مدموج من مين ومين؟|توم كروز + كيانو ريفز|fx:tom-cruise--keanu-reeves
-2|هالوجه مدموج من مين ومين؟|ذا روك + جيسون ستاثام|fx:dwayne-johnson--jason-statham
-2|هالوجه مدموج من مين ومين؟|براد بيت + رايان رينولدز|fx:brad-pitt--ryan-reynolds
-2|هالوجه مدموج من مين ومين؟|توم هولاند + دانيال رادكليف|fx:tom-holland--daniel-radcliffe
-2|هالوجه مدموج من مين ومين؟|أنجلينا جولي + مارغو روبي|fx:angelina-jolie--margot-robbie
-2|هالوجه مدموج من مين ومين؟|كيم كارداشيان + جينيفر لوبيز|fx:kim-kardashian--jennifer-lopez
-2|هالوجه مدموج من مين ومين؟|زوكربيرغ + مستر بيست|fx:mark-zuckerberg--mrbeast
-2|هالوجه مدموج من مين ومين؟|إيلون ماسك + جيف بيزوس|fx:elon-musk--jeff-bezos
-2|هالوجه مدموج من مين ومين؟|ماكغريغور + واين روني|fx:conor-mcgregor--wayne-rooney
-2|هالوجه مدموج من مين ومين؟|مايك تايسون + ليبرون جيمس|fx:mike-tyson--lebron-james
-2|هالوجه مدموج من مين ومين؟|مايكل جوردن + يوسين بولت|fx:michael-jordan--usain-bolt
+0|هالوجه مدموج من مين ومين؟|توم كروز + كيانو ريفز|fx:tom-cruise--keanu-reeves
+0|هالوجه مدموج من مين ومين؟|ذا روك + جيسون ستاثام|fx:dwayne-johnson--jason-statham
+0|هالوجه مدموج من مين ومين؟|براد بيت + رايان رينولدز|fx:brad-pitt--ryan-reynolds
+0|هالوجه مدموج من مين ومين؟|توم هولاند + دانيال رادكليف|fx:tom-holland--daniel-radcliffe
+0|هالوجه مدموج من مين ومين؟|أنجلينا جولي + مارغو روبي|fx:angelina-jolie--margot-robbie
+0|هالوجه مدموج من مين ومين؟|كيم كارداشيان + جينيفر لوبيز|fx:kim-kardashian--jennifer-lopez
+0|هالوجه مدموج من مين ومين؟|زوكربيرغ + مستر بيست|fx:mark-zuckerberg--mrbeast
+0|هالوجه مدموج من مين ومين؟|إيلون ماسك + جيف بيزوس|fx:elon-musk--jeff-bezos
+0|هالوجه مدموج من مين ومين؟|ماكغريغور + واين روني|fx:conor-mcgregor--wayne-rooney
+0|هالوجه مدموج من مين ومين؟|مايك تايسون + ليبرون جيمس|fx:mike-tyson--lebron-james
+0|هالوجه مدموج من مين ومين؟|مايكل جوردن + يوسين بولت|fx:michael-jordan--usain-bolt
 2|هالوجه مدموج من مين ومين؟|كريستيانو رونالدو + كاكا|fx:cristiano-ronaldo--kak
 2|هالوجه مدموج من مين ومين؟|ميسي + لامين يامال|fx:lionel-messi--lamine-yamal
 2|هالوجه مدموج من مين ومين؟|زيدان + تييري هنري|fx:zinedine-zidane--thierry-henry
 2|هالوجه مدموج من مين ومين؟|بيكهام + هاري كين|fx:david-beckham--harry-kane
-2|هالوجه مدموج من مين ومين؟|فيدرر + ديوكوفيتش|fx:roger-federer--novak-djokovic
-2|هالوجه مدموج من مين ومين؟|نادال + كاسياس|fx:rafael-nadal--iker-casillas
-2|هالوجه مدموج من مين ومين؟|تامر حسني + حسين الجسمي|fx:tamer-hosny--hussain-al-jassmi
-2|هالوجه مدموج من مين ومين؟|كيفن هارت + دريك|fx:kevin-hart--drake-musician
+0|هالوجه مدموج من مين ومين؟|فيدرر + ديوكوفيتش|fx:roger-federer--novak-djokovic
+0|هالوجه مدموج من مين ومين؟|نادال + كاسياس|fx:rafael-nadal--iker-casillas
+0|هالوجه مدموج من مين ومين؟|تامر حسني + حسين الجسمي|fx:tamer-hosny--hussain-al-jassmi
+0|هالوجه مدموج من مين ومين؟|كيفن هارت + دريك|fx:kevin-hart--drake-musician
 3|هالوجه مدموج من مين ومين؟|محمد قدوس + سيمينيو|fx:mohammed-kudus--antoine-semenyo
 3|هالوجه مدموج من مين ومين؟|إيساك + ويسا|fx:alexander-isak--yoane-wissa
 3|هالوجه مدموج من مين ومين؟|مبيومو + أماد ديالو|fx:bryan-mbeumo--amad-diallo
@@ -14787,29 +14787,144 @@ window.SJ_BANK=[
 3|هالوجه مدموج من مين ومين؟|ماتيتا + بوغبا|fx:jean-philippe-mateta--paul-pogba
 3|هالوجه مدموج من مين ومين؟|غاكبو + دي ليخت|fx:cody-gakpo--matthijs-de-ligt
 3|هالوجه مدموج من مين ومين؟|ريشارليسون + ماتيوس كونيا|fx:richarlison--matheus-cunha
-3|هالوجه مدموج من مين ومين؟|غريليش + فودين|fx:jack-grealish--phil-foden
+2|هالوجه مدموج من مين ومين؟|غريليش + فودين|fx:jack-grealish--phil-foden
 3|هالوجه مدموج من مين ومين؟|ريان شرقي + عمر مرموش|fx:rayan-cherki--omar-marmoush
 3|هالوجه مدموج من مين ومين؟|سيمينيو + أماد ديالو|fx:antoine-semenyo--amad-diallo
-3|هالوجه مدموج من مين ومين؟|دافيد رايا + بيكفورد|fx:david-raya--jordan-pickford
-3|هالوجه مدموج من مين ومين؟|دوناروما + أليسون|fx:gianluigi-donnarumma--alisson-becker
-3|هالوجه مدموج من مين ومين؟|صليبا + مبيومو|fx:william-saliba--bryan-mbeumo
+2|هالوجه مدموج من مين ومين؟|دافيد رايا + بيكفورد|fx:david-raya--jordan-pickford
+2|هالوجه مدموج من مين ومين؟|دوناروما + أليسون|fx:gianluigi-donnarumma--alisson-becker
+2|هالوجه مدموج من مين ومين؟|صليبا + مبيومو|fx:william-saliba--bryan-mbeumo
 3|هالوجه مدموج من مين ومين؟|غفارديول + سوبوسلاي|fx:josko-gvardiol--dominik-szoboszlai
 3|هالوجه مدموج من مين ومين؟|فيرتز + كييزا|fx:florian-wirtz--federico-chiesa
-3|هالوجه مدموج من مين ومين؟|ديكلان رايس + بوين|fx:declan-rice--jarrod-bowen
+2|هالوجه مدموج من مين ومين؟|ديكلان رايس + بوين|fx:declan-rice--jarrod-bowen
 3|هالوجه مدموج من مين ومين؟|ماديسون + واتكينز|fx:james-maddison--ollie-watkins
-3|هالوجه مدموج من مين ومين؟|إيزي + مادويكي|fx:eberechi-eze--noni-madueke
+2|هالوجه مدموج من مين ومين؟|إيزي + مادويكي|fx:eberechi-eze--noni-madueke
 3|هالوجه مدموج من مين ومين؟|ويسا + ماتيتا|fx:yoane-wissa--jean-philippe-mateta
 3|هالوجه مدموج من مين ومين؟|إيساك + محمد قدوس|fx:alexander-isak--mohammed-kudus
-3|هالوجه مدموج من مين ومين؟|ناصر القصبي + عبدالمجيد عبدالله|fx:nasser-al-qasabi--abdul-majeed-abdullah
-3|هالوجه مدموج من مين ومين؟|نانسي عجرم + أحلام|fx:nancy-ajram--ahlam-singer
-3|هالوجه مدموج من مين ومين؟|إليسا + زيندايا|fx:elissa-singer--zendaya
+0|هالوجه مدموج من مين ومين؟|ناصر القصبي + عبدالمجيد عبدالله|fx:nasser-al-qasabi--abdul-majeed-abdullah
+0|هالوجه مدموج من مين ومين؟|نانسي عجرم + أحلام|fx:nancy-ajram--ahlam-singer
+0|هالوجه مدموج من مين ومين؟|إليسا + زيندايا|fx:elissa-singer--zendaya
 3|هالوجه مدموج من مين ومين؟|سالم الدوسري + رياض محرز|fx:salem-al-dawsari--riyad-mahrez
 3|هالوجه مدموج من مين ومين؟|حكيم زياش + أشرف حكيمي|fx:hakim-ziyech--achraf-hakimi
-3|هالوجه مدموج من مين ومين؟|كلوب + كريس هيمسوورث|fx:j-rgen-klopp--chris-hemsworth
+0|هالوجه مدموج من مين ومين؟|كلوب + كريس هيمسوورث|fx:j-rgen-klopp--chris-hemsworth
 3|هالوجه مدموج من مين ومين؟|أنشيلوتي + مورينيو|fx:carlo-ancelotti--jos-mourinho
 3|هالوجه مدموج من مين ومين؟|شيشكو + مارتينيلي|fx:benjamin-sesko--gabriel-martinelli
 3|هالوجه مدموج من مين ومين؟|بيدرو نيتو + غارناتشو|fx:pedro-neto--alejandro-garnacho
 3|هالوجه مدموج من مين ومين؟|ماك أليستر + كريستيان روميرو|fx:alexis-mac-allister--cristian-romero
 3|هالوجه مدموج من مين ومين؟|غاكبو + فريمبونغ|fx:cody-gakpo--jeremie-frimpong
+1|هالوجه مدموج من مين ومين؟|رونالدو الظاهرة + رونالدينيو|fx:ronaldo-brazilian-footballer--ronaldinho
+1|هالوجه مدموج من مين ومين؟|جيرارد + لامبارد|fx:steven-gerrard--frank-lampard
+1|هالوجه مدموج من مين ومين؟|دروغبا + يايا توريه|fx:didier-drogba--yaya-tour
+1|هالوجه مدموج من مين ومين؟|أغويرو + دي ماريا|fx:sergio-ag-ero--ngel-di-mar-a
+1|هالوجه مدموج من مين ومين؟|توني كروس + تير شتيغن|fx:toni-kroos--marc-andr-ter-stegen
+1|هالوجه مدموج من مين ومين؟|بيكيه + بوسكيتس|fx:gerard-piqu--sergio-busquets
+1|هالوجه مدموج من مين ومين؟|كاسيميرو + فيرمينو|fx:casemiro--roberto-firmino
+1|هالوجه مدموج من مين ومين؟|لوكاكو + دجيكو|fx:romelu-lukaku--edin-d-eko
+1|هالوجه مدموج من مين ومين؟|روديغر + ميليتاو|fx:antonio-r-diger--der-milit-o
+1|هالوجه مدموج من مين ومين؟|مانشيني + رينارد|fx:roberto-mancini--herv-renard
+1|هالوجه مدموج من مين ومين؟|خوليان ألفاريز + لاوتارو مارتينيز|fx:juli-n-lvarez--lautaro-mart-nez
+1|هالوجه مدموج من مين ومين؟|أوسيمين + ديمبيلي|fx:victor-osimhen--ousmane-demb-l
+1|هالوجه مدموج من مين ومين؟|تشابي ألونسو + هانزي فليك|fx:xabi-alonso--hansi-flick
+1|هالوجه مدموج من مين ومين؟|بيدري + ديبالا|fx:pedri--paulo-dybala
+1|هالوجه مدموج من مين ومين؟|ياسين بونو + روبن دياز|fx:yassine-bounou--r-ben-dias
+2|هالوجه مدموج من مين ومين؟|رودريغو + رافينيا|fx:rodrygo--raphinha
+2|هالوجه مدموج من مين ومين؟|فالفيردي + برونو فيرنانديز|fx:federico-valverde--bruno-fernandes
+2|هالوجه مدموج من مين ومين؟|لوكاكو + دروغبا|fx:romelu-lukaku--didier-drogba
+2|هالوجه مدموج من مين ومين؟|لامبارد + ماونت|fx:frank-lampard--mason-mount
+2|هالوجه مدموج من مين ومين؟|تشابي ألونسو + رودري|fx:xabi-alonso--rodri
+2|هالوجه مدموج من مين ومين؟|أغويرو + هالاند|fx:sergio-ag-ero--erling-haaland
+2|هالوجه مدموج من مين ومين؟|خوليان ألفاريز + دي ماريا|fx:juli-n-lvarez--ngel-di-mar-a
+2|هالوجه مدموج من مين ومين؟|ميليتاو + كاسيميرو|fx:der-milit-o--casemiro
+`},
+{n:'الوجه المدموج: عامة',i:'users',c:'#7a4fa8',q:`
+1|هالوجه مدموج من مين ومين؟|ذا روك + فين ديزل|fx:dwayne-johnson--vin-diesel
+1|هالوجه مدموج من مين ومين؟|ويل سميث + كيفن هارت|fx:will-smith--kevin-hart
+1|هالوجه مدموج من مين ومين؟|ليوناردو دي كابريو + براد بيت|fx:leonardo-dicaprio--brad-pitt
+1|هالوجه مدموج من مين ومين؟|توم كروز + توم هولاند|fx:tom-cruise--tom-holland
+1|هالوجه مدموج من مين ومين؟|تايلور سويفت + سيلينا غوميز|fx:taylor-swift--selena-gomez
+1|هالوجه مدموج من مين ومين؟|شاكيرا + جينيفر لوبيز|fx:shakira--jennifer-lopez
+1|هالوجه مدموج من مين ومين؟|إيلون ماسك + مارك زوكربيرغ|fx:elon-musk--mark-zuckerberg
+1|هالوجه مدموج من مين ومين؟|مستر بين + جاكي شان|fx:rowan-atkinson--jackie-chan
+1|هالوجه مدموج من مين ومين؟|عبدالمجيد عبدالله + محمد عبده|fx:abdul-majeed-abdullah--mohammed-abdu
+1|هالوجه مدموج من مين ومين؟|عمرو دياب + تامر حسني|fx:amr-diab--tamer-hosny
+1|هالوجه مدموج من مين ومين؟|عادل إمام + ناصر القصبي|fx:adel-emam--nasser-al-qasabi
+1|هالوجه مدموج من مين ومين؟|ليبرون جيمس + مايكل جوردن|fx:lebron-james--michael-jordan
+1|هالوجه مدموج من مين ومين؟|نادال + فيدرر|fx:rafael-nadal--roger-federer
+1|هالوجه مدموج من مين ومين؟|إيما واتسون + سكارليت جوهانسون|fx:emma-watson--scarlett-johansson
+1|هالوجه مدموج من مين ومين؟|ريهانا + بيونسيه|fx:rihanna--beyonc
+1|هالوجه مدموج من مين ومين؟|حبيب نورمحمدوف + كونور ماكغريغور|fx:khabib-nurmagomedov--conor-mcgregor
+1|هالوجه مدموج من مين ومين؟|كيانو ريفز + هيو جاكمان|fx:keanu-reeves--hugh-jackman
+1|هالوجه مدموج من مين ومين؟|أنجلينا جولي + كيم كارداشيان|fx:angelina-jolie--kim-kardashian
+1|هالوجه مدموج من مين ومين؟|مايك تايسون + يوسين بولت|fx:mike-tyson--usain-bolt
+1|هالوجه مدموج من مين ومين؟|مستر بيست + دانيال رادكليف|fx:mrbeast--daniel-radcliffe
+1|هالوجه مدموج من مين ومين؟|أرنولد شوارزنيغر + سيلفستر ستالون|fx:arnold-schwarzenegger--sylvester-stallone
+1|هالوجه مدموج من مين ومين؟|جينيفر أنيستون + جوليا روبرتس|fx:jennifer-aniston--julia-roberts
+1|هالوجه مدموج من مين ومين؟|كايلي جينر + كيندال جينر|fx:kylie-jenner--kendall-jenner
+1|هالوجه مدموج من مين ومين؟|جيجي حديد + بيلا حديد|fx:gigi-hadid--bella-hadid
+1|هالوجه مدموج من مين ومين؟|مات ديمون + بن أفليك|fx:matt-damon--ben-affleck
+1|هالوجه مدموج من مين ومين؟|رايان غوسلينغ + برادلي كوبر|fx:ryan-gosling--bradley-cooper
+1|هالوجه مدموج من مين ومين؟|كريستيان بيل + هنري كافيل|fx:christian-bale--henry-cavill
+1|هالوجه مدموج من مين ومين؟|جيم كاري + آدم ساندلر|fx:jim-carrey--adam-sandler
+1|هالوجه مدموج من مين ومين؟|توم هانكس + روبرت دي نيرو|fx:tom-hanks--robert-de-niro
+1|هالوجه مدموج من مين ومين؟|دوا ليبا + ميغان فوكس|fx:dua-lipa--megan-fox
+2|هالوجه مدموج من مين ومين؟|ديوكوفيتش + زلاتان إبراهيموفيتش|fx:novak-djokovic--zlatan-ibrahimovi
+2|هالوجه مدموج من مين ومين؟|هاري كين + إد شيران|fx:harry-kane--ed-sheeran
+2|هالوجه مدموج من مين ومين؟|لويس هاميلتون + تييري هنري|fx:lewis-hamilton--thierry-henry
+2|هالوجه مدموج من مين ومين؟|نانسي عجرم + إليسا|fx:nancy-ajram--elissa-singer
+2|هالوجه مدموج من مين ومين؟|ليفاندوفسكي + جيسون ستاثام|fx:robert-lewandowski--jason-statham
+2|هالوجه مدموج من مين ومين؟|مورغان فريمان + دينزل واشنطن|fx:morgan-freeman--denzel-washington
+2|هالوجه مدموج من مين ومين؟|كريس هيمسوورث + رايان رينولدز|fx:chris-hemsworth--ryan-reynolds
+2|هالوجه مدموج من مين ومين؟|مارغو روبي + أديل|fx:margot-robbie--adele
+2|هالوجه مدموج من مين ومين؟|زيندايا + ريهانا|fx:zendaya--rihanna
+2|هالوجه مدموج من مين ومين؟|أحلام + شاكيرا|fx:ahlam-singer--shakira
+2|هالوجه مدموج من مين ومين؟|توم كروز + كيانو ريفز|fx:tom-cruise--keanu-reeves
+2|هالوجه مدموج من مين ومين؟|ذا روك + جيسون ستاثام|fx:dwayne-johnson--jason-statham
+2|هالوجه مدموج من مين ومين؟|براد بيت + رايان رينولدز|fx:brad-pitt--ryan-reynolds
+2|هالوجه مدموج من مين ومين؟|توم هولاند + دانيال رادكليف|fx:tom-holland--daniel-radcliffe
+2|هالوجه مدموج من مين ومين؟|أنجلينا جولي + مارغو روبي|fx:angelina-jolie--margot-robbie
+2|هالوجه مدموج من مين ومين؟|كيم كارداشيان + جينيفر لوبيز|fx:kim-kardashian--jennifer-lopez
+2|هالوجه مدموج من مين ومين؟|زوكربيرغ + مستر بيست|fx:mark-zuckerberg--mrbeast
+2|هالوجه مدموج من مين ومين؟|إيلون ماسك + جيف بيزوس|fx:elon-musk--jeff-bezos
+2|هالوجه مدموج من مين ومين؟|ماكغريغور + واين روني|fx:conor-mcgregor--wayne-rooney
+2|هالوجه مدموج من مين ومين؟|مايك تايسون + ليبرون جيمس|fx:mike-tyson--lebron-james
+2|هالوجه مدموج من مين ومين؟|مايكل جوردن + يوسين بولت|fx:michael-jordan--usain-bolt
+2|هالوجه مدموج من مين ومين؟|فيدرر + ديوكوفيتش|fx:roger-federer--novak-djokovic
+2|هالوجه مدموج من مين ومين؟|كريس برات + ويل فيريل|fx:chris-pratt--will-ferrell
+2|هالوجه مدموج من مين ومين؟|كيليان مورفي + تيموثي شالاميه|fx:cillian-murphy--timoth-e-chalamet
+2|هالوجه مدموج من مين ومين؟|جيك جيلنهال + بيدرو باسكال|fx:jake-gyllenhaal--pedro-pascal
+2|هالوجه مدموج من مين ومين؟|آن هاثاواي + ناتالي بورتمان|fx:anne-hathaway--natalie-portman
+2|هالوجه مدموج من مين ومين؟|نيكول كيدمان + سكارليت جوهانسون|fx:nicole-kidman--scarlett-johansson
+2|هالوجه مدموج من مين ومين؟|إدريس إلبا + دينزل واشنطن|fx:idris-elba--denzel-washington
+2|هالوجه مدموج من مين ومين؟|هالي بيري + نيكي ميناج|fx:halle-berry--nicki-minaj
+2|هالوجه مدموج من مين ومين؟|فين ديزل + مورغان فريمان|fx:vin-diesel--morgan-freeman
+3|هالوجه مدموج من مين ومين؟|فيرستابن + غريليش|fx:max-verstappen--jack-grealish
+3|هالوجه مدموج من مين ومين؟|ستيفن كوري + دريك|fx:stephen-curry--drake-musician
+3|هالوجه مدموج من مين ومين؟|جيف بيزوس + غوارديولا|fx:jeff-bezos--pep-guardiola
+3|هالوجه مدموج من مين ومين؟|ميتوما + جاكي شان|fx:kaoru-mitoma--jackie-chan
+3|هالوجه مدموج من مين ومين؟|نادال + كاسياس|fx:rafael-nadal--iker-casillas
+3|هالوجه مدموج من مين ومين؟|تامر حسني + حسين الجسمي|fx:tamer-hosny--hussain-al-jassmi
+3|هالوجه مدموج من مين ومين؟|كيفن هارت + دريك|fx:kevin-hart--drake-musician
+3|هالوجه مدموج من مين ومين؟|ناصر القصبي + عبدالمجيد عبدالله|fx:nasser-al-qasabi--abdul-majeed-abdullah
+3|هالوجه مدموج من مين ومين؟|نانسي عجرم + أحلام|fx:nancy-ajram--ahlam-singer
+3|هالوجه مدموج من مين ومين؟|إليسا + زيندايا|fx:elissa-singer--zendaya
+3|هالوجه مدموج من مين ومين؟|كلوب + كريس هيمسوورث|fx:j-rgen-klopp--chris-hemsworth
+3|هالوجه مدموج من مين ومين؟|رامز جلال + عمرو دياب|fx:ramez-galal--amr-diab
+3|هالوجه مدموج من مين ومين؟|نجوى كرم + جينيفر أنيستون|fx:najwa-karam--jennifer-aniston
+3|هالوجه مدموج من مين ومين؟|جيم كاري + مستر بين|fx:jim-carrey--rowan-atkinson
+3|هالوجه مدموج من مين ومين؟|آدم ساندلر + ويل فيريل|fx:adam-sandler--will-ferrell
+3|هالوجه مدموج من مين ومين؟|مات ديمون + توم هانكس|fx:matt-damon--tom-hanks
+3|هالوجه مدموج من مين ومين؟|بن أفليك + جيك جيلنهال|fx:ben-affleck--jake-gyllenhaal
+3|هالوجه مدموج من مين ومين؟|هنري كافيل + كريس برات|fx:henry-cavill--chris-pratt
+3|هالوجه مدموج من مين ومين؟|رايان غوسلينغ + كيليان مورفي|fx:ryan-gosling--cillian-murphy
+3|هالوجه مدموج من مين ومين؟|برادلي كوبر + بيدرو باسكال|fx:bradley-cooper--pedro-pascal
+3|هالوجه مدموج من مين ومين؟|دوا ليبا + بيلا حديد|fx:dua-lipa--bella-hadid
+3|هالوجه مدموج من مين ومين؟|جيجي حديد + تايلور سويفت|fx:gigi-hadid--taylor-swift
+3|هالوجه مدموج من مين ومين؟|كايلي جينر + آن هاثاواي|fx:kylie-jenner--anne-hathaway
+3|هالوجه مدموج من مين ومين؟|كيندال جينر + ناتالي بورتمان|fx:kendall-jenner--natalie-portman
+3|هالوجه مدموج من مين ومين؟|جوليا روبرتس + نيكول كيدمان|fx:julia-roberts--nicole-kidman
+3|هالوجه مدموج من مين ومين؟|أرنولد شوارزنيغر + روبرت دي نيرو|fx:arnold-schwarzenegger--robert-de-niro
+3|هالوجه مدموج من مين ومين؟|سيلفستر ستالون + هيو جاكمان|fx:sylvester-stallone--hugh-jackman
+3|هالوجه مدموج من مين ومين؟|إدريس إلبا + ويل سميث|fx:idris-elba--will-smith
+3|هالوجه مدموج من مين ومين؟|هالي بيري + بيونسيه|fx:halle-berry--beyonc
+3|هالوجه مدموج من مين ومين؟|ميغان فوكس + إيما واتسون|fx:megan-fox--emma-watson
 `},
 ];

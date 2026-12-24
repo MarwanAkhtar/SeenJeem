@@ -874,9 +874,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
     </div>
   </div>
 </div>
-<script src="questions.js?v=88"></script>
+<script src="questions.js?v=89"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=30"></script>
+<script src="art.js?v=31"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -944,7 +944,8 @@ const DESC={
 'معالم العالم':'صورة معلم مشهور، وأنتم تقولون في أي دولة.',
 'مين قالها؟':'جملة مشهورة من فيلم أو كرتون أو لعبة أو التاريخ، مين قالها؟',
 'اذكر 3':'اذكروا 3 أشياء من المطلوب قبل ما يخلص الوقت. لازم الثلاثة صح.',
-'الوجه المدموج':'وجهين مشاهير مدموجين بصورة وحدة: لاعبين وممثلين ومغنين. لازم تقولون الاثنين عشان تاخذون النقاط.',
+'الوجه المدموج: كورة':'وجهين لاعبين أو مدربين مدموجين بصورة وحدة. لازم تقولون الاثنين عشان تاخذون النقاط.',
+'الوجه المدموج: عامة':'وجهين مشاهير مدموجين بصورة وحدة: ممثلين ومغنين ونجوم رياضة. لازم تقولون الاثنين.',
 'الكلمة الناقصة':'كلمة وحدة تكمّل الثلاث عبارات كلها. مثلاً: ___ القدم • ___ السلة • ___ الطائرة = كرة.',
 'كلمات معكوسة':'كلمة أو اسم مكتوب بالمقلوب (من اليسار لليمين)، وأنتم تقرونه صح. كلمات وأماكن وأسماء مشهورة، وكل ما زادت النقاط طالت الكلمة.',
 'NBA':'أسئلة عن دوري كرة السلة الأمريكي: لاعبين، فرق، أرقام وبطولات.',
@@ -1224,7 +1225,7 @@ async function wikiImg(ts){for(const t of ts){if(!t)continue;if(t in WIMG){if(WI
     const j=await r.json(),o=j.originalimage,th=j.thumbnail&&j.thumbnail.source;
     const u=o&&o.width<=1100?o.source:(th?th.replace(/\/\d+px-/,'/640px-'):'');WIMG[t]=u;store.set('sj_wimg',WIMG);if(u)return u}catch(e){}}return ''}
 function picFor(q,c){
-  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','اذكر 3','وين لعبوا مع بعض؟','مزاد كروي','كأس العالم 2026','NBA','نهائيات دوري الأبطال','قصة فيلم أو مسلسل','لهجات سعودية','أبطال أوروبا','كلمات معكوسة','الكلمة الناقصة','الوجه المدموج'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
+  const d=picData(),qt=' '+q.q+' ',an=q.a;if(!d||['أرقام لعيبة','مين قالها؟','اذكر 3','وين لعبوا مع بعض؟','مزاد كروي','كأس العالم 2026','NBA','نهائيات دوري الأبطال','قصة فيلم أو مسلسل','لهجات سعودية','أبطال أوروبا','كلمات معكوسة','الكلمة الناقصة','الوجه المدموج: كورة','الوجه المدموج: عامة'].includes(c.n))return{html:`<div class="pic part">${art(c)}</div>`};
   const inA=k=>an.includes(k);let wt=null,ix=1e9;
   if(c.n==='The Office'){const noActor=/ممثل|ممثلة|أدى|أدت|أداها|يلعبها|تلعبها|لعب دور|لعبها/.test(q.q);
     for(const[ks,a,b]of d.o)for(const[re,k]of ks){const m=qt.match(re);if(m&&!inA(k)&&m.index<ix){ix=m.index;wt=noActor?[a]:[a,b]}}}
