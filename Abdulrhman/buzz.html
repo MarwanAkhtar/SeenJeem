@@ -18,7 +18,7 @@ input{width:100%;font:inherit;font-size:20px;padding:12px;border-radius:14px;bor
 <h1 id="ttl">🔔 الجرس</h1><div class="st" id="st">⏳ جاري الاتصال…</div>
 <div id="join" class="hide"><input id="nm" placeholder="اكتب اسمك" maxlength="16"><div class="tm"><button class="a" data-t="1" id="t1">الفريق 1</button><button class="b" data-t="2" id="t2">الفريق 2</button></div><button class="go" id="go">دخول</button></div>
 <div id="play" class="hide"><div id="who" style="font-weight:800"></div><button id="bz">اضغط!</button><div class="msg" id="pm"></div></div>
-<div id="host" class="hide"><div class="q" id="hq"><div class="t">ما فيه سؤال مفتوح الحين</div></div><div class="hb hide" id="hb"><button class="nx" id="hNext">⏭️ سؤال ثاني</button><div class="tm"><button class="a sel" id="hG1"></button><button class="b sel" id="hG2"></button></div></div><ul class="ord" id="ord"></ul><button class="rs" id="rs">🔄 صفّر الجرس</button></div>
+<div id="host" class="hide"><div class="q" id="hq"><div class="t">ما فيه سؤال مفتوح الحين</div></div><div class="hb hide" id="hb"><button class="nx" id="hNext">⏭️ سؤال ثاني</button><div class="tm"><button class="a sel" id="hG1"></button><button class="b sel" id="hG2"></button></div></div><button id="hUn" style="display:block;width:100%;margin:8px 0;padding:10px;border:0;border-radius:14px;background:#777;color:#fff;font:inherit;font-weight:900;font-size:17px">↩️ تراجع آخر خطوة</button><ul class="ord" id="ord"></ul><button class="rs" id="rs">🔄 صفّر الجرس</button></div>
 </div>
 <script src="mqtt.min.js"></script><script src="rt.js"></script>
 <script>
@@ -36,7 +36,7 @@ let pick='';document.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{pi
 $('go').onclick=()=>{const nm=$('nm').value.trim();if(!nm){$('nm').focus();return}if(!pick){$('st').textContent='اختر فريقك';return}me={name:nm,team:pick};localStorage.setItem('ajbz_me',JSON.stringify(me));$('join').classList.add('hide');$('play').classList.remove('hide');drawWho()};
 function drawWho(){if(!me)return;$('who').innerHTML=`<span class="dot" style="background:${C[me.team]}"></span>${esc(me.name)} · ${esc(me.team==='1'?meta.t1:meta.t2)} <a href="#" id="chg" style="color:#f3c66b;font-size:13px">تغيير</a>`;$('bz').style.background=C[me.team];$('chg').onclick=e=>{e.preventDefault();localStorage.removeItem('ajbz_me');location.reload()}}
 $('bz').onclick=()=>{if(!me||buzzes.length)return;RT.pub('buzz',{n,id:myId,name:me.name,team:me.team,t:Date.now()})};
-const cmd=o=>RT.pub('cmd',Object.assign({at:Date.now()},o));$('hNext').onclick=()=>cmd({a:'next'});$('hG1').onclick=()=>cmd({a:'give',t:1});$('hG2').onclick=()=>cmd({a:'give',t:2});
+const cmd=o=>RT.pub('cmd',Object.assign({at:Date.now()},o));$('hNext').onclick=()=>cmd({a:'next'});$('hG1').onclick=()=>cmd({a:'give',t:1});$('hG2').onclick=()=>cmd({a:'give',t:2});$('hUn')&&($('hUn').onclick=()=>cmd({a:'undo'}));
 $('rs').onclick=()=>{RT.pub('ctl',{n:Date.now()},true)};
 function render(){const f=buzzes[0];
   if(!isHost){$('bz').classList.toggle('lock',!!f);$('pm').innerHTML=!f?'':f.id===myId?'<span class="me">🎉 أنت الأول!</span>':`🔒 ${esc(f.name)} سبقك`}

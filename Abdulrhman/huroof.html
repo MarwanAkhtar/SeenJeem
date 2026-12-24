@@ -29,13 +29,13 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 .win{font-size:42px;font-weight:900}
 #bw{padding-bottom:190px}
 </style><link rel="stylesheet" href="catart.css"><script src="catart.js"></script><style>.mdc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.mdc .ccard{min-height:128px;padding:10px 6px}.mdc .ccard .ci{width:58px}.mdc .ccard b{font-size:18px}</style></head><body>
-<div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 الجرس</button> <button id="bnew">🔄 جولة جديدة</button> <button id="bclr">♻️ إعادة الأسئلة</button> <button id="bset">⚙️</button></div></div>
+<div class="top"><a href="./">🏠 الرئيسية</a><div class="sc" id="sc"></div><div><button id="bqr">📱 الجرس</button> <button id="bund">↩️ تراجع</button><button id="bnew">🔄 جولة جديدة</button> <button id="bclr">♻️ إعادة الأسئلة</button> <button id="bset">⚙️</button></div></div>
 <div id="setup"><h2>حروف 🔤</h2><div>اكتبوا اسم الفريقين</div><input id="n1" placeholder="اسم الفريق الأخضر (يوصل يمين ويسار)" maxlength="18"><input id="n2" placeholder="اسم الفريق البرتقالي (يوصل فوق وتحت)" maxlength="18"><div class="mdc" id="mdc"></div><select id="md" style="display:none"><option value="g">📚 أسئلة عامة</option><option value="k">⚽ أسئلة كروية</option><option value="m">🔀 مختلطة</option></select><button class="go" id="start">يلا نبدأ</button><div class="nt">الفريق الأخضر لازم يوصل بين الجهة اليمين واليسار، والبرتقالي بين فوق وتحت.</div></div>
 <div class="bw hide" id="bw"><div class="board" id="board"></div></div>
 <div class="bar hide" id="mq"><div class="bL">الحرف <b id="mL"></b> · <span id="mH">السؤال في جوال المضيف 📱</span></div><div class="bz" id="mB"></div><div class="Q hide" id="mQ"></div><div class="A" id="mA"></div>
 <div class="row2"><button class="bG" id="bG"></button><button class="bO" id="bO"></button><button class="bS" id="bSkip">⏭️ سؤال ثاني</button><button class="bS" id="bRst">🔔 صفّر الجرس</button><button class="bS" id="bRev">👁️ اعرض السؤال</button><button class="bX" id="bC">رجوع</button></div></div>
 <div class="md hide" id="mqr"><div class="mc"><h2 style="margin:0">📱 الجرس</h2><div style="margin:6px 0 14px">اللاعبين يصورون باركود اللاعبين، والمضيف يصور باركود المضيف (يشوف مين ضغط أول، والسؤال والإجابة، ويصفّر الجرس)</div><div class="qrw"><div>👥 اللاعبين<span id="qP"></span></div><div>🎙️ المضيف<span id="qH"></span></div></div><div id="rst" style="margin-top:10px;font-size:14px"></div><div class="row2"><button class="bX" id="bQx">إغلاق</button></div></div></div>
-<div class="md hide" id="mw"><div class="mc"><div class="win" id="wT"></div><div class="row2"><button class="bA" id="bNext">جولة جديدة</button></div></div></div>
+<div class="md hide" id="mw"><div class="mc"><div class="win" id="wT"></div><div class="row2"><button class="bA" id="bUndoW" style="background:#888">↩️ تراجع (غلط)</button><button class="bA" id="bNext">جولة جديدة</button></div></div></div>
 <script src="hrf-bank.js"></script><script src="hrfk-bank.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -46,11 +46,11 @@ const LET=Object.keys(BG);
 let S=JSON.parse(localStorage.getItem('hrf_state')||'null');const used=new Set(JSON.parse(localStorage.getItem('hrf_used')||'[]'));
 const save=()=>{localStorage.setItem('hrf_state',JSON.stringify(S));localStorage.setItem('hrf_used',JSON.stringify([...used]))};
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function newBoard(){S.cells=shuf(LET).slice(0,25).map(l=>({l,o:0}));save();draw()}
+function newBoard(){S.hist=[];S.cells=shuf(LET).slice(0,25).map(l=>({l,o:0}));save();draw()}
 let bz=[],ctlN=0,cur=null;
 let rtOn=false;function rtStart(){if(rtOn){RT.pub('meta',{t1:S.t1,t2:S.t2},true);return}rtOn=true;RT.connect(S.room,s=>{$('rst').textContent=s==='on'?'🟢 الجرس متصل':'⏳ جاري الاتصال بالجرس…'});
   RT.pub('meta',{t1:S.t1,t2:S.t2},true);
-  RT.on('cmd',d=>{if(!d||!cur||d.at<cur.at)return;if(d.a==='next')skipQ();else if(d.a==='give')give(d.t);else if(d.a==='close')closeQ()});
+  RT.on('cmd',d=>{if(d&&d.a==='undo'){if(d.at>(window._ua||0)){window._ua=d.at;undo()}return}if(!d||!cur||d.at<cur.at)return;if(d.a==='next')skipQ();else if(d.a==='give')give(d.t);else if(d.a==='close')closeQ()});
   RT.on('ctl',d=>{ctlN=d.n;bz=[];drawBz()});
   RT.on('buzz',d=>{if(d.n!==ctlN||bz.some(b=>b.id===d.id))return;bz.push(d);drawBz()})}
 function resetBuzz(){ctlN=Date.now();RT.pub('ctl',{n:ctlN},true);bz=[];drawBz()}
@@ -71,10 +71,11 @@ function closeQ(){$('mq').classList.add('hide');cur=null;RT.pub('q',{},true);dra
 $('bC').onclick=closeQ;
 $('bclr').onclick=()=>{if(!confirm('أكيد تبي ترجع كل أسئلة الحروف من جديد؟'))return;used.clear();save();alert('رجعت كل الأسئلة ✅')};
 $('bG').onclick=()=>give(1);$('bO').onclick=()=>give(2);
-function give(t){if(!cur||(t!==1&&t!==2))return;S.cells[cur.k].o=t;save();closeQ();const w=winner();if(w){S.score[w-1]++;save();score();$('wT').innerHTML=`🏆 ${esc(w===1?S.t1:S.t2)} فاز بالجولة!`;$('mw').classList.remove('hide')}}
+function give(t){if(!cur||(t!==1&&t!==2))return;(S.hist=S.hist||[]).push({k:cur.k,o:S.cells[cur.k].o,sc:S.score.slice()});if(S.hist.length>60)S.hist.shift();S.cells[cur.k].o=t;save();closeQ();const w=winner();if(w){S.score[w-1]++;save();score();$('wT').innerHTML=`🏆 ${esc(w===1?S.t1:S.t2)} فاز بالجولة!`;$('mw').classList.remove('hide')}}
 function nb(k){const r=Math.floor(k/5),c=k%5,o=[[r,c-1],[r,c+1]];if(r%2===0)o.push([r-1,c-1],[r-1,c],[r+1,c-1],[r+1,c]);else o.push([r-1,c],[r-1,c+1],[r+1,c],[r+1,c+1]);return o.filter(([a,b])=>a>=0&&a<5&&b>=0&&b<5).map(([a,b])=>a*5+b)}
 function reach(t){const st=[],seen=new Set();for(let i=0;i<5;i++){const k=t===1?i*5:i;if(S.cells[k].o===t){st.push(k);seen.add(k)}}
   while(st.length){const k=st.pop();if(t===1?k%5===4:Math.floor(k/5)===4)return true;for(const n of nb(k))if(!seen.has(n)&&S.cells[n].o===t){seen.add(n);st.push(n)}}return false}
+function undo(){const h=S&&S.hist&&S.hist.pop();if(!h){$('bund').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250});return}if(cur)closeQ();S.cells[h.k].o=h.o;S.score=h.sc;save();$('mw').classList.add('hide');draw();setTimeout(()=>{const b=document.querySelector('.hx[data-k="'+h.k+'"]');b&&b.animate([{transform:'scale(1.25)'},{transform:'none'}],{duration:500})},30)}
 function winner(){return reach(1)?1:reach(2)?2:0}
 $('bNext').onclick=()=>{$('mw').classList.add('hide');newBoard()};
 $('bnew').onclick=()=>{if(S&&S.cells&&confirmNew())newBoard()};
@@ -89,4 +90,4 @@ $('bset').onclick=()=>{$('n1').value=S.t1;$('n2').value=S.t2;$('md').value=S.mod
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeQ()});
 </script><script>(function(){const md=document.getElementById('md'),box=document.getElementById('mdc');const O=[['g','أسئلة عامة','عامة'],['k','أسئلة كروية','كروية'],['m','مختلطة','مختلطة']];
 function draw(){box.innerHTML=O.map(([v,t,k],i)=>{const c=catCard(k,'',i);return `<button type="button" class="ccard${md.value===v?' sel':''}" style="${c.style}" data-v="${v}">${c.html.replace('<b>'+k+'</b>','<b>'+t+'</b>')}</button>`}).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{md.value=b.dataset.v;draw()})}
-draw();new MutationObserver(draw);document.getElementById('bset')&&document.getElementById('bset').addEventListener('click',()=>setTimeout(draw,0));})();</script></body></html>
+draw();new MutationObserver(draw);document.getElementById('bset')&&document.getElementById('bset').addEventListener('click',()=>setTimeout(draw,0));})();</script><script>document.getElementById('bund').onclick=()=>undo();document.getElementById('bUndoW').onclick=()=>undo();</script></body></html>
