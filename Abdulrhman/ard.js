@@ -11,15 +11,14 @@ function drawSetup(){const n=+$('np').value,old=[...document.querySelectorAll('.
   $('pl').innerHTML=Array.from({length:n},(_,i)=>`<div class="prow"><i style="background:${COL[i]}"></i><input placeholder="اسم اللاعب ${i+1}" maxlength="14" value="${esc((old[i]||[])[0]||'')}"><select><option value="">🎲 فئة عشوائية</option>${CATS.map(k=>`<option${(old[i]||[])[1]===k?' selected':''}>${esc(k)}</option>`).join('')}</select></div>`).join('')}
 $('np').onchange=drawSetup;drawSetup();
 /* ---------- board ---------- */
-function layout(n){const R=4,C=n,seq=[];for(let b=0;b<R/2;b++){const cols=[...Array(C).keys()];if(b%2)cols.reverse();for(const c of cols){seq.push((2*b)*C+c,(2*b+1)*C+c)}}
-  const own=Array(R*C);seq.forEach((cell,i)=>own[cell]=Math.floor(i/4));return {R,C,own}}
-function nbrs(p){const {R,C,own}=S;const set=new Set();own.forEach((o,k)=>{if(o!==p)return;const r=Math.floor(k/C),c=k%C;for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const rr=r+dr,cc=c+dc;if(rr<0||cc<0||rr>=R||cc>=C)continue;const q=own[rr*C+cc];if(q!==p)set.add(q)}});return [...set]}
+function layout(n){const rows={3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4],9:[3,3,3],10:[5,5]}[n];const C=Math.max(...rows),R=rows.length,own=Array(R*C).fill(-1);let k=0;rows.forEach((w,r)=>{const off=Math.floor((C-w)/2);for(let c=0;c<w;c++)own[r*C+off+c]=k++});return {R,C,own}}
+function nbrs(p){const {R,C,own}=S;const set=new Set();own.forEach((o,k)=>{if(o!==p)return;const r=Math.floor(k/C),c=k%C;for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const rr=r+dr,cc=c+dc;if(rr<0||cc<0||rr>=R||cc>=C)continue;const q=own[rr*C+cc];if(q!==p&&q>=0)set.add(q)}});return [...set]}
 const alive=()=>S.P.map((p,i)=>i).filter(i=>S.own.includes(i));
 function drawBoard(){const {R,C,own}=S;$('bd').style.gridTemplateColumns=`repeat(${C},1fr)`;
   const tg=S.cur!=null&&S.phase==='pick'?new Set(nbrs(S.cur)):new Set();const firstCell={};own.forEach((o,k)=>{if(firstCell[o]==null)firstCell[o]=k});
-  const cnt={};own.forEach(o=>cnt[o]=(cnt[o]||0)+1);
-  $('bd').innerHTML=own.map((o,k)=>{const p=S.P[o],fe=(window.CATART&&CATART[cname(p.cat)]||[])[0];const lab=firstCell[o]===k;
-    return `<div class="cl${o===S.cur?' cur':''}${tg.has(o)?' tg':''}" data-o="${o}" style="background:linear-gradient(160deg,${COL[p.c]},${COL[p.c]}bb)">${lab?`${fe?`<img class="ci" src="fe/${fe}.webp">`:''}<div class="pn">${esc(p.n)}</div><div class="pk">${esc(cname(p.cat))} · ${cnt[o]} مربع</div>`:''}</div>`}).join('');
+  const cnt={};own.forEach(o=>{if(o>=0)cnt[o]=(cnt[o]||0)+1});
+  $('bd').innerHTML=own.map((o,k)=>{if(o<0)return '<div></div>';const p=S.P[o],fe=(window.CATART&&CATART[cname(p.cat)]||[])[0];const lab=firstCell[o]===k;
+    return `<div class="cl${o===S.cur?' cur':''}${tg.has(o)?' tg':''}" data-o="${o}" style="background:linear-gradient(160deg,${COL[p.c]},${COL[p.c]}bb)">${lab?`${fe?`<img class="ci" src="fe/${fe}.webp">`:''}<div class="pn">${esc(p.n)}</div><div class="pk">${esc(cname(p.cat))}</div>`:''}</div>`}).join('');
   $('bd').querySelectorAll('.cl.tg').forEach(e=>e.onclick=()=>duel(S.cur,+e.dataset.o));
   const A=alive();
   if(A.length===1){$('bar').innerHTML=`👑 ${esc(S.P[A[0]].n)} سيطر على الأرض كلها!`;$('bctl').innerHTML=`<button class="bA" onclick="$('bset').click()">لعبة جديدة</button>`;return}
@@ -31,21 +30,24 @@ function rnd(){const A=alive();let k=0;const spin=setInterval(()=>{S.cur=A[Math.
 function deck(k){const U=new Set(used[k]||[]);let L=MK[k].map((x,i)=>i).filter(i=>!U.has(i));if(L.length<20){used[k]=[];L=MK[k].map((x,i)=>i)}
   const by=l=>shuf(L.filter(i=>MK[k][i][0]===l));const dv=(S.dv||'n');let O;if(dv==='e')O=[...by(1),...by(2),...by(3)];else if(dv==='h')O=[...shuf(L.filter(i=>MK[k][i][0]>=2)),...by(1)];else{const m=shuf(L.filter(i=>MK[k][i][0]<=2)),h=by(3);O=[];m.forEach((x,j)=>{O.push(x);if(j%7===6&&h.length)O.push(h.pop())});O.push(...h)}return O.slice(0,60).concat(shuf(L).slice(0,40))}
 function src(code){const [k,c,n]=code.split(':');if(k==='txt')return `<div class="txw">${esc(code.slice(4))}</div>`;if(k==='fd'||k==='an')return `<img class="ph" src="${k}/${c}.webp">`;if(k==='fe')return `<img class="fe" src="fe/${c}.webp">`;if(k==='cur')return `<div class="capw"><img src="flags/${c}.svg"><div class="cn">${n}</div></div>`;if(k==='map')return `<div class="mapw">${mapSvg(c)}</div>`;if(k==='cap')return `<div class="capw"><img src="flags/${c}.svg"><div class="cn">${n}</div></div>`;return k==='flag'?`<img src="flags/${c}.svg">`:k==='club'?`<img src="clubs/${c}.webp">`:k==='logo'?`<img src="logos/${c}.svg">`:k==='pl'?`<img class="ph" src="pl/${c}.webp">`:k==='lm'?`<img class="ph" src="lm/${c}.webp">`:`<img src="ps/${c}.webp">`}
-function duel(a,b){const cat=S.P[b].cat;S.D={p:[a,b],n:[S.P[a].n,S.P[b].n],t:[S.T,S.T],ok:[0,0],turn:0,run:false,cat,deck:deck(cat),pos:0,show:false};S.phase='duel';save();show()}
+function duel(a,b,F){const fin=F||(alive().length===2?{w:[0,0],r:1,cats:[S.P[b].cat,S.P[a].cat,shuf(CATS.filter(k=>k!==S.P[a].cat&&k!==S.P[b].cat))[0]]}:null);const cat=fin?fin.cats[fin.r-1]:S.P[b].cat;
+  S.D={p:[a,b],n:[S.P[a].n,S.P[b].n],t:[S.T,S.T],ok:[0,0],turn:0,run:false,cat,ucat:S.P[a].cat,deck:deck(cat),pos:0,show:false,lock:0,fin};S.phase='duel';save();show()}
 function item(){return MK[S.D.cat][S.D.deck[S.D.pos]]}
-function drawDuel(){const D=S.D;$('vs').innerHTML=`⚔️ <span style="color:${COL[S.P[D.p[0]].c]}">${esc(D.n[0])}</span> ضد <span style="color:${COL[S.P[D.p[1]].c]}">${esc(D.n[1])}</span> · فئة ${esc(cname(D.cat))}`;
+function drawDuel(){const D=S.D;$('vs').innerHTML=(D.fin?`🏆 النهائي · الجولة ${D.fin.r} من 3 (${D.fin.w[0]}-${D.fin.w[1]}) · `:'')+`⚔️ <span style="color:${COL[S.P[D.p[0]].c]}">${esc(D.n[0])}</span> ضد <span style="color:${COL[S.P[D.p[1]].c]}">${esc(D.n[1])}</span> · فئة ${esc(cname(D.cat))}`;
   $('k1').textContent=D.n[0];$('k2').textContent=D.n[1];[0,1].forEach(i=>{$('t'+(i+1)).textContent=Math.max(0,D.t[i]).toFixed(D.t[i]<10?1:0);$('s'+(i+1)).textContent='✅ '+D.ok[i];$('c'+(i+1)).classList.toggle('on',D.turn===i);$('c'+(i+1)).classList.toggle('low',D.t[i]<10);$('c'+(i+1)).style.borderColor=D.turn===i?COL[S.P[D.p[i]].c]:''});
-  const it=item();$('it').innerHTML=D.run||D.pos>0?src(it[1]):'<div style="color:#2b1a14;font-size:30px;font-weight:900">جاهزين؟ 🔥</div>';$('ans').textContent=D.show?it[2]:'';$('bGo').textContent=D.run?'⏸️ وقّف':'▶️ ابدأ';pub()}
+  const it=item();$('it').innerHTML=D.lock>Date.now()?'<div style="color:#2b1a14;font-size:40px;font-weight:900">⏳ باس…</div>':D.run||D.pos>0?src(it[1]):'<div style="color:#2b1a14;font-size:30px;font-weight:900">جاهزين؟ 🔥</div>';$('ans').textContent=D.show?it[2]:'';$('bGo').textContent=D.run?'⏸️ وقّف':'▶️ ابدأ';pub()}
 function pub(){if(!S||!S.room||!S.D)return;const D=S.D;RT.pub('st',{n:D.n,t:D.t.map(x=>Math.max(0,Math.round(x))),turn:D.turn,run:D.run,ok:D.ok,cat:D.cat,cur:D.deck.slice(D.pos,D.pos+8).map(i=>MK[D.cat][i][2]),started:D.run||D.pos>0},true)}
 function pubIdle(){if(!S||!S.room)return;RT.pub('st',{n:['—','—'],t:[0,0],turn:-1,run:false,ok:[0,0],cat:'ما فيه مواجهة الحين',cur:[],started:false},true)}
 let pt=0;function loop(){const D=S.D,now=performance.now(),dt=(now-last)/1000;last=now;if(!D||!D.run)return;D.t[D.turn]-=dt;if(D.t[D.turn]<=0){D.t[D.turn]=0;D.run=false;clearInterval(tick);drawDuel();finish(1-D.turn);return}
   $('t'+(D.turn+1)).textContent=D.t[D.turn].toFixed(D.t[D.turn]<10?1:0);$('c'+(D.turn+1)).classList.toggle('low',D.t[D.turn]<10);if(now-pt>1000){pt=now;pub();save()}}
 function run(on){if(!S.D)return;S.D.run=on;clearInterval(tick);if(on){last=performance.now();tick=setInterval(loop,100)}save();drawDuel()}
 function nextItem(){const D=S.D;(used[D.cat]=used[D.cat]||[]).push(D.deck[D.pos]);D.pos++;if(D.pos>=D.deck.length)D.deck=D.deck.concat(deck(D.cat));D.show=false}
-function ok(){const D=S.D;if(!D||!D.run)return;D.ok[D.turn]++;nextItem();D.turn=1-D.turn;save();drawDuel()}
-function pass(){const D=S.D;if(!D||!D.run)return;nextItem();save();drawDuel()}
-function finish(w){const D=S.D,W=D.p[w],L=D.p[1-w];S.own=S.own.map(o=>o===L?W:o);S.last={w:W,l:L};S.D=null;S.phase='pick';S.cur=null;save();
-  const A=alive();$('wT').innerHTML=A.length===1?`👑 ${esc(S.P[W].n)} سيطر على الأرض كلها!`:`🏆 ${esc(S.P[W].n)} فاز وأخذ أرض ${esc(S.P[L].n)}`;
+function ok(){const D=S.D;if(!D||!D.run||D.lock>Date.now())return;D.ok[D.turn]++;nextItem();D.turn=1-D.turn;save();drawDuel()}
+function pass(){const D=S.D;if(!D||!D.run||D.lock>Date.now())return;nextItem();D.lock=Date.now()+3000;save();drawDuel();setTimeout(()=>{if(S.D===D){D.lock=0;drawDuel()}},3000)}
+function finish(w){const D=S.D,W=D.p[w],L=D.p[1-w];
+  if(D.fin){D.fin.w[w]++;if(D.fin.w[w]<2){const F=D.fin;F.r++;$('wT').innerHTML=`🏆 ${esc(S.P[W].n)} فاز بالجولة ${F.r-1}<div style="font-size:20px;margin-top:6px">النتيجة ${F.w[0]}-${F.w[1]} · الجولة الجاية في فئة ${esc(cname(F.cats[F.r-1]))}</div>`;$('wC').innerHTML=`<button class="bA" id="wN">▶️ الجولة ${F.r}</button>`;$('mw').classList.remove('hide');$('wN').onclick=()=>{$('mw').classList.add('hide');duel(D.p[0],D.p[1],F)};S.D=null;save();return}}
+  S.P[W].cat=D.ucat;S.own=S.own.map(o=>o===L?W:o);S.last={w:W,l:L};S.D=null;S.phase='pick';S.cur=null;save();
+  const A=alive();$('wT').innerHTML=A.length===1?`👑 ${esc(S.P[W].n)} سيطر على الأرض كلها!`:`🏆 ${esc(S.P[W].n)} فاز وأخذ أرض ${esc(S.P[L].n)}<div style="font-size:20px;margin-top:6px">فئته الحين: ${esc(cname(S.P[W].cat))}</div>`;
   $('wC').innerHTML=A.length===1?`<button class="bA" id="wB">شوف الأرض</button>`:`<button class="bY" id="wK">⚔️ ${esc(S.P[W].n)} يكمل ويتحدى</button><button class="bA" id="wR">🎲 قرعة جديدة</button>`;
   $('mw').classList.remove('hide');const close=()=>{$('mw').classList.add('hide');show()};
   if($('wB'))$('wB').onclick=close;if($('wK'))$('wK').onclick=()=>{S.cur=W;save();close()};if($('wR'))$('wR').onclick=()=>{close();rnd()}}
