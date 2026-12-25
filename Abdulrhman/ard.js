@@ -1,17 +1,17 @@
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COL=['#e8453c','#2f81f7','#2e9b4f','#f5a623','#a371f7','#14b8a6','#ec4899','#8b5a2b','#64748b','#84cc16'];
+const COL=['#e8453c','#2f81f7','#2e9b4f','#f5a623','#a371f7','#14b8a6','#ec4899','#8b5a2b','#64748b','#84cc16','#1e3a8a','#eab308','#7f1d1d','#06b6d4'];
 const CATS=Object.keys(MK);
 let S=JSON.parse((x=>/أكل ومشروبات|فواكه وخضار|⚽ رياضات/.test(x)?'null':x)(localStorage.getItem('ard_state')||'null')),tick=null,last=0;const used=JSON.parse(localStorage.getItem('mk_used')||'{}');
 const save=()=>{localStorage.setItem('ard_state',JSON.stringify(S));localStorage.setItem('mk_used',JSON.stringify(used))};
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const cname=k=>k.replace(/^[^\u0600-\u06FFA-Za-z0-9]+\s*/,'');
 /* ---------- setup ---------- */
-$('np').innerHTML=[3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===6?' selected':''}>${n} لاعبين</option>`).join('');
+$('np').innerHTML=[3,4,5,6,7,8,9,10,11,12,13,14].map(n=>`<option value="${n}"${n===6?' selected':''}>${n} لاعبين</option>`).join('');
 function drawSetup(){const n=+$('np').value,old=[...document.querySelectorAll('.prow')].map(r=>[r.querySelector('input').value,r.querySelector('select').value]);
   $('pl').innerHTML=Array.from({length:n},(_,i)=>`<div class="prow"><i style="background:${COL[i]}"></i><input placeholder="اسم اللاعب ${i+1}" maxlength="14" value="${esc((old[i]||[])[0]||'')}"><select><option value="">🎲 فئة عشوائية</option>${CATS.map(k=>`<option${(old[i]||[])[1]===k?' selected':''}>${esc(k)}</option>`).join('')}</select><span class="cq" role="button" tabindex="0" title="شرح الفئة">؟</span></div>`).join('')}
 $('np').onchange=drawSetup;drawSetup();
 /* ---------- board ---------- */
-function layout(n){const rows={3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4],9:[3,3,3],10:[5,5]}[n];const C=Math.max(...rows),R=rows.length,own=Array(R*C).fill(-1);let k=0;rows.forEach((w,r)=>{const off=Math.floor((C-w)/2);for(let c=0;c<w;c++)own[r*C+off+c]=k++});return {R,C,own}}
+function layout(n){const rows={3:[3],4:[2,2],5:[3,2],6:[3,3],7:[4,3],8:[4,4],9:[3,3,3],10:[5,5],11:[4,4,3],12:[4,4,4],13:[5,4,4],14:[5,5,4]}[n];const C=Math.max(...rows),R=rows.length,own=Array(R*C).fill(-1);let k=0;rows.forEach((w,r)=>{const off=Math.floor((C-w)/2);for(let c=0;c<w;c++)own[r*C+off+c]=k++});return {R,C,own}}
 function nbrs(p){const {R,C,own}=S;const set=new Set();own.forEach((o,k)=>{if(o!==p)return;const r=Math.floor(k/C),c=k%C;for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const rr=r+dr,cc=c+dc;if(rr<0||cc<0||rr>=R||cc>=C)continue;const q=own[rr*C+cc];if(q!==p&&q>=0)set.add(q)}});return [...set]}
 const alive=()=>S.P.map((p,i)=>i).filter(i=>S.own.includes(i));
 function drawBoard(){const {R,C,own}=S;$('bd').style.gridTemplateColumns=`repeat(${C},1fr)`;
