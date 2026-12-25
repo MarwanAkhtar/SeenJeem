@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer}.hide{display:none!important}
 <script src="mk-data.js"></script><script src="maps.js"></script><script src="mapsvg.js"></script><script src="qr.js"></script><script src="mqtt.min.js"></script><script src="rt.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let S=JSON.parse(localStorage.getItem('mk_state')||'null'),cat=Object.keys(MK)[0],tick=null,last=0;const used=JSON.parse(localStorage.getItem('mk_used')||'{}');
+let S=JSON.parse(localStorage.getItem('mk_state')||'null');if(S&&S.cat&&!MK[S.cat])S=null;S=S,cat=Object.keys(MK)[0],tick=null,last=0;const used=JSON.parse(localStorage.getItem('mk_used')||'{}');
 const save=()=>{localStorage.setItem('mk_state',JSON.stringify(S));localStorage.setItem('mk_used',JSON.stringify(used))};
 $('cg').innerHTML=Object.keys(MK).map((k,i)=>{const c=catCard(k,MK[k].length+' سؤال',i);return `<button type="button" class="ccard" style="${c.style}" data-k="${k}">${c.html}</button>`}).join('');
 function selCat(k){cat=k;$('cg').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.k===k))}selCat(cat);

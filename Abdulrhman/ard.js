@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL=['#e8453c','#2f81f7','#2e9b4f','#f5a623','#a371f7','#14b8a6','#ec4899','#8b5a2b','#64748b','#84cc16'];
 const CATS=Object.keys(MK);
-let S=JSON.parse(localStorage.getItem('ard_state')||'null'),tick=null,last=0;const used=JSON.parse(localStorage.getItem('mk_used')||'{}');
+let S=JSON.parse((x=>/أكل ومشروبات|فواكه وخضار|⚽ رياضات/.test(x)?'null':x)(localStorage.getItem('ard_state')||'null')),tick=null,last=0;const used=JSON.parse(localStorage.getItem('mk_used')||'{}');
 const save=()=>{localStorage.setItem('ard_state',JSON.stringify(S));localStorage.setItem('mk_used',JSON.stringify(used))};
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const cname=k=>k.replace(/^[^\u0600-\u06FFA-Za-z0-9]+\s*/,'');
