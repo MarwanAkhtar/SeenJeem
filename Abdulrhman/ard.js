@@ -35,15 +35,17 @@ function duel(a,b,F){const fin=F||(alive().length===2?{w:[0,0],r:1,cats:[S.P[b].
 function item(){return MK[S.D.cat][S.D.deck[S.D.pos]]}
 function drawDuel(){const D=S.D;$('vs').innerHTML=(D.fin?`🏆 النهائي · الجولة ${D.fin.r} من 3 (${D.fin.w[0]}-${D.fin.w[1]}) · `:'')+`⚔️ <span style="color:${COL[S.P[D.p[0]].c]}">${esc(D.n[0])}</span> ضد <span style="color:${COL[S.P[D.p[1]].c]}">${esc(D.n[1])}</span> · فئة ${esc(cname(D.cat))}`;
   $('k1').textContent=D.n[0];$('k2').textContent=D.n[1];[0,1].forEach(i=>{$('t'+(i+1)).textContent=Math.max(0,D.t[i]).toFixed(D.t[i]<10?1:0);$('s'+(i+1)).textContent='✅ '+D.ok[i];$('c'+(i+1)).classList.toggle('on',D.turn===i);$('c'+(i+1)).classList.toggle('low',D.t[i]<10);$('c'+(i+1)).style.borderColor=D.turn===i?COL[S.P[D.p[i]].c]:''});
-  const it=item();$('it').innerHTML=D.lock>Date.now()?'<div style="color:#2b1a14;font-size:40px;font-weight:900">⏳ باس…</div>':D.run||D.pos>0?src(it[1]):'<div style="color:#2b1a14;font-size:30px;font-weight:900">جاهزين؟ 🔥</div>';$('ans').textContent=D.show?it[2]:'';$('bGo').textContent=D.run?'⏸️ وقّف':'▶️ ابدأ';pub()}
+  const it=item();$('it').innerHTML=RV&&D.lock>Date.now()?src(RV.c)+rvHTML():D.run||D.pos>0?src(it[1]):'<div style="color:#2b1a14;font-size:30px;font-weight:900">جاهزين؟ 🔥</div>';$('ans').textContent=D.show?it[2]:'';$('bGo').textContent=D.run?'⏸️ وقّف':'▶️ ابدأ';pub()}
 function pub(){if(!S||!S.room||!S.D)return;const D=S.D;RT.pub('st',{n:D.n,t:D.t.map(x=>Math.max(0,Math.round(x))),turn:D.turn,run:D.run,ok:D.ok,cat:D.cat,cur:D.deck.slice(D.pos,D.pos+8).map(i=>MK[D.cat][i][2]),started:D.run||D.pos>0},true)}
 function pubIdle(){if(!S||!S.room)return;RT.pub('st',{n:['—','—'],t:[0,0],turn:-1,run:false,ok:[0,0],cat:'ما فيه مواجهة الحين',cur:[],started:false},true)}
 let pt=0;function loop(){const D=S.D,now=performance.now(),dt=(now-last)/1000;last=now;if(!D||!D.run)return;D.t[D.turn]-=dt;if(D.t[D.turn]<=0){D.t[D.turn]=0;D.run=false;clearInterval(tick);drawDuel();finish(1-D.turn);return}
   $('t'+(D.turn+1)).textContent=D.t[D.turn].toFixed(D.t[D.turn]<10?1:0);$('c'+(D.turn+1)).classList.toggle('low',D.t[D.turn]<10);if(now-pt>1000){pt=now;pub();save()}}
 function run(on){if(!S.D)return;S.D.run=on;clearInterval(tick);if(on){last=performance.now();tick=setInterval(loop,100)}save();drawDuel()}
 function nextItem(){const D=S.D;(used[D.cat]=used[D.cat]||[]).push(D.deck[D.pos]);D.pos++;if(D.pos>=D.deck.length)D.deck=D.deck.concat(deck(D.cat));D.show=false}
-function ok(){const D=S.D;if(!D||!D.run||D.lock>Date.now())return;D.ok[D.turn]++;nextItem();D.turn=1-D.turn;save();drawDuel()}
-function pass(){const D=S.D;if(!D||!D.run||D.lock>Date.now())return;nextItem();D.lock=Date.now()+3000;save();drawDuel();setTimeout(()=>{if(S.D===D){D.lock=0;drawDuel()}},3000)}
+let RV=null,lastCmd='';function rvHTML(){return `<div class="rvw"><div class="rva ${RV.ok?'g':'p'}">${RV.ok?'✅':'⏭️'} ${esc(RV.a)}</div></div>`}
+function reveal(okk,ms){const D=S.D;RV={a:item()[2],ok:okk,c:item()[1]};D.lock=Date.now()+ms;setTimeout(()=>{if(S.D===D){D.lock=0;RV=null;drawDuel()}},ms)}
+function ok(){const D=S.D;if(!D||!D.run||D.lock>Date.now())return;reveal(true,1200);D.ok[D.turn]++;nextItem();D.turn=1-D.turn;save();drawDuel()}
+function pass(){const D=S.D;if(!D||!D.run||D.lock>Date.now())return;reveal(false,3000);nextItem();save();drawDuel()}
 function finish(w){const D=S.D,W=D.p[w],L=D.p[1-w];
   if(D.fin){D.fin.w[w]++;if(D.fin.w[w]<2){const F=D.fin;F.r++;$('wT').innerHTML=`🏆 ${esc(S.P[W].n)} فاز بالجولة ${F.r-1}<div style="font-size:20px;margin-top:6px">النتيجة ${F.w[0]}-${F.w[1]} · الجولة الجاية في فئة ${esc(cname(F.cats[F.r-1]))}</div>`;$('wC').innerHTML=`<button class="bA" id="wN">▶️ الجولة ${F.r}</button>`;$('mw').classList.remove('hide');$('wN').onclick=()=>{$('mw').classList.add('hide');duel(D.p[0],D.p[1],F)};S.D=null;save();return}}
   S.P[W].cat=D.ucat;S.own=S.own.map(o=>o===L?W:o);S.last={w:W,l:L};S.D=null;S.phase='pick';S.cur=null;save();
@@ -56,7 +58,7 @@ $('bBack').onclick=()=>{if(!confirm('تلغي المواجهة وترجع للأ
 document.addEventListener('keydown',e=>{if(!S||!S.D||$('game').classList.contains('hide'))return;if(e.key==='Enter'||e.key==='ArrowUp')ok();else if(e.key===' '){e.preventDefault();pass()}});
 /* ---------- flow ---------- */
 function show(){$('setup').classList.add('hide');const d=S.phase==='duel'&&S.D;$('board').classList.toggle('hide',!!d);$('game').classList.toggle('hide',!d);if(d){S.D.run=false;drawDuel()}else drawBoard()}
-let rtOn=false;function rtStart(){if(rtOn)return;rtOn=true;RT.connect(S.room,s=>{$('rst').textContent=s==='on'?'🟢 متصل':'⏳ جاري الاتصال…';if(s==='on'){S.D?pub():pubIdle()}});RT.on('cmd',d=>{if(!S.D)return;if(d.k==='ok')ok();else if(d.k==='pass')pass();else if(d.k==='go')run(!S.D.run)})}
+let rtOn=false;function rtStart(){if(rtOn)return;rtOn=true;RT.connect(S.room,s=>{$('rst').textContent=s==='on'?'🟢 متصل':'⏳ جاري الاتصال…';if(s==='on'){S.D?pub():pubIdle()}});RT.on('cmd',d=>{if(d.id){if(d.id===lastCmd)return;lastCmd=d.id}if(!S.D)return;if(d.k==='ok')ok();else if(d.k==='pass')pass();else if(d.k==='go')run(!S.D.run)})}
 $('bqr').onclick=()=>{if(!S)return;$('qH').innerHTML=qrSVG(location.href.replace(/[^/]*$/,'').replace(/[?#].*$/,'')+'mkhost.html?r='+S.room,240);$('mqr').classList.remove('hide')};$('bQx').onclick=()=>$('mqr').classList.add('hide');
 $('start').onclick=()=>{const rows=[...document.querySelectorAll('.prow')];const P=[];const pool=shuf(CATS);let pi=0;const taken=new Set(rows.map(r=>r.querySelector('select').value).filter(Boolean));
   for(const [i,r] of rows.entries()){const n=r.querySelector('input').value.trim();if(!n){r.querySelector('input').focus();return}let c=r.querySelector('select').value;if(!c){while(taken.has(pool[pi%pool.length])&&pi<pool.length*2)pi++;c=pool[pi++%pool.length];taken.add(c)}P.push({n,cat:c,c:i})}

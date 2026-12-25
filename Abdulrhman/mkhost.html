@@ -13,5 +13,5 @@ const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>]/g,c=
 RT.connect(room,s=>{$('st').textContent=s==='on'?'🟢 متصل':'⏳ جاري الاتصال…'});
 RT.on('st',d=>{$('ck').innerHTML=d.n.map((n,i)=>`<div class="${d.turn===i?'on':''}">${esc(n)}<b>${d.t[i]}</b>✅ ${d.ok[i]}</div>`).join('');
   $('cur').innerHTML=`<small>الإجابة الحالية (${esc(d.cat)})</small>${esc(d.cur[0]||'—')}`;$('nx').innerHTML=d.cur.slice(1).map(a=>`<li>${esc(a)}</li>`).join('')});
-$('ok').onclick=()=>{RT.pub('cmd',{k:'ok'});navigator.vibrate&&navigator.vibrate(30)};$('ps').onclick=()=>RT.pub('cmd',{k:'pass'});$('go').onclick=()=>RT.pub('cmd',{k:'go'});
+$('ok').onclick=()=>{RT.pub('cmd',{k:'ok',id:Date.now()+''+Math.random()});navigator.vibrate&&navigator.vibrate(30)};$('ps').onclick=()=>RT.pub('cmd',{k:'pass',id:Date.now()+''+Math.random()});$('go').onclick=()=>RT.pub('cmd',{k:'go',id:Date.now()+''+Math.random()});
 </script></body></html>
