@@ -801,6 +801,20 @@ body.ingame .cn-deco{display:none}
 .estats div{display:flex;flex-direction:column;gap:2px;min-width:180px;background:rgba(251,240,214,.1);border-radius:16px;padding:10px 16px;box-shadow:inset 0 0 0 2px var(--dot)}
 .estats b{font-family:var(--disp);font-size:20px;color:var(--dot)}.estats span{font-size:15px;color:var(--cream)}
 .estats p{flex-basis:100%;text-align:center;margin:0;color:var(--cream);opacity:.7;font-size:14px}
+
+.stats{grid-column:1/-1;background:rgba(61,7,9,.55);border-radius:22px;padding:16px 18px 18px;box-shadow:inset 0 0 0 2px var(--cn-gold);margin-bottom:8px;width:100%;box-sizing:border-box}
+.stats h3{margin:0;text-align:center;font-family:var(--disp);color:var(--cn-gold);font-size:26px}
+.sts{text-align:center;margin:2px 0 12px;color:var(--cream);opacity:.7;font-size:14px}
+.stw{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.stw{grid-template-columns:1fr}}
+.stc{background:rgba(251,240,214,.08);border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 2px var(--c)}
+.stc h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--c);font-size:20px}
+.stc h4 .av{width:34px;height:34px;border-radius:50%;background-size:cover;display:inline-block;box-shadow:0 0 0 2px var(--c)}
+.stn{display:flex;gap:8px}.stn span{flex:1;text-align:center;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 4px;color:var(--cream);font-size:13px}
+.stn b{display:block;font-size:22px;color:#fff}
+.stl{margin:10px 0 4px;color:var(--cream);opacity:.8;font-size:14px}
+.stt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.stt li{display:flex;justify-content:space-between;gap:8px;background:rgba(0,0,0,.2);border-radius:10px;padding:5px 10px;color:#fff;font-size:15px}
+.stt em{font-style:normal;color:var(--cn-gold);font-size:13px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -921,7 +935,7 @@ body.ingame .cn-deco{display:none}
     </div>
   </div>
 </div>
-<script src="questions.js?v=91"></script>
+<script src="questions.js?v=92"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=31"></script>
 <script src="teams.js?v=5"></script>
@@ -1171,12 +1185,23 @@ $('start').onclick=()=>{mergeUsed();mergeSeen();
 };
 $('resume').onclick=$('resumeI').onclick;
 const save=()=>{store.set('sj2_game',S);saveHist()};
-function saveHist(){if(!S||!S.cats)return;if(!S.id)S.id=Date.now();let L=store.get('sj_hist',[]);const e={id:S.id,upd:Date.now(),S:JSON.parse(JSON.stringify(S))};const k=L.findIndex(x=>x.id===S.id);if(k>=0)L[k]=e;else L.unshift(e);L=L.slice(0,40);store.set('sj_hist',L)}
+function statRec(g){if(!g||!g.cats||!g.id)return;const T=store.get('sj_stats',{});const c={};let any=0;g.cats.forEach(k=>(k.cells||[]).forEach(x=>{if(x.w===0||x.w===1){any=1;const a=c[k.n]=c[k.n]||[[0,0],[0,0]];a[x.w][0]++;a[x.w][1]+=+x.v||0}}));if(!any&&!T[g.id])return;T[g.id]={d:!!g.done,w:g.done?g.winner:null,c};store.set('sj_stats',T)}
+(()=>{try{store.get('sj_hist',[]).forEach(e=>statRec(e.S))}catch(e){}})();
+function statHTML(){const T=store.get('sj_stats',{});const ids=Object.keys(T);if(!ids.length)return'';
+  const tm=[0,1].map(()=>({w:0,pts:0,n:0,c:{}}));let games=0,ties=0;
+  ids.forEach(id=>{const g=T[id];if(g.d){games++;if(g.w===0||g.w===1)tm[g.w].w++;else ties++}for(const k in g.c)[0,1].forEach(i=>{const a=g.c[k][i];tm[i].n+=a[0];tm[i].pts+=a[1];const o=tm[i].c[k]=tm[i].c[k]||[0,0];o[0]+=a[0];o[1]+=a[1]})});
+  const nm=(store.get('sj_names3',null)||DEF_NAMES);
+  const card=i=>{const t=tm[i];const top=Object.entries(t.c).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]).slice(0,3);
+    return `<div class="stc" style="--c:${TCOL[i]}"><h4><i class="av" style="background-image:url('${TEAM_IMG[i]}')"></i>${esc((nm&&nm[i])||DEF_NAMES[i])}</h4>
+    <div class="stn"><span><b>${t.w}</b>فوز</span><span><b>${t.n}</b>جواب صح</span><span><b>${t.pts}</b>نقطة</span></div>
+    ${top.length?`<p class="stl">أقوى فئات:</p><ol class="stt">${top.map(([k,v],j)=>`<li><span>${['🥇','🥈','🥉'][j]} ${esc(k)}</span><em>${v[0]} صح · ${v[1]}</em></li>`).join('')}</ol>`:'<p class="stl">ما جاوب ولا سؤال للحين</p>'}</div>`};
+  return `<section class="stats"><h3>📊 الإحصائيات</h3><p class="sts">من ${ids.length} قيمة${ties?` · ${ties} تعادل`:''}</p><div class="stw">${card(0)}${card(1)}</div></section>`}
+function saveHist(){if(!S||!S.cats)return;try{statRec(S)}catch(e){}if(!S.id)S.id=Date.now();let L=store.get('sj_hist',[]);const e={id:S.id,upd:Date.now(),S:JSON.parse(JSON.stringify(S))};const k=L.findIndex(x=>x.id===S.id);if(k>=0)L[k]=e;else L.unshift(e);L=L.slice(0,40);store.set('sj_hist',L)}
 const fmtD=t=>{try{return new Date(t).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(e){return new Date(t).toLocaleString()}};
 function renderHist(){
-  const L=store.get('sj_hist',[]);
-  if(!L.length){$('hlist').innerHTML='<p class="hempty">ما فيه قيمات محفوظة للحين. أول ما تلعبون تنحفظ هنا تلقائياً.</p>';return}
-  $('hlist').innerHTML=L.map((e,n)=>{const g=e.S,t=g.teams,done=g.done,wi=done?g.winner:-2;
+  const L=store.get('sj_hist',[]);const SH=statHTML();
+  if(!L.length){$('hlist').innerHTML=SH+'<p class="hempty">ما فيه قيمات محفوظة للحين. أول ما تلعبون تنحفظ هنا تلقائياً.</p>';return}
+  $('hlist').innerHTML=SH+L.map((e,n)=>{const g=e.S,t=g.teams,done=g.done,wi=done?g.winner:-2;
     const left=g.cats.reduce((a,c)=>a+c.cells.filter(x=>x.w===null).length,0);
     const row=i=>`<div class="hteam${wi===i?' win':''}" style="--c:${TCOL[i]}"><i class="av" style="background-image:url('${TEAM_IMG[i]}');background-position:${AV_POS[i]}"></i><span>${esc(t[i].n)}</span><b>${t[i].s}</b>${wi===i?'<em>👑</em>':''}</div>`;
     return `<article class="hcard" style="--i:${n}"><header><span>${esc(fmtD(e.id))}</span><span class="tag ${done?'d':'p'}">${done?(wi<0?'تعادل':'انتهت'):'ما خلصت · باقي '+left+' سؤال'}</span></header>
