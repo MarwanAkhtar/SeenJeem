@@ -3,21 +3,14 @@
 // ٢) يحط زر الرجوع لسين جيم في الصفحة الرئيسية للعبة.
 (()=>{
 const D=document,q=s=>D.querySelector(s);
-const AT=['safara','rakalat','tashkila'].find(g=>location.pathname.includes('/'+g+'/')),UI=AT!=='rakalat'; // اللعبتين اللي صفحتهم الرئيسية داخل #ui
+const AT=['safara'].find(g=>location.pathname.includes('/'+g+'/'));
 const G={
   safara:{menu:'refs',bar:'#bootbar',msg:'#bootmsg',
     btn:(k,v)=>({cat:`.home [data-cat="${v}"]`,m:`.home .fxc[data-i="${v}"]`,game:`.home [data-game="${v}"]`,quick:'.home [data-a="quick"]',start:'.home [data-a="start"]'})[k],
-    ready:()=>window.__ready, home:()=>!!q('#ui .home')},
-  rakalat:{menu:'pens',bar:'#lbar',msg:'#ltext',
-    btn:(k,v)=>k==='start'?`[data-start="${v}"]`:'',
-    ready:()=>!D.body.classList.contains('loading'), home:()=>!D.body.classList.contains('playing')},
-  tashkila:{menu:'team',bar:'#bootbar',msg:'#boot',
-    btn:(k,v)=>({mode:`.home [data-mode="${v}"]`,club:`.home [data-club="${v}"]`})[k],
-    press:(b,k,v)=>k==='club'?window.app.quick.open(v):b.click(), // النادي يفتح المباراة السريعة ضده على طول
-    ready:()=>D.body.classList.contains('ready'), home:()=>!!q('#ui .home')}}[AT];
+    ready:()=>window.__ready, home:()=>!!q('#ui .home')}}[AT];
 if(!G)return;
 const P=new URLSearchParams(location.hash.slice(1)),ok=v=>/^[\w-]*$/.test(v||'');
-const [kind,val]=(P.get('sj')||'').split(':'),club=P.get('club'),name=(P.get('n')||'').slice(0,40);
+const [kind,val]=(P.get('sj')||'').split(':'),name=(P.get('n')||'').slice(0,40);
 if(kind)history.replaceState(null,'',location.pathname+location.search); // عشان تحديث الصفحة ما يعيد التشغيل
 
 const css=D.createElement('style');
@@ -37,10 +30,10 @@ const back=D.createElement('a');back.id='sjBack';back.href='../#'+G.menu;
 back.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع لسين جيم';
 D.body.append(back);
 const sync=()=>back.classList.toggle('on',G.home()&&!q('#sjWait:not(.off)'));
-new MutationObserver(sync).observe(UI?q('#ui'):D.body,UI?{childList:true}:{attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(q('#ui'),{childList:true});
 addEventListener('pointerdown',()=>{try{window.__game&&window.__game.sound.start()}catch(e){}},{capture:true}); // صوت الجوال يحتاج لمسة
 
-if(kind&&ok(val)&&ok(club)&&G.btn(kind,val)){
+if(kind&&ok(val)&&G.btn(kind,val)){
   const w=D.createElement('div');w.id='sjWait';w.setAttribute('role','status');
   w.innerHTML='<b></b><i><u></u></i><p>نجهز الملعب</p>';w.querySelector('b').textContent=name||'ثواني ونبدأ';D.body.append(w);
   const u=w.querySelector('u'),t0=Date.now();let clicked=false;
@@ -51,10 +44,9 @@ if(kind&&ok(val)&&ok(club)&&G.btn(kind,val)){
     const s=(q(G.bar)||{style:{}}).style,p=parseFloat(s.width)||100*parseFloat((/scaleX\(([\d.]+)/.exec(s.transform)||[])[1])||0;u.style.width=Math.max(4,p)+'%';
     if(clicked)return G.home()?0:end();
     if(!G.ready())return;
-    if(club){const c=q(`.club[data-id="${club}"]`);if(c&&c.getAttribute('aria-checked')!=='true')c.click()}
     const b=q(G.btn(kind,val));
     if(!b||b.disabled)return end();
-    clicked=true;if(G.press)G.press(b,kind,val);else b.click();
+    clicked=true;b.click();
   },80);
 }
 sync();
