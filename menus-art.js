@@ -1,0 +1,46 @@
+// رسومات بطاقات قوائم الألعاب، بنفس أسلوب art.js (SVG مسطح بخطوط داكنة، 160×160، والمهم بين x=24 و136 وفوق y=112)
+(function(){
+const K='#1d2433',S=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const sky=(a,b)=>`<rect width="160" height="160" fill="${a}"/><circle cx="128" cy="138" r="60" fill="${b}"/><circle cx="22" cy="20" r="26" fill="#fff" opacity=".35"/>`;
+const grass=y=>`<path d="M0 ${y}h160v${160-y}H0z" fill="#5cb767"/><path d="M0 ${y}h160" stroke="${K}" stroke-width="3"/>`;
+const at=(x,y,s,g,r)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s})">${g}</g>`;
+const txt=(x,y,s,t,f='#fff',w=2.5)=>`<text x="${x}" y="${y}" font-family="Rubik,'Baloo Bhaijaan 2',sans-serif" font-weight="800" font-size="${s}" text-anchor="middle" fill="${f}" stroke="${K}" stroke-width="${w}" paint-order="stroke">${t}</text>`;
+// كورة نصف قطرها 20 ومركزها 0,0
+const BALL=`<g ${S}><circle r="20" fill="#fff"/><path d="M0-8l8 6-3 9h-10l-3-9z" fill="${K}"/><path d="M0-8v-11M8-2l11-4M5 7l7 10M-5 7l-7 10M-8-2l-11-4" fill="none"/></g>`;
+const ball=(x,y,r)=>at(x,y,r/20,BALL);
+const card=(x,y,c,r=0,s=1)=>at(x,y,s,`<rect x="-13" y="-19" width="26" height="38" rx="4" fill="${c}" ${S}/><path d="M-7-12h8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`,r);
+const bolt=(x,y,s=1)=>at(x,y,s,`<path d="M4-18l-14 20h9l-4 16 15-21H1z" fill="#ffd34d" ${S}/>`);
+// قميص عرضه 60، ومركزه 0,0
+const shirt=(x,y,c,ink,n,r=0,s=1)=>at(x,y,s,`<path d="M-11-27L-30-18l6 17 8-3v31h32V-4l8 3 6-17-19-9c-3 5-6 7-11 7s-8-2-11-7z" fill="${c}" ${S}/>${n?`<text y="15" font-family="Rubik,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="${ink}">${n}</text>`:''}`,r);
+const goal=(x,y,w,h)=>{let n='';for(let i=1;i<7;i++)n+=`M${x+w*i/7} ${y}v${h}`;for(let i=1;i<4;i++)n+=`M${x} ${y+h*i/4}h${w}`;return `<path d="M${x} ${y}h${w}v${h}H${x}z" fill="#fff" opacity=".35"/><path d="${n}" stroke="${K}" stroke-width="1.2" opacity=".45" fill="none"/><path d="M${x} ${y+h}V${y}h${w}v${h}" fill="none" stroke="${K}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M${x} ${y+h}V${y}h${w}v${h}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`};
+const glove=(x,y,s,c,r=0,fx=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s*fx} ${s})" ${S}><path d="M-14 22V2c-8-2-12-10-8-13 4-2 7 2 9 5l0-14c0-6 7-6 7 0v-5c0-6 8-6 8 0v5c0-6 7-6 7 0v6c0-5 7-5 7 0V6c0 8-3 10-4 16z" fill="${c}"/><path d="M-15 22h28v9h-28z" fill="#fff"/><path d="M-6-14V-2M2-16V-2M9-10v9" fill="none"/></g>`;
+const face=(x,y,s,o={})=>at(x,y,s,`<g ${S}><circle r="22" fill="${o.skin||'#f3c19a'}"/><path d="M-22-2c-2-18 10-24 22-24s24 6 22 24c-6-8-12-11-22-11s-16 3-22 11z" fill="${o.hair||'#3b2417'}"/><path d="${o.mad?'M-13-5l9 4M13-5l-9 4':'M-12-4h7M12-4h-7'}" fill="none"/><path d="${o.mouth||'M-6 12h12'}" fill="none"/></g><circle cx="-8" cy="3" r="2.8" fill="${K}"/><circle cx="8" cy="3" r="2.8" fill="${K}"/>`);
+const whistle=(x,y,s,r=0)=>at(x,y,s,`<g ${S}><path d="M-6-16h42v15H16A21 21 0 1 1-6-16z" fill="#ffd34d"/><circle cx="-5" cy="6" r="8" fill="${K}"/><path d="M12-16v-8h10v8" fill="#ef6f4b"/></g>`,r);
+const MOOD={day:['#cfeafc','#fff2b8'],dusk:['#ffd9b8','#ff9f7a'],night:['#1b2a55','#34508f']};
+const lamps=`<g fill="#fff8d6" stroke="${K}" stroke-width="2"><rect x="26" y="16" width="26" height="12" rx="3"/><rect x="108" y="16" width="26" height="12" rx="3"/></g><path d="M39 28l-20 70h40zM121 28l-20 70h40z" fill="#fff8d6" opacity=".16"/>`;
+
+const A={
+sj:sky('#fde8d0','#f9d2a8')+`<g ${S}><rect x="28" y="54" width="48" height="48" rx="12" fill="#ef6f4b" transform="rotate(-7 52 78)"/><rect x="84" y="54" width="48" height="48" rx="12" fill="#5aa9e6" transform="rotate(7 108 78)"/></g>${txt(53,88,34,'ج')}${txt(107,89,34,'س')}${txt(80,48,34,'؟','#ffd34d')}`,
+refs:sky('#e4f4d9','#bfe3ae')+`<path d="M38 160c0-32 18-46 42-46s42 14 42 46" fill="#ffd34d" ${S}/><path d="M68 116l12 14 12-14" fill="#1d2433"/>`+face(76,84,1.2,{mouth:'M-5 12h10'})+whistle(86,102,.5)+`<path d="M112 128V88" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M112 128V88" stroke="#ffd34d" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="84" r="8" fill="#f3c19a" ${S}/>`+card(117,60,'#e63946',10,1.05),
+pens:sky('#d8ecfa','#bcdcf4')+goal(28,40,104,56)+grass(98)+glove(66,62,.72,'#ff7a3d',-14)+ball(100,68,15)+`<path d="M62 112c6-14 16-26 26-34" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`,
+quick:sky('#fff2c9','#ffe08a')+whistle(72,82,1.35,-10)+`<g ${S} fill="none"><path d="M112 40l10-12M122 54l15-5M100 34l2-14"/></g>`,
+tackle:sky('#e4f4d9','#bfe3ae')+grass(104)+ball(40,88,16)+`<g ${S}><path d="M94 26h26l2 34H92z" fill="#fff"/><path d="M93 38h28" stroke="#ef4b4b" stroke-width="7"/><path d="M90 56h34c4 14 6 26 2 36H72c-12 0-16-12-6-16 12-4 20-10 24-20z" fill="#ef6f4b"/><path d="M80 78l8 7M88 71l8 7" stroke="#fff"/><path d="M74 92v8M90 92v8M106 92v8M120 92v8" stroke-width="5"/></g><path d="M58 70l-8-9M60 62l-3-11" ${S} fill="none"/>`,
+offside:sky('#d8ecfa','#bcdcf4')+grass(112)+`<path d="M112 112V36" stroke="${K}" stroke-width="3.5" stroke-dasharray="7 7"/><g ${S}><path d="M46 118V34" stroke-width="6"/><path d="M48 36h27v20H48z" fill="#ffd34d"/><path d="M75 36h27v20H75z" fill="#ef4b4b"/><path d="M48 56h27v20H48z" fill="#ef4b4b"/><path d="M75 56h27v20H75z" fill="#ffd34d"/></g><circle cx="46" cy="98" r="9" fill="#f3c19a" ${S}/>`+ball(126,98,11),
+hand:sky('#ffe1cf','#ffb38a')+ball(104,54,21)+`<g ${S}><path d="M40 118V74c0-5 8-5 8 0V52c0-6 9-6 9 0v-7c0-6 9-6 9 0v7c0-6 9-6 9 0v14c0-5 8-5 8 0v26l9-11c5-5 11 0 8 6l-18 31z" fill="#f3c19a"/><path d="M48 74v14M57 54v28M66 54v28M75 68v14" fill="none"/></g><path d="M118 88l8 8M126 84l10 2M112 94l2 11" ${S} fill="none"/>`,
+pen:sky('#dff3f1','#b9e4df')+goal(34,38,92,46)+grass(88)+`<ellipse cx="80" cy="116" rx="17" ry="4" fill="#fff" opacity=".85"/>`+ball(80,104,14)+`<path d="M90 90c8-12 16-22 24-30" fill="none" stroke="${K}" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M106 60l10-3-2 10" fill="none" ${S}/>`,
+line:`<rect width="160" height="160" fill="#6cc070"/><path d="M0 0h40v160H0zM80 0h40v160H80z" fill="#5cb767"/><path d="M82 0h16v160H82z" fill="#fff"/><path d="M82 0v160M98 0v160" stroke="${K}" stroke-width="2.5"/><path d="M98 0h62v160H98z" fill="#fff" opacity=".25"/><path d="M106 0v160M122 0v160M138 0v160M154 0v160M98 14h62M98 32h62M98 50h62M98 68h62M98 86h62M98 104h62" stroke="${K}" stroke-width="1.2" opacity=".4"/>`+ball(82,74,24)+txt(44,58,36,'؟','#ffd34d'),
+dogso:sky('#ffdcd6','#ffb3a7')+card(80,56,'#e63946',8,1.55)+`<g ${S}><path d="M62 128V98c-6-2-6-14 2-15h26c10 0 12 8 10 18-1 8-4 12-4 27z" fill="#f3c19a"/><path d="M64 83c-4 6 2 9 8 8h14M66 91c-3 6 2 9 7 8h11M68 99c-2 5 2 8 7 7h8" fill="none"/></g><g ${S} fill="none"><path d="M34 44l-9-5M32 60H21M126 44l9-5M128 60h11"/></g>`,
+air:sky('#d8ecfa','#bcdcf4')+ball(80,46,18)+`<path d="M80 72v8M66 68l-5 7M94 68l5 7" ${S} fill="none"/><path d="M22 140c0-20 12-28 28-28s26 8 26 28z" fill="#ef4b4b" ${S}/><path d="M84 140c0-20 12-28 28-28s26 8 26 28z" fill="#3a78e0" ${S}/>`+face(52,96,.85,{mad:1})+face(108,96,.85,{mad:1,skin:'#a86b43',hair:'#1b120d'}),
+gk:sky('#fff2c9','#ffe08a')+ball(80,56,17)+glove(52,82,1.12,'#3fae8c',14)+glove(108,82,1.12,'#3fae8c',-14,-1),
+brawl:sky('#efe2fb','#dcc6f4')+`<path d="M14 140c0-24 12-34 32-34s28 10 28 34z" fill="#ff7a3d" ${S}/><path d="M86 140c0-24 12-34 32-34s28 10 28 34z" fill="#2f9e7a" ${S}/>`+face(50,84,1.05,{mad:1,mouth:'M-6 13c3-4 9-4 12 0'})+face(110,84,1.05,{mad:1,skin:'#c98a5b',hair:'#1b120d',mouth:'M-6 13c3-4 9-4 12 0'})+bolt(80,48,1.15),
+solo:sky('#ffe1cf','#ffb38a')+goal(24,36,112,82)+`<path d="M44 160c0-30 14-44 36-44s36 14 36 44" fill="#ff7a3d" ${S}/>`+face(80,86,1.15,{mad:1,mouth:'M-6 11c4 3 8 3 12 0'})+glove(42,76,.85,'#ffd34d',-18)+glove(118,76,.85,'#ffd34d',18,-1),
+cup:sky('#fff2c9','#ffe08a')+`<g ${S}><path d="M50 34h60c0 30-6 50-30 52-24-2-30-22-30-52z" fill="#ffd34d"/><path d="M50 42H34c0 20 6 28 22 28M110 42h16c0 20-6 28-22 28" fill="none" stroke-width="5"/><path d="M74 86h12v14H74z" fill="#e2a64a"/><path d="M58 100h44v14H58z" fill="#b0713a"/></g>`+ball(80,56,14),
+lab:sky('#e1ecf5','#c9dbea')+`<g><path d="M30 40h34v29H30zM98 69h34v29H98z" fill="#ef4b4b" opacity=".35"/><path d="M98 40h34v29H98z" fill="#ef4b4b" opacity=".9"/><path d="M64 40h34v29H64zM30 69h34v29H30z" fill="#ef4b4b" opacity=".12"/><path d="M64 69h34v29H64z" fill="#ef4b4b" opacity=".2"/><path d="M30 69h102M64 40v58M98 40v58" stroke="${K}" stroke-width="1.5" stroke-dasharray="4 4"/></g><path d="M30 98V40h102v58" fill="none" stroke="${K}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 98V40h102v58" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${txt(115,61,17,'70%')}${txt(47,61,14,'15%')}`+ball(66,108,12),
+};
+window.SJ_MART={
+  get:k=>A[k]||A.quick,
+  // مباراة: قميصين بألوان الفريقين، والسما على حسب وقت المباراة
+  match:(m,H,B)=>{const[a,b]=MOOD[m.mood]||MOOD.day;return sky(a,b)+(m.mood==='night'?lamps:'')+grass(100)+shirt(106,72,B.c,B.ink,'',7)+shirt(54,72,H.c,H.ink,'',-7)+bolt(80,66,1.2)},
+  club:c=>sky('#fbf3e2','#f0dfbd')+shirt(80,76,c.c,c.ink,10,0,1.45),
+};
+})();
