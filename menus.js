@@ -65,7 +65,7 @@ async function team(){
   const{CLUBS,STYLES,MODES,crestURL}=await data('team'),sv=read('tashkila.v1',null),me=sv&&sv.v===1&&sv.club?sv:null,cup=(read('tashkila.draft',null)||{}).stage==='cup';let i=0;
   const B={career:me?'الموسم '+me.season:'ناديك',draft:cup?'كمّل الكأس':'كأس',quick:'مباراة'};
   $('tmM').innerHTML=MODES.map(m=>tile({n:m.n,go:'mode:'+m.k,cc:TC[m.k]||'#7a1418',art:ART.get('t_'+m.k),b:B[m.k],d:m.d},i++)).join('');
-  const row=(id,div)=>{$(id).innerHTML=CLUBS.filter(c=>c.div===div).map(c=>{const S=STYLES[c.style];return tile({n:c.n,go:'club:'+c.id,cc:tint(c),art:ART.crest(crestURL(c.crest,256),c.kit.p),b:S.n,d:`مباراة سريعة ضد ${c.n}. ${S.see}. ${S.hurt}`},i++)}).join('');cols(id,10)};
+  const row=(id,div)=>{$(id).innerHTML=CLUBS.filter(c=>c.div===div).map(c=>{const S=STYLES[c.style];return tile({n:c.n,go:'club:'+c.id,cc:tint(c),art:ART.crest(crestURL(c.crest,256),c.kit.p),b:S.n,d:`مباراة سريعة ضد ${c.n}. ${S.see}. ${S.hurt}`},i++)}).join('');cols(id,5)}; // خمسة في الصف عشان اسم الأسلوب ما يركب على علامة ؟
   row('tmA',1);row('tmB',2);
   $('tmNext').textContent=me?`${me.club.n}، ${me.div===1?'دوري الأضواء':'الدرجة الأولى'}، الموسم ${me.season}`:'أسس ناديك وابدأ من الدرجة الأولى';
   $('tmStart').textContent=me?'كمّل المسيرة':'ابدأ المسيرة';
