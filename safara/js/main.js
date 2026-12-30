@@ -94,7 +94,7 @@ const say=(who,t,s=4)=>{ if(!hud.ear)return; const d=el(`${IC.ear}<span><b>${who
 const fade=async on=>{ hud.fade?.classList.toggle('on',on); await wait(.3); };
 function pause(){ if(paused||!match)return; paused=true; snd.duck(.15); const d=add(`<div class="box" role="dialog" aria-modal="true"><h2>استراحة</h2><button class="btn gr" data-a="go">كمّل ${match.game?'اللعب':'المباراة'}</button><button class="btn" data-a="set">الإعدادات</button>${match.game?'':'<button class="btn" data-a="how">طريقة اللعب</button>'}<button class="btn" data-a="quit">انسحب وارجع للرئيسية</button></div>`,'dlg'); d.onclick=e=>{const a=e.target.closest('button')?.dataset.a; if(a==='go'){d.remove();paused=false;snd.duck(1)} if(a==='set')settings(true); if(a==='how')how(); if(a==='quit'){d.remove();paused=false;snd.duck(1);abort()}}; }
 class Quit extends Error{} let quitR=null; function abort(){ match.dead=true; quitR?.(new Quit()); }
-const guard=p=>Promise.race([p,new Promise((_,rej)=>{quitR=rej})]);
+const guard=p=>match?.dead?Promise.reject(new Quit()):Promise.race([p,new Promise((_,rej)=>{quitR=rej})]); // a quit pressed between two guarded waits takes effect at the next one
 act.key=(c,e)=>{ if(c==='Escape'||c==='KeyP')pause(); if(c==='KeyC'&&match&&!match.game){opt.fp=world.fp=!world.fp;saveOpt()} live.key?.(c,e); };
 // ------------------------------------------------------------------ live play: whistle, advantage or let it go
 const live={};
