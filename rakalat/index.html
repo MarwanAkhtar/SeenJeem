@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تحدي ركلات الجزاء</title>
+<meta name="description" content="سدد على حارس يتعلم طريقتك ويستخدمها ضدك، وادخل كأس الركلات. لعبة عربية ثلاثية الأبعاد تفتح من المتصفح.">
+<link rel="canonical" href="https://marwanakhtar.github.io/SeenJeem/rakalat/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar"><meta property="og:site_name" content="11 متر"><meta property="og:title" content="تحدي ركلات الجزاء"><meta property="og:description" content="سدد على حارس يتعلم طريقتك ويستخدمها ضدك، وادخل كأس الركلات. لعبة عربية ثلاثية الأبعاد تفتح من المتصفح."><meta property="og:url" content="https://marwanakhtar.github.io/SeenJeem/rakalat/"><meta property="og:image" content="https://marwanakhtar.github.io/SeenJeem/rakalat/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="manifest" href="app.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110c">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<!-- الموقع -->
+<div id="site">
+  <header class="top">
+    <a class="logo" href="#home" aria-label="11 متر"><b>11</b><i></i><span>متر</span></a>
+    <nav aria-label="أقسام الموقع"><a href="#modes">الأوضاع</a><a href="#how">طريقة اللعب</a><a href="#brain">عقل الحارس</a><a href="#me">أرقامك</a></nav>
+    <button class="btn small" data-start="solo">العب</button>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-in">
+        <h1>تحدي<br>ركلات الجزاء</h1>
+        <p>ساهر حارس ما ينسى. كل ركلة تسددها يكتبها عنده، ويستخدمها ضدك في اللي بعدها.</p>
+        <div class="cta"><button class="btn big" data-start="solo">ابدأ اللعب</button><button class="btn big ghost" data-start="cup">كأس الركلات</button></div>
+        <div class="pick"><h2 id="clubl">فريقك</h2><div id="clubs" role="radiogroup" aria-labelledby="clubl"></div></div>
+      </div>
+      <div class="ruler" aria-hidden="true"></div>
+    </section>
+
+    <section class="band" id="modes">
+      <h2>ثلاث طرق تلعب فيها</h2>
+      <div class="modes">
+        <article><img src="img/solo.webp" alt="لاعب يجري للكورة والحارس ينتظره" width="960" height="540" loading="lazy"><div><h3>تحدي ساهر</h3><p>معك ثلاث محاولات ضايعة وبس. كل أربع أهداف يصير ساهر أسرع، وكل ركلة يعرفك أكثر.</p><button class="btn" data-start="solo">تحدّاه</button></div></article>
+        <article><img src="img/cup.webp" alt="الحارس طاير على الكورة من ورا المرمى" width="960" height="540" loading="lazy"><div><h3>كأس الركلات</h3><p>ثمانية فرق وثلاث جولات للكأس. تسدد ركلة، وبعدها توقف حارس وتصد ركلتهم.</p><button class="btn" data-start="cup">ادخل الكأس</button></div></article>
+        <article><img src="img/lab.webp" alt="المرمى وعليه المناطق اللي يتوقعها الحارس" width="960" height="540" loading="lazy"><div><h3>المختبر</h3><p>تدريب مفتوح تشوف فيه وين يتوقعك الحارس قبل ما تسدد. جرّب تخدعه.</p><button class="btn" data-start="lab">ادخل المختبر</button></div></article>
+      </div>
+    </section>
+
+    <section class="band dark" id="how">
+      <h2>طريقة اللعب</h2>
+      <div class="how">
+        <div class="step"><svg viewBox="0 0 160 110" aria-hidden="true"><path class="g" d="M20 62V18h120v44"/><path class="t" d="M80 98C84 74 104 50 124 30"/><circle class="b" cx="80" cy="98" r="7"/><circle class="e" cx="124" cy="30" r="5"/></svg><h3>اسحب من الكورة</h3><p>المكان اللي توقف عنده إصبعك في المرمى هو المكان اللي تروح له الكورة.</p></div>
+        <div class="step"><svg viewBox="0 0 160 110" aria-hidden="true"><path class="g" d="M20 62V18h120v44"/><path class="t f" d="M80 98L52 40"/><path class="t" d="M96 90L112 58"/><circle class="b" cx="80" cy="98" r="7"/></svg><h3>السرعة هي القوة</h3><p>سحبة سريعة تطلع صاروخ بس دقتها أقل. سحبة هادية تطلع محطوطة وأدق.</p></div>
+        <div class="step"><svg viewBox="0 0 160 110" aria-hidden="true"><path class="g" d="M20 62V18h120v44"/><path class="t" d="M80 98C140 86 146 48 118 32"/><circle class="b" cx="80" cy="98" r="7"/><circle class="e" cx="118" cy="32" r="5"/></svg><h3>قوّس السحبة</h3><p>إذا رسمت قوس، الكورة تلف في الهوا بنفس القوس.</p></div>
+        <div class="step"><svg viewBox="0 0 160 110" aria-hidden="true"><path class="g" d="M20 62V18h120v44"/><circle class="r" cx="80" cy="76" r="22"/><circle class="r" cx="80" cy="76" r="13"/><circle class="b" cx="80" cy="76" r="6"/></svg><h3>اضغط وقت الجري</h3><p>لاعبك يتوقف لحظة ويموّه. الحارس ممكن يقفز بدري، بس لا تكثر منها لأنه يحفظها.</p></div>
+        <div class="step"><svg viewBox="0 0 160 110" aria-hidden="true"><path class="g" d="M20 62V18h120v44"/><path class="t" d="M80 98C80 20 80 10 80 40"/><circle class="b" cx="80" cy="98" r="7"/><circle class="e" cx="80" cy="42" r="5"/></svg><h3>بانينكا</h3><p>سحبة بطيئة للنص فوق، والكورة ترتفع وتنزل ورا الحارس. تهينه أو تهينك.</p></div>
+        <div class="step"><svg viewBox="0 0 160 110" aria-hidden="true"><path class="g" d="M20 82V18h120v64"/><path class="k" d="M60 74l34-24 22-6"/><circle class="k2" cx="55" cy="78" r="5"/><circle class="e" cx="122" cy="42" r="6"/></svg><h3>لما تكون حارس</h3><p>راقب عيون اللاعب، وأول ما يسدد اضغط على المكان اللي تبي تقفز له. لا تقفز بدري.</p></div>
+      </div>
+      <p class="keys">على الكمبيوتر: نفس السحب بالماوس. أو الأسهم للتوجيه، واضغط المسافة مطوّل للقوة، وحرف S للتمويه.</p>
+    </section>
+
+    <section class="band" id="brain">
+      <div class="file">
+        <div class="paper" id="fileCard"></div>
+        <div class="file-t"><h2>كيف يتعلم ساهر؟</h2>
+          <p>داخل عقله تسع طرق للتوقع. وحدة تعد زواياك المفضلة، ووحدة تشوف وش تسوي بعد ما تضيّع، ووحدة تحفظ ترتيبك، ووحدة تلاحظ وين تروح إذا كانت الركلة حاسمة. الطريقة اللي تصيب أكثر هي اللي يسمع لها.</p>
+          <p>ما يغش. ما يشوف سحبتك ولا يعرف وين صوّبت، يتوقع من ركلاتك القديمة وبس. عشان كذا اللي يغيّر عليه يسجل، واللي يكرر ينمسك.</p>
+          <p class="quiet">ذاكرته محفوظة على جهازك، وتكمل معك كل مرة تفتح اللعبة.</p>
+          <button class="btn ghost" id="wipe">امسح ذاكرته وابدأ من جديد</button></div>
+      </div>
+    </section>
+
+    <section class="band dark" id="me"><h2>أرقامك</h2><dl class="nums" id="nums"></dl></section>
+  </main>
+  <footer><a class="logo" href="#home"><b>11</b><i></i><span>متر</span></a><p>كل الفرق واللاعبين والرعاة من الخيال. أجسام اللاعبين من مكتبة Microsoft Rocketbox، وحركاتهم مسجلة من لاعبين حقيقيين في مختبر جامعة كارنيغي ميلون، والرسم بمكتبة three.js.</p></footer>
+</div>
+
+<!-- اللعب -->
+<div id="play" hidden>
+  <div id="pad" tabindex="0" role="application" aria-label="منطقة التسديد"></div>
+  <div class="bar"><button class="ic" id="back" aria-label="رجوع للرئيسية"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="board"></div><button class="ic" id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></div>
+  <div id="toast" role="status"></div>
+  <div id="result" aria-live="polite"></div>
+  <div id="who"></div>
+  <div id="hint"></div>
+  <div id="note" class="paper"></div>
+  <div id="scout" class="paper"></div>
+  <div id="rep"><b>إعادة</b><span>اضغط للتخطي</span></div>
+</div>
+<div id="sheet" hidden></div>
+<div id="load"><div class="logo"><b>11</b><i></i><span>متر</span></div><div class="lb"><i id="lbar"></i></div><p id="ltext">نجهز الملعب</p></div>
+<noscript>اللعبة تحتاج جافاسكربت.</noscript>
+<script type="module" src="js/main.js"></script>
+<script src="../sj-link.js"></script>
+</body>
+</html>
