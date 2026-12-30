@@ -92,3 +92,17 @@
 .lvs{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 14px}.lvs .lab{margin:0;color:inherit;opacity:.9;font-size:14px}.lvs .seg{gap:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);border-radius:4px;overflow:hidden}.lvs .seg button{background:transparent;color:#fff;box-shadow:none;border-radius:0;min-height:42px;min-width:74px;padding:0 14px;font-weight:700}.lvs .seg button+button{border-inline-start:1.5px solid rgba(255,255,255,.35)}.lvs .seg button.on{background:#fff;color:#14231a}.lvd{font-size:14px;opacity:.9;margin:0}
 @media(max-width:640px){.lvs{gap:8px}.lvs .lab{flex:1 1 100%}.lvs .seg{flex:1 1 100%}.lvs .seg button{min-width:0}}
 @media(max-height:480px) and (orientation:landscape){.lvs{margin:0 0 8px}.lvs .seg button{min-height:36px}.lvs .lvd{display:none}}
+
+/* fixtures in two seasons */
+.mt h3{margin-top:30px;font-size:22px}.mt h3+.fx{margin-top:12px}.fx.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* the other jobs */
+.gm{background:var(--sheet);padding:72px 0 76px}
+.gms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;margin-top:28px}
+.gc{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch;text-align:start;background:#fff;border-radius:4px;overflow:hidden;min-height:216px}
+.gc img{width:100%;height:100%;object-fit:cover;display:block;background:var(--sheet2)}
+.gt{display:flex;flex-direction:column;padding:18px 20px 16px;font-size:15.5px;line-height:1.75;font-weight:500}
+.gt>b{font-size:25px;font-weight:900;line-height:1.45}
+.gt .rt{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--pitch)}.gt .rt .num{font-size:27px;line-height:1}
+@media(hover:hover){.gc{transition:background .15s}.gc:hover{background:var(--yel)}.gc:hover .rt{color:var(--ink)}}
+@media(max-width:1000px){.gms{grid-template-columns:1fr;gap:14px}.fx.f4{grid-template-columns:repeat(2,minmax(0,1fr))}.fx.f4 .fxc:first-child{grid-column:auto;min-height:196px}}
+@media(max-width:640px),(orientation:portrait) and (max-width:820px){.gm{padding-block:52px}.gc{grid-template-columns:42% minmax(0,1fr);min-height:172px}.gt{padding:13px 14px 12px;font-size:14px;line-height:1.65}.gt>b{font-size:20px}}

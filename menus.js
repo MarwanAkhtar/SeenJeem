@@ -24,14 +24,14 @@ const cols=(id,max)=>{const g=$(id),n=g.children.length;for(const[v,m]of[['--nd'
 const MC=['#2e8b57','#c2571a','#1e3f8a','#b3121a','#6a2c91'],CC={tackle:'#2e7d32',offside:'#1f6fb2',hand:'#d9622b',pen:'#0f8a7e',line:'#3d8b40',dogso:'#c62828',air:'#2f5fb3',gk:'#c98a12',brawl:'#6a3fb0'},GC={flag:'#c98a12',var:'#1f6fb2',rush:'#c62828',pens:'#0f8a7e'};
 let nextM=null;
 async function refs(){
-  const{TEAMS,MATCHES,POOL,CATS,GAMES=[]}=await data('refs'),car=read('safra.career',{}),easy=read('safra.opt',{}).dif===1,won=m=>(car[m.id]||0)>=6;
+  const{TEAMS,MATCHES,POOL,CATS,GAMES=[]}=await data('refs'),car=read('safra.career',{}),easy=read('safra.opt',{}).dif===1,top=read('safra.best',{}),won=m=>(car[m.id]||0)>=6;
   const ni=MATCHES.findIndex(m=>!won(m));nextM=MATCHES[ni]||null;let i=0;
   $('rkM').innerHTML=MATCHES.map((m,k)=>{const open=!k||won(MATCHES[k-1]),H=TEAMS[m.home],A=TEAMS[m.away];
     return tile({n:m.league,go:open?'m:'+k:'',lock:!open,cls:(open?'':'lock')+(k===ni?'next':''),cc:MC[k%5],art:ART.match(m,H,A),b:car[m.id]?'تقييم '+car[m.id].toFixed(1):open?'جاهزة':'مقفلة',
       d:`${H.name} ضد ${A.name}: ${m.note}. ${m.n} مواقف${m.var?' مع الفار':''}.${open?'':' تفتح بتقييم 6 في المباراة اللي قبلها.'}`},i++)}).join('')
     +tile({n:'مباراة سريعة',go:'quick',cc:'#c98a12',art:ART.get('quick'),b:'عشوائي',d:'فريقين عشوائيين و6 مواقف متنوعة مع الفار، وما تأثر على مسيرتك.'},i++);
   $('rkGbox').classList.toggle('hide',!GAMES.length); // ألعاب التحكيم القصيرة، إذا اللعبة فيها GAMES
-  $('rkG').innerHTML=GAMES.map(g=>tile({n:g.n,go:'game:'+g.k,cc:GC[g.k]||'#6a2c91',art:ART.get('g_'+g.k),b:'لعبة',d:g.d},i++)).join('');
+  $('rkG').innerHTML=GAMES.map(g=>tile({n:g.n,go:'game:'+g.k,cc:GC[g.k]||'#6a2c91',art:ART.get('g_'+g.k),b:top[g.k]===undefined?'لعبة':g.k==='rush'?'أفضل '+top.rush:'تقييم '+(+top[g.k]).toFixed(1),d:g.d},i++)).join('');
   $('rkT').innerHTML=CATS.map(c=>tile({n:c.n,go:'cat:'+c.k,cc:CC[c.k]||'#7a1418',art:ART.get(c.k),b:cases(new Set(POOL.filter(p=>c.f.includes(p.f)&&(easy?!p.trap:!p.o?.wide)).map(p=>p.f+p.v+JSON.stringify(p.o||{}))).size),d:c.d+' خمسة مواقف ورا بعض، وبعد كل قرار الإعادة وشرح القانون.'},i++)).join('');
   cols('rkM',6);cols('rkG',6);cols('rkT',9);
   const n=MATCHES.filter(won).length;
@@ -94,8 +94,8 @@ addEventListener('sj:show',e=>{
   document.querySelectorAll('#mnav [data-menu]').forEach(b=>b.dataset.menu===(k==='setup'?'sj':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   setHash(RENDER[k]?k:'');if(RENDER[k])render(k);
 });
-const want=location.hash.slice(1);
-if(RENDER[want]){$('intro').classList.add('hide');SJ.doShow(PAGES[want])}
+const byHash=()=>{const h=location.hash.slice(1);if(RENDER[h]&&on!==PAGES[h]){$('intro').classList.add('hide');SJ.doShow(PAGES[h])}};
+byHash();addEventListener('hashchange',byHash);
 document.documentElement.classList.remove('skipIntro');
 (window.requestIdleCallback||setTimeout)(()=>{data('refs').catch(()=>{});data('pens').catch(()=>{})});
 })();

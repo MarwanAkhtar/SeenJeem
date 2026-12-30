@@ -1,5 +1,5 @@
 // The website around the game: hero, how to play, fixtures, training categories, questions and footer.
-import { TEAMS, MATCHES, POOL, LEVELS, level } from './data.js';
+import { TEAMS, MATCHES, GAMES, POOL, LEVELS, level } from './data.js';
 
 export const LINK='https://marwanakhtar.github.io/SeenJeem/safara/';
 export const CATS=[
@@ -7,10 +7,10 @@ export const CATS=[
   {k:'offside',f:['offside','screen','square'], n:'التسلل',       d:'الراية ارتفعت. توافق مساعدك؟'},
   {k:'hand',   f:['hand','handgoal'],      n:'لمسة اليد',         d:'ذراع أو كتف؟ وداخل المنطقة؟'},
   {k:'pen',    f:['pen'],                  n:'ركلات الجزاء',      d:'راقب قدم الحارس وارتداد الكرة'},
-  {k:'line',   f:['line','touch'],         n:'خط المرمى',         d:'عبرت كلها؟ وآخر لمسة لمين؟'},
+  {k:'line',   f:['line','touch','idgoal'], n:'خط المرمى',        d:'عبرت كلها؟ وآخر لمسة لمين؟'},
   {k:'dogso',  f:['dogso','gkone','adv'],  n:'الفرصة المحققة',    d:'إنذار، طرد، ولا تتيح الفرصة؟'},
-  {k:'air',    f:['air','corner'],         n:'الكرات العالية',    d:'كوع، دفعة، ومسك متبادل في الركنيات'},
-  {k:'gk',     f:['back','gk8'],           n:'الحارس',            d:'إرجاع الكرة وقاعدة الثمان ثواني'},
+  {k:'air',    f:['air','corner','high'],  n:'الكرات العالية',    d:'كوع، دفعة، ورجل مرفوعة عند الراس'},
+  {k:'gk',     f:['back','gk8','gkarea','gkblock'], n:'الحارس',    d:'مسكها برا منطقته؟ وأحد أعاقه؟'},
   {k:'brawl',  f:['brawl'],                n:'المشادات',          d:'نطحة، دفعة، أو تمثيل خلف الكرة'},
 ];
 // five incidents of one kind, never the same case twice in a row
@@ -33,6 +33,7 @@ const KEYS=[
   ['لف الكاميرا','اسحب بالماوس','اسحب على الشاشة'],
 ];
 const FAQ=[
+  ['وش أدوار التحكيم الثانية؟','في حكم الراية تركض على الخط وترفع الراية على التسلل. في غرفة الفار تراجع قرارات حكم ثاني وتصحح الغلط. في ركلات الترجيح تحسم كل ركلة. وفي تحدي السرعة تجاوب بثواني لين تغلط ثلاث مرات.'],
   ['وش الفرق بين المستويات؟','في السهل المخالفة واضحة. في الصعب الفروق بسيطة واللاعبين كلهم يعترضون بنفس الطريقة. في النخبة كل شي بالسنتي، والوقت أقصر، والمساعد يغلط أكثر.'],
   ['أحتاج أحمّل شي؟','لا. اللعبة تفتح من المتصفح على الكمبيوتر والجوال. أول مرة تاخذ وقت أطول شوي لين يجهز الملعب واللاعبين.'],
   ['متى أقدر أستخدم الفار؟','من دوري النخبة وفوق، وفي المباراة السريعة والتدريب. معك مراجعتين بطلبك، وغرفة الفار ممكن توقفك في هدف أو جزاء أو طرد. توصيتها ما تعني إن قرارك غلط، أحياناً الصح إنك تثبت عليه.'],
@@ -40,19 +41,20 @@ const FAQ=[
   ['تنحفظ نتايجي؟','نعم، على نفس الجهاز ونفس المتصفح.'],
   ['الصورة تتقطع عندي','افتح الإعدادات وخل جودة الصورة خفيفة. اللعبة أيضاً تخفف الدقة لوحدها إذا حست إن الجهاز تعبان.'],
 ];
+const LOCAL=5; // fixtures before the summit season
 const dot=c=>`<i style="background:${c}"></i>`;
 
 const lvl=dif=>`<div class="lvs"><span class="lab">صعوبة المواقف</span><div class="seg">${LEVELS.map(l=>`<button data-lv="${l.k}" class="${l.k===dif?'on':''}" aria-pressed="${l.k===dif}">${l.n}</button>`).join('')}</div><p class="lvd">${level(dif).d}</p></div>`;
-export function siteHTML({IC,career,sound,dif}){
+export function siteHTML({IC,career,sound,dif,best={}}){
   const next=MATCHES.findIndex(m=>!(career[m.id]>=6)), nm=MATCHES[next];
   const fixture=(m,i)=>{ const H=TEAMS[m.home],A=TEAMS[m.away],open=i===0||career[MATCHES[i-1].id]>=6,best=career[m.id];
     return `<button class="fxc${i===next?' next':''}" data-i="${i}" ${open?'':'disabled'}><span class="lg">${m.league}</span>
       <span class="vs"><span>${dot(H.c)}${H.name}</span><span>${dot(A.c)}${A.name}</span></span>
-      <span class="nt">${m.note}</span><span class="nt">${m.n} مواقف${m.var?' مع الفار':''}</span>
+      <span class="nt">${m.note}</span><span class="nt">${m.n} مواقف${m.var?' مع الفار':''}${m.so?' وركلات ترجيح':''}</span>
       <span class="rt">${best?`أفضل تقييم <b class="num">${best.toFixed(1)}</b>`:open?`${IC.whistle}ابدأ`:'يفتح بتقييم 6 في اللي قبلها'}</span></button>`; };
   return `
   <header class="nav"><button class="logo" data-go="top">صافرة</button>
-    <nav aria-label="أقسام الموقع"><button data-go="how">طريقة اللعب</button><button data-go="matches">المباريات</button><button data-go="train">التدريب</button><button data-go="faq">أسئلة</button></nav>
+    <nav aria-label="أقسام الموقع"><button data-go="how">طريقة اللعب</button><button data-go="matches">المباريات</button><button data-go="roles">أدوار ثانية</button><button data-go="train">التدريب</button><button data-go="faq">أسئلة</button></nav>
     <span class="tools"><button class="ib" data-a="snd" aria-label="الصوت">${sound?IC.snd:IC.mute}</button><button class="ib" data-a="set" aria-label="الإعدادات">${IC.gear}</button><button class="btn go sm" data-a="start">ابدأ</button></span></header>
 
   <section class="hero" id="top"><div>
@@ -66,9 +68,13 @@ export function siteHTML({IC,career,sound,dif}){
     <ol class="steps">${STEPS.map(([i,t,d])=>`<li><img src="assets/img/${i}.webp" width="960" height="600" loading="lazy" alt=""><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
     <table class="keys"><thead><tr><th>التحكم</th><th>كمبيوتر</th><th>جوال</th></tr></thead><tbody>${KEYS.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></section>
 
-  <section class="mt" id="matches"><div class="wrap"><h2>من دوري الحواري إلى نهائي الكأس</h2><p class="lead">خمس مباريات، وكل وحدة أصعب من اللي قبلها. جب تقييم 6 من 10 عشان تفتح الجاية.</p>
-    <div class="fx">${MATCHES.map(fixture).join('')}</div>
+  <section class="mt" id="matches"><div class="wrap"><h2>من دوري الحواري إلى النهائي القاري</h2><p class="lead">تسع مباريات، وكل وحدة أصعب من اللي قبلها. جب تقييم 6 من 10 عشان تفتح الجاية.</p>
+    <h3>الموسم المحلي</h3><div class="fx">${MATCHES.slice(0,LOCAL).map(fixture).join('')}</div>
+    <h3>بعد الكأس</h3><div class="fx f4">${MATCHES.slice(LOCAL).map((m,i)=>fixture(m,i+LOCAL)).join('')}</div>
     <div class="qk"><p><b>مباراة سريعة</b>فريقين عشوائيين و6 مواقف متنوعة، وما تأثر على مسيرتك.</p><button class="btn go" data-a="quick">العب الحين</button></div></div></section>
+
+  <section class="gm" id="roles"><div class="wrap"><h2>التحكيم مو صافرة وبس</h2><p class="lead">أربع ألعاب مستقلة، كلها مفتوحة من البداية وتمشي على نفس مستوى الصعوبة.</p>
+    <div class="gms">${GAMES.map(g=>`<button class="gc" data-game="${g.k}"><img src="${g.img}" width="960" height="600" loading="lazy" alt=""><span class="gt"><b>${g.n}</b><span>${g.d}</span><span class="rt">${best[g.k]!==undefined?`أفضل رقم <b class="num">${g.k==='rush'?best[g.k]:(+best[g.k]).toFixed(1)}</b>`:`${IC.play}العب`}</span></span></button>`).join('')}</div></div></section>
 
   <section class="tr" id="train"><div class="wrap"><h2>اختر نوع الموقف وتدرّب عليه</h2><p class="lead">خمسة مواقف ورا بعض من نفس النوع، وبعد كل قرار تشوف الإعادة وشرح القانون. في اللعبة ${CASES} حالة مختلفة.</p>
     <div class="cats">${CATS.map(c=>`<button class="cat" data-cat="${c.k}"><img src="assets/img/c-${c.k}.webp" width="960" height="600" loading="lazy" alt=""><span><b>${c.n}</b>${c.d}</span></button>`).join('')}</div></div></section>
