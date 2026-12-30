@@ -21,13 +21,13 @@ const tile=(o,i)=>{SJ.DESC[o.n]=o.d;return `<button class="pk${o.cls?' '+o.cls:'
 const MC=['#2e8b57','#c2571a','#1e3f8a','#b3121a','#6a2c91'],CC={tackle:'#2e7d32',offside:'#1f6fb2',hand:'#d9622b',pen:'#0f8a7e',line:'#3d8b40',dogso:'#c62828',air:'#2f5fb3',gk:'#c98a12',brawl:'#6a3fb0'};
 let nextM=null;
 async function refs(){
-  const{TEAMS,MATCHES,POOL,CATS}=await data('refs'),car=read('safra.career',{}),won=m=>(car[m.id]||0)>=6;
+  const{TEAMS,MATCHES,POOL,CATS}=await data('refs'),car=read('safra.career',{}),easy=read('safra.opt',{}).dif===1,won=m=>(car[m.id]||0)>=6;
   const ni=MATCHES.findIndex(m=>!won(m));nextM=MATCHES[ni]||null;let i=0;
   $('rkM').innerHTML=MATCHES.map((m,k)=>{const open=!k||won(MATCHES[k-1]),H=TEAMS[m.home],A=TEAMS[m.away];
     return tile({n:m.league,go:open?'m:'+k:'',lock:!open,cls:(open?'':'lock')+(k===ni?'next':''),cc:MC[k%5],art:ART.match(m,H,A),b:car[m.id]?'تقييم '+car[m.id].toFixed(1):open?'جاهزة':'مقفلة',
       d:`${H.name} ضد ${A.name}: ${m.note}. ${m.n} مواقف${m.var?' مع الفار':''}.${open?'':' تفتح بتقييم 6 في المباراة اللي قبلها.'}`},i++)}).join('')
     +tile({n:'مباراة سريعة',go:'quick',cc:'#c98a12',art:ART.get('quick'),b:'عشوائي',d:'فريقين عشوائيين و6 مواقف متنوعة مع الفار، وما تأثر على مسيرتك.'},i++);
-  $('rkT').innerHTML=CATS.map(c=>tile({n:c.n,go:'cat:'+c.k,cc:CC[c.k]||'#7a1418',art:ART.get(c.k),b:cases(new Set(POOL.filter(p=>c.f.includes(p.f)).map(p=>p.f+p.v+JSON.stringify(p.o||{}))).size),d:c.d+' خمسة مواقف ورا بعض، وبعد كل قرار الإعادة وشرح القانون.'},i++)).join('');
+  $('rkT').innerHTML=CATS.map(c=>tile({n:c.n,go:'cat:'+c.k,cc:CC[c.k]||'#7a1418',art:ART.get(c.k),b:cases(new Set(POOL.filter(p=>c.f.includes(p.f)&&(easy?!p.trap:!p.o?.wide)).map(p=>p.f+p.v+JSON.stringify(p.o||{}))).size),d:c.d+' خمسة مواقف ورا بعض، وبعد كل قرار الإعادة وشرح القانون.'},i++)).join('');
   const n=MATCHES.filter(won).length;
   $('rkDots').innerHTML=MATCHES.map((m,k)=>`<i class="${k<n?'on':''}"></i>`).join('');
   $('rkNext').textContent=nextM?`مباراتك الجاية: ${TEAMS[nextM.home].name} ضد ${TEAMS[nextM.away].name}`:'خلصت كل المباريات 🏆';
