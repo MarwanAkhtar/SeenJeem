@@ -8,7 +8,7 @@
 """
 import pathlib, shutil, sys
 
-GAMES = ['safara', 'rakalat', 'tashkila']
+GAMES = ['safara']
 OLD, NEW = 'https://marwanakhtar.github.io/games/', 'https://marwanakhtar.github.io/SeenJeem/'
 TEXT = {'.html', '.js', '.css', '.json', '.webmanifest', '.txt'}
 LINK = '<script src="../sj-link.js"></script>\n'

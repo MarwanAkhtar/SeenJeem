@@ -816,8 +816,8 @@ body.ingame .cn-deco{display:none}
 .stt li{display:flex;justify-content:space-between;gap:8px;background:rgba(0,0,0,.2);border-radius:10px;padding:5px 10px;color:#fff;font-size:15px}
 .stt em{font-style:normal;color:var(--cn-gold);font-size:13px;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="menus.css?v=4">
-<script>if(/^#(refs|pens|team)$/.test(location.hash))document.documentElement.classList.add('skipIntro')</script>
+<link rel="stylesheet" href="menus.css?v=5">
+<script>if(/^#refs$/.test(location.hash))document.documentElement.classList.add('skipIntro')</script>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="rays"></div><div class="floaties"><i>؟</i><i>✦</i><i>٦٠٠</i><i>ج</i><i>✦</i><i>؟</i><i>٢٠٠</i><i>س</i><i>✦</i><i>٤٠٠</i></div></div>
@@ -835,7 +835,7 @@ body.ingame .cn-deco{display:none}
       <div class="marquee" id="marquee"><h1 class="logo3d"><span>سين</span><span>جيم</span></h1></div>
       <button id="go" class="cta big">يلّا نلعب!</button>
       <button class="small hide" id="resumeI">كمّل اللعبة السابقة</button>
-      <nav class="imenus" aria-label="القوائم"><button data-menu="sj" style="--cc:#b3121a"><span>سين جيم</span></button><button data-menu="refs" style="--cc:#2e7d32"><span>الحكام</span></button><button data-menu="pens" style="--cc:#1f6fb2"><span>البلنتيات</span></button><button data-menu="team" style="--cc:#c2571a"><span>التشكيلة</span></button></nav>
+      <nav class="imenus" aria-label="القوائم"><button data-menu="sj" style="--cc:#b3121a"><span>سين جيم</span></button><button data-menu="refs" style="--cc:#2e7d32"><span>الحكام</span></button></nav>
       <button class="ghost histb" id="histI">📜 سجل القيمات</button>
       <button class="ghost histb" id="expI">📤 انسخ سجل الأسئلة اللي لعبناها</button>
     </div>
@@ -848,7 +848,7 @@ body.ingame .cn-deco{display:none}
   <span class="hbtns"><button id="fsB" class="ghost" aria-label="ملء الشاشة" title="ملء الشاشة (F)">⛶</button><button id="sndB" class="ghost" aria-label="الصوت">🔊</button><button id="histH" class="ghost">📜 السجل</button><button id="btnEnd" class="ghost hide">إنهاء اللعبة</button></span>
 </header>
 <main>
-<nav class="mnav hide" id="mnav" aria-label="القوائم"><button data-menu="sj">سين جيم</button><button data-menu="refs">الحكام</button><button data-menu="pens">البلنتيات</button><button data-menu="team">التشكيلة</button></nav>
+<nav class="mnav hide" id="mnav" aria-label="القوائم"><button data-menu="sj">سين جيم</button><button data-menu="refs">الحكام</button></nav>
 
 <section id="setup" class="screen hide">
   <div class="setupTop"><div class="marquee mini" id="marquee2"><h2 class="logo3d sm" id="setupH"><span>لعبة</span><span>جديدة</span></h2></div></div>
@@ -884,28 +884,6 @@ body.ingame .cn-deco{display:none}
   <div class="grp"><h3 class="stk">فئات التدريب</h3></div>
   <div class="picker" id="rkT"></div>
   <div class="bar"><div class="dots" id="rkDots" aria-hidden="true"></div><span class="nx" id="rkNext"></span><span class="sp"></span><button id="rkQuick" class="ghost">مباراة سريعة</button><button id="rkStart" class="cta">ابدأ المباراة</button></div>
-</section>
-
-<section id="mPens" class="screen hide">
-  <div class="setupTop"><div class="marquee mini mbulbs"><h2 class="logo3d sm"><span>قائمة</span><span>البلنتيات</span></h2></div>
-    <p class="mlead">اختر فريقك، وسدد على حارس يتعلم طريقتك.</p></div>
-  <div class="grp"><h3 class="stk">طرق اللعب ⚽</h3></div>
-  <div class="picker modes3" id="pnM"></div>
-  <div class="grp"><h3 class="stk alt">فريقك</h3></div>
-  <div class="picker" id="pnC"></div>
-  <div class="bar"><span class="nx" id="pnClub"></span><span class="sp"></span><button id="pnCup" class="ghost">كأس الركلات</button><button id="pnStart" class="cta">ابدأ اللعب</button></div>
-</section>
-
-<section id="mTeam" class="screen hide">
-  <div class="setupTop"><div class="marquee mini mbulbs"><h2 class="logo3d sm"><span>قائمة</span><span>التشكيلة</span></h2></div>
-    <p class="mlead">ابنِ فريقك، ارسم خطتك، والعب المباراة بنفسك أو درّب من الدكة.</p></div>
-  <div class="grp"><h3 class="stk">طرق اللعب ⚽</h3></div>
-  <div class="picker modes3" id="tmM"></div>
-  <div class="grp"><h3 class="stk alt">تحدَّ أندية الأضواء</h3></div>
-  <div class="picker" id="tmA"></div>
-  <div class="grp"><h3 class="stk">تحدَّ أندية الدرجة الأولى</h3></div>
-  <div class="picker" id="tmB"></div>
-  <div class="bar"><span class="nx" id="tmNext"></span><span class="sp"></span><button id="tmQuick" class="ghost">مباراة سريعة</button><button id="tmStart" class="cta">ابدأ المسيرة</button></div>
 </section>
 
 <section id="game" class="screen hide">
@@ -1258,7 +1236,7 @@ function show(id){
 }
 function doShow(id){
   if(id==='hist')renderHist();
-  for(const s of ['setup','game','end','hist','mRefs','mPens','mTeam']){const el=$(s);const on=s===id;el.classList.toggle('hide',!on);if(on){el.classList.remove('screen');void el.offsetWidth;el.classList.add('screen')}}
+  for(const s of ['setup','game','end','hist','mRefs']){const el=$(s);const on=s===id;el.classList.toggle('hide',!on);if(on){el.classList.remove('screen');void el.offsetWidth;el.classList.add('screen')}}
   $('btnEnd').classList.toggle('hide',id!=='game');$('sb').classList.toggle('hide',id!=='game');document.body.classList.toggle('ingame',id==='game');
   if(id==='setup'){firstPick=true;renderPick();const g=store.get('sj2_game',null);$('resume').classList.toggle('hide',!(g&&g.cats))}
   scrollTo(0,0);dispatchEvent(new CustomEvent('sj:show',{detail:id}));
@@ -1638,8 +1616,8 @@ toIntro();
 window.SJ={show,doShow,leaveIntro,burst,center,toastMsg,SFX,DESC}; // لقوائم الألعاب في menus.js
 }
 </script>
-<script src="menus-art.js?v=3"></script>
-<script src="menus.js?v=4"></script>
+<script src="menus-art.js?v=5"></script>
+<script src="menus.js?v=5"></script>
 <script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=7';document.head.append(m)},300))</script>
 
 <script>
