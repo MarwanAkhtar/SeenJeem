@@ -91,7 +91,7 @@ export class Ball{ // list of segments; each owns [t0,t1)
 }
 // ---- scenario container -------------------------------------------------------
 const F433=[[-46,0],[-30,-20],[-33,-7],[-33,7],[-30,20],[-17,0],[-10,-11],[-8,11],[8,-21],[12,0],[8,21]];
-export const CTX={drop:[0,0]}; // players already sent off, per simulated team
+export const CTX={drop:[0,0],h:0}; // players already sent off, per simulated team
 export class Sim{
   constructor(o){ Object.assign(this,{T:9,flipX:false,flipZ:false},o); this.rand=rng(this.seed||1); this.list=[]; this.byKey={}; this.ball=new Ball(this); this.events=[]; this.cache={t:-1}; }
   add(key,o){ const a=new Track(this,{key,...o}); this.list.push(a); this.byKey[key]=a; return a; }
@@ -102,7 +102,7 @@ export class Sim{
   bake(...keys){ for(const k of keys){const a=this.byKey[k]; a.build(this.T+4)} }
   finish(){ // everyone else keeps shape around the ball
     const T=this.T+4; for(const a of this.list)if(!a.X&&a.way.length)a.build(T); this.fill(T); for(const a of this.list)a.motion(a.n); this.ball.build(T); return this; }
-  fill(T){ const n=Math.ceil(T*HZ)+2, R=this.rand, hot=this.hot||[0,0], keep=this.keep??6; const used=[0,1].map(tm=>this.list.filter(a=>a.team===tm)); const extras=[];
+  fill(T){ const n=Math.ceil(T*HZ)+2, R=this.rand, hot=this.hot||[0,0], keep=(this.keep??6)*(1-.38*CTX.h); const used=[0,1].map(tm=>this.list.filter(a=>a.team===tm)); const extras=[];
     for(const tm of[0,1]){ const s=tm===0?1:-1; const free=[]; F433.forEach((p,i)=>free.push({i,x:p[0]*s,z:p[1]*(tm?-1:1)})); if(used[tm].some(a=>a.role==='gk'))free.shift(); else {const g=free.shift(); extras.push({tm,gk:true,...g})}
       const b0=this.ballAt(2.5); for(const a of used[tm]){ if(a.role==='gk')continue; const x=a.X?a.X[60]:hot[0],z=a.Z?a.Z[60]:hot[1]; let bi=0,bd=1e9; free.forEach((f,k)=>{const d=Math.hypot(f.x+b0[0]*.55-x,f.z-z);if(d<bd){bd=d;bi=k}}); free.splice(bi,1); } const max=Math.max(3,(this.fillN?.[tm]??free.length)-CTX.drop[tm]); free.slice(0,max).forEach(f=>extras.push({tm,...f})); }
     const offs=this.lineX; extras.forEach((e,k)=>{ const a=this.add('x'+e.tm+'_'+e.i,{team:e.tm,role:e.gk?'gk':'field',extra:true}); const s=e.tm===0?1:-1; const X=new Float32Array(n),Z=new Float32Array(n); let x,z,vx=0,vz=0; const j1=R.r(-3,3),j2=R.r(-4,4),w1=R.r(.3,.8),ph=R.r(0,6);
