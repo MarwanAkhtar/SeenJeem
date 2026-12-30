@@ -1,4 +1,4 @@
-// قوائم الألعاب داخل سين جيم: الحكام (safara/) والبلنتيات (rakalat/).
+// قوائم الألعاب داخل سين جيم: الحكام (safara/) والبلنتيات (rakalat/) والتشكيلة (tashkila/).
 // المباريات والفئات والفرق تنقرأ من ملفات اللعبة نفسها، فأي تحديث للعبة يبان هنا لوحده.
 // لإضافة لعبة جديدة: زر في #mnav و#imenus، قسم في index.html، ودالة رسم في RENDER.
 (()=>{
@@ -6,13 +6,16 @@ const SJ=window.SJ,ART=window.SJ_MART,$=id=>document.getElementById(id);if(!SJ||
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const PAGES={refs:'mRefs',pens:'mPens'},SCREEN={setup:'setup',mRefs:'refs',mPens:'pens'};
+const PAGES={refs:'mRefs',pens:'mPens',team:'mTeam'},SCREEN={setup:'setup',mRefs:'refs',mPens:'pens',mTeam:'team'};
+const DIR={refs:'safara/',pens:'rakalat/',team:'tashkila/'},FIRST={refs:'rkM',pens:'pnM',team:'tmM'}; // مجلد كل لعبة، وأول صف في قائمتها
 const svg=a=>`<svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a}</svg>`;
 const LOCK='<span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
 const cases=n=>n===1?'حالة وحدة':n===2?'حالتين':n<=10?n+' حالات':n+' حالة';
-const load={};const data=k=>load[k]??=(k==='refs'
-  ?Promise.all([import('./safara/js/data.js'),import('./safara/js/site.js')]).then(([d,s])=>({...d,CATS:s.CATS}))
-  :import('./rakalat/js/clubs.js')).catch(e=>{delete load[k];throw e});
+const FILES={
+  refs:()=>Promise.all([import('./safara/js/data.js'),import('./safara/js/site.js')]).then(([d,s])=>({...d,CATS:s.CATS})),
+  pens:()=>import('./rakalat/js/clubs.js'),
+  team:()=>Promise.all([import('./tashkila/js/club/data.js'),import('./tashkila/js/ui/site.js'),import('./tashkila/js/crest.js')]).then(([d,s,c])=>({CLUBS:d.CLUBS,STYLES:d.STYLES,MODES:s.MODES,crestURL:c.crestURL}))};
+const load={};const data=k=>load[k]??=FILES[k]().catch(e=>{delete load[k];throw e});
 
 // بطاقة بنفس شكل بطاقات الفئات
 const tile=(o,i)=>{SJ.DESC[o.n]=o.d;return `<button class="pk${o.cls?' '+o.cls:''}" style="--cc:${o.cc};--i:${i}" data-go="${esc(o.go||'')}" data-k="${esc(o.k||'')}" data-n="${esc(o.n)}"${o.on===undefined?'':` aria-pressed="${o.on}"`}><div class="art ill">${svg(o.art)}</div><div class="lbl">${esc(o.n)}</div>${o.lock?LOCK:''}${o.on?'<span class="badge">✓</span>':''}${o.b?`<small>${esc(o.b)}</small>`:''}<span class="info-i" role="button" tabindex="0" data-info="${esc(o.n)}" aria-label="وصف ${esc(o.n)}">؟</span></button>`};
@@ -53,16 +56,30 @@ async function pens(anim=true){
   if(!anim)document.querySelectorAll('#mPens .pk').forEach(b=>b.style.animation='none');
   $('pnClub').textContent='فريقك: '+CLUBS.find(c=>c.id===club).name;
 }
-const RENDER={refs,pens};
+/* ---- قائمة التشكيلة ---- */
+const TC={career:'#c98a12',draft:'#6a2c91',quick:'#2e7d32'};
+// لون البطاقة من ألوان النادي: أول لون مو أسود، ويتغمق شوي إذا فاتح عشان الاسم الأبيض يبان
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=h=>{const[r,g,b]=rgb(h).map(v=>(v/255)**2.2);return .21*r+.72*g+.07*b};
+const tint=c=>{const h=[c.crest.a,c.kit.p,c.crest.c,c.crest.b].find(h=>lum(h)>.03)||'#7a1418',k=Math.min(1,(.26/lum(h))**(1/2.2));return `rgb(${rgb(h).map(v=>Math.round(v*k)).join(' ')})`};
+async function team(){
+  const{CLUBS,STYLES,MODES,crestURL}=await data('team'),sv=read('tashkila.v1',null),me=sv&&sv.v===1&&sv.club?sv:null,cup=(read('tashkila.draft',null)||{}).stage==='cup';let i=0;
+  const B={career:me?'الموسم '+me.season:'ناديك',draft:cup?'كمّل الكأس':'كأس',quick:'مباراة'};
+  $('tmM').innerHTML=MODES.map(m=>tile({n:m.n,go:'mode:'+m.k,cc:TC[m.k]||'#7a1418',art:ART.get('t_'+m.k),b:B[m.k],d:m.d},i++)).join('');
+  const row=(id,div)=>{$(id).innerHTML=CLUBS.filter(c=>c.div===div).map(c=>{const S=STYLES[c.style];return tile({n:c.n,go:'club:'+c.id,cc:tint(c),art:ART.crest(crestURL(c.crest,256),c.kit.p),b:S.n,d:`مباراة سريعة ضد ${c.n}. ${S.see}. ${S.hurt}`},i++)}).join('');cols(id,10)};
+  row('tmA',1);row('tmB',2);
+  $('tmNext').textContent=me?`${me.club.n}، ${me.div===1?'دوري الأضواء':'الدرجة الأولى'}، الموسم ${me.season}`:'أسس ناديك وابدأ من الدرجة الأولى';
+  $('tmStart').textContent=me?'كمّل المسيرة':'ابدأ المسيرة';
+}
+const RENDER={refs,pens,team};
 async function render(k){
   try{await RENDER[k]()}
-  catch(e){console.warn(e);const g=$(k==='refs'?'rkM':'pnM');if(!g.children.length)g.innerHTML=`<p class="mempty">ما قدرت أجيب القائمة، تأكد من النت. <a href="${k==='refs'?'safara/':'rakalat/'}">افتح اللعبة نفسها</a></p>`}
+  catch(e){console.warn(e);const g=$(FIRST[k]);if(!g.children.length)g.innerHTML=`<p class="mempty">ما قدرت أجيب القائمة، تأكد من النت. <a href="${DIR[k]}">افتح اللعبة نفسها</a></p>`}
 }
 
 /* ---- تشغيل اللعبة ---- */
 function launch(k,go,name){
   const u=new URLSearchParams({sj:go,n:name});if(k==='pens'&&club)u.set('club',club);
-  const url=(k==='refs'?'safara/':'rakalat/')+'#'+u.toString().replace(/\+/g,'%20');
+  const url=DIR[k]+'#'+u.toString().replace(/\+/g,'%20');
   try{SJ.SFX.open()}catch(e){}
   if(RM){location.href=url;return}
   const c=$('curtain');c.classList.remove('go');c.classList.add('hold');setTimeout(()=>location.href=url,560);
@@ -79,6 +96,8 @@ $('rkStart').onclick=()=>launch('refs','start',nextM?nextM.league:'مباراة 
 $('rkQuick').onclick=()=>launch('refs','quick','مباراة سريعة');
 $('pnStart').onclick=()=>launch('pens','start:solo','تحدي ساهر');
 $('pnCup').onclick=()=>launch('pens','start:cup','كأس الركلات');
+$('tmStart').onclick=()=>launch('team','mode:career','المسيرة');
+$('tmQuick').onclick=()=>launch('team','mode:quick','مباراة سريعة');
 
 /* ---- التنقل بين القوائم ---- */
 let on='intro';
@@ -97,5 +116,5 @@ addEventListener('sj:show',e=>{
 const byHash=()=>{const h=location.hash.slice(1);if(RENDER[h]&&on!==PAGES[h]){$('intro').classList.add('hide');SJ.doShow(PAGES[h])}};
 byHash();addEventListener('hashchange',byHash);
 document.documentElement.classList.remove('skipIntro');
-(window.requestIdleCallback||setTimeout)(()=>{data('refs').catch(()=>{});data('pens').catch(()=>{})});
+(window.requestIdleCallback||setTimeout)(()=>{for(const k in FILES)data(k).catch(()=>{})});
 })();
