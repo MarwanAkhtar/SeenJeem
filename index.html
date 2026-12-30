@@ -816,7 +816,7 @@ body.ingame .cn-deco{display:none}
 .stt li{display:flex;justify-content:space-between;gap:8px;background:rgba(0,0,0,.2);border-radius:10px;padding:5px 10px;color:#fff;font-size:15px}
 .stt em{font-style:normal;color:var(--cn-gold);font-size:13px;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="menus.css?v=1">
+<link rel="stylesheet" href="menus.css?v=2">
 <script>if(/^#(refs|pens)$/.test(location.hash))document.documentElement.classList.add('skipIntro')</script>
 </head>
 <body>
@@ -876,10 +876,12 @@ body.ingame .cn-deco{display:none}
 
 <section id="mRefs" class="screen hide">
   <div class="setupTop"><div class="marquee mini mbulbs"><h2 class="logo3d sm"><span>قائمة</span><span>الحكام</span></h2></div>
-    <p class="mlead">أنت الحكم: مباراة كاملة، أو خمسة مواقف ورا بعض من نوع واحد تختاره.</p></div>
+    <p class="mlead">أنت الحكم: مباراة كاملة، لعبة تحكيم سريعة، أو خمسة مواقف ورا بعض من نوع واحد.</p></div>
   <div class="grp"><h3 class="stk">المباريات ⚽</h3></div>
   <div class="picker" id="rkM"></div>
-  <div class="grp"><h3 class="stk alt">فئات التدريب</h3></div>
+  <div class="hide" id="rkGbox"><div class="grp"><h3 class="stk alt">ألعاب التحكيم 🚩</h3></div>
+  <div class="picker" id="rkG"></div></div>
+  <div class="grp"><h3 class="stk">فئات التدريب</h3></div>
   <div class="picker" id="rkT"></div>
   <div class="bar"><div class="dots" id="rkDots" aria-hidden="true"></div><span class="nx" id="rkNext"></span><span class="sp"></span><button id="rkQuick" class="ghost">مباراة سريعة</button><button id="rkStart" class="cta">ابدأ المباراة</button></div>
 </section>
@@ -1624,8 +1626,8 @@ toIntro();
 window.SJ={show,doShow,leaveIntro,burst,center,toastMsg,SFX,DESC}; // لقوائم الألعاب في menus.js
 }
 </script>
-<script src="menus-art.js?v=1"></script>
-<script src="menus.js?v=1"></script>
+<script src="menus-art.js?v=2"></script>
+<script src="menus.js?v=2"></script>
 <script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=7';document.head.append(m)},300))</script>
 
 <script>

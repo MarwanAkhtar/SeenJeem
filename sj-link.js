@@ -5,7 +5,7 @@
 const D=document,q=s=>D.querySelector(s);
 const REF=location.pathname.includes('/safara/');
 const G=REF?{menu:'refs',bar:'#bootbar',msg:'#bootmsg',
-    btn:(k,v)=>({cat:`.home [data-cat="${v}"]`,m:`.home .fxc[data-i="${v}"]`,quick:'.home [data-a="quick"]',start:'.home [data-a="start"]'})[k],
+    btn:(k,v)=>({cat:`.home [data-cat="${v}"]`,m:`.home .fxc[data-i="${v}"]`,game:`.home [data-game="${v}"]`,quick:'.home [data-a="quick"]',start:'.home [data-a="start"]'})[k],
     ready:()=>window.__ready, home:()=>!!q('#ui .home')}
   :{menu:'pens',bar:'#lbar',msg:'#ltext',
     btn:(k,v)=>k==='start'?`[data-start="${v}"]`:'',
