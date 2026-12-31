@@ -1,8 +1,8 @@
 // Pitch, goals, stands, crowd, sky and lights. Everything is built in code; textures live in assets/.
 import * as THREE from 'three';
-import { texture, Human, fans, ANISO } from './people.js';
-import { clips } from './moves.js';
-import { POSE, sample, normalize } from './rig.js';
+import { texture, Human, fans, ANISO } from './people.js?v=6bc2fdec';
+import { clips } from './moves.js?v=6bc2fdec';
+import { POSE, sample, normalize } from './rig.js?v=6bc2fdec';
 
 export const FIELD={L:52.5,W:34}; const LW=.12;
 const G=(c)=>c.replace(/\s+/g,' ');
