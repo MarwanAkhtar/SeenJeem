@@ -18,6 +18,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 == Motion capture ==
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
+== Skies ==
+HDRI skies from Poly Haven (CC0): abandoned_tank_farm_02, winter_lake_01, the_sky_is_on_fire, moonless_golf.
+https://polyhaven.com
+
 == Whistle recording ==
 "Referee whistle blow, gymnasium" by SpliceSound, CC0, from Wikimedia Commons.
 

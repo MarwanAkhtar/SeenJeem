@@ -15,11 +15,11 @@ export const MATCHES=[
  {id:'m1',league:'دوري الحواري',home:'palms',away:'waves',mood:'day',ref:'refb',n:7,lv:1,time:22,var:0,note:'بداية هادية بدون فار'},
  {id:'m2',league:'دوري الدرجة الأولى',home:'knights',away:'castle',mood:'dusk',ref:'refy',n:8,lv:2,time:18,var:0,note:'لاعبين يحبون التمثيل'},
  {id:'m3',league:'دوري النخبة',home:'falcons',away:'storm',mood:'night',ref:'refy',n:8,lv:2,time:16,var:2,note:'أول مباراة لك مع الفار'},
- {id:'m4',league:'نصف نهائي الكأس',home:'lions',away:'knights',mood:'day',ref:'refc',n:9,lv:3,time:14,var:2,note:'التحامات قوية وأعصاب مشدودة'},
+ {id:'m4',league:'نصف نهائي الكأس',home:'lions',away:'knights',mood:'rain',ref:'refc',n:9,lv:3,time:14,var:2,note:'مطر غزير والتحامات قوية'},
  {id:'m5',league:'نهائي الكأس',home:'storm',away:'volcano',mood:'night',ref:'refy',n:10,lv:3,time:12,var:2,note:'كل قرار بشبر'},
- {id:'m6',league:'ديربي المدينة',home:'falcons',away:'lions',mood:'dusk',ref:'refy',n:9,lv:4,time:12,var:2,note:'التحامات ومشادات من أول دقيقة',bias:{tackle:1.8,brawl:2.4,air:1.6}},
- {id:'m7',league:'كأس السوبر',home:'castle',away:'storm',mood:'night',ref:'refy',n:9,lv:4,time:12,var:2,note:'أهداف على الحافة وتسلل بالسنتي',bias:{offside:2.2,line:2,hand:1.6}},
- {id:'m8',league:'نصف نهائي أبطال القارة',home:'palms',away:'volcano',mood:'day',ref:'refb',n:10,lv:4,time:11,var:2,note:'كل شي يصير داخل المنطقة',bias:{pen:2,gkone:2,dogso:1.8,corner:1.8,gk:1.6}},
+ {id:'m6',league:'ديربي المدينة',home:'falcons',away:'lions',mood:'eve',ref:'refy',n:9,lv:4,time:12,var:2,note:'التحامات ومشادات من أول دقيقة',bias:{tackle:1.8,brawl:2.4,air:1.6}},
+ {id:'m7',league:'كأس السوبر',home:'castle',away:'storm',mood:'dusk',ref:'refy',n:9,lv:4,time:12,var:2,note:'أهداف على الحافة وتسلل بالسنتي',bias:{offside:2.2,line:2,hand:1.6}},
+ {id:'m8',league:'نصف نهائي أبطال القارة',home:'palms',away:'volcano',mood:'cloud',ref:'refb',n:10,lv:4,time:11,var:2,note:'كل شي يصير داخل المنطقة',bias:{pen:2,gkone:2,dogso:1.8,corner:1.8,gk:1.6}},
  {id:'m9',league:'النهائي القاري',home:'knights',away:'falcons',mood:'night',ref:'refy',n:10,lv:4,time:11,var:2,so:1,note:'تعادل، وبعده ركلات الترجيح'},
 ];
 // other jobs in refereeing, each a short game of its own
