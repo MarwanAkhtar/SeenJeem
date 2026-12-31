@@ -1,6 +1,6 @@
 // Realistic humans (Microsoft Rocketbox, MIT) drawn as skinned meshes with a custom, cheap skeleton.
 import * as THREE from 'three';
-import { NB, PAR, OFF, REST, B, initRig, fingers } from './rig.js';
+import { NB, PAR, OFF, REST, B, initRig, fingers } from './rig.js?v=6bc2fdec';
 
 const pend=[]; export const texturesReady=()=>Promise.all(pend);
 export function preload(kits,hds){ kits.forEach(k=>texture(`kit_${k}.webp`)); texture('body_n.webp',false); texture('body2_n.webp',false); texture('grass.webp'); texture('grass_n.webp',false); texture('ball.webp'); texture('ball_n.webp',false); hds.forEach(k=>headMaterials(k)); return Promise.all([texturesReady(),fans.promise]); }

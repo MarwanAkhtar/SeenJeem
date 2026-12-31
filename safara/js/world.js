@@ -1,8 +1,8 @@
 // Everything that happens on the grass: live play, what people do after the whistle, camera work and replays.
 import * as THREE from 'three';
-import { Mover, toWorld, clamp, sm, angd, stride, locoPose } from './sim.js';
-import { POSE, B, blend, normalize, mirror } from './rig.js';
-import { clips } from './moves.js';
+import { Mover, toWorld, clamp, sm, angd, stride, locoPose } from './sim.js?v=6bc2fdec';
+import { POSE, B, blend, normalize, mirror } from './rig.js?v=6bc2fdec';
+import { clips } from './moves.js?v=6bc2fdec';
 const V3=THREE.Vector3, lerp=(a,b,k)=>a+(b-a)*k, dmp=(k,dt)=>1-Math.exp(-k*dt);
 const MJ=j=>j>=6&&j<=9?j+4:j>=10&&j<=13?j-4:j>=14&&j<=17?j+4:j>=18?j-4:j; // left/right swap for mirrored scenes
 const DOWN=/slide|trip|dive|fall|agony|spread|faceheld|slipdown|slip|jump|header|elbow|kick|pass|headbutt|shove|gkpick|gkcatch|gkpunt/;

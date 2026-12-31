@@ -1,9 +1,9 @@
 // The people on the pitch: binds simulated tracks to the realistic bodies, plus the officials, the ball and small props.
 import * as THREE from 'three';
-import { Human, nameAtlas, texture } from './people.js';
-import { POSE, B, sample, normalize } from './rig.js';
-import { clips } from './moves.js';
-import { BR } from './sim.js';
+import { Human, nameAtlas, texture } from './people.js?v=6bc2fdec';
+import { POSE, B, sample, normalize } from './rig.js?v=6bc2fdec';
+import { clips } from './moves.js?v=6bc2fdec';
+import { BR } from './sim.js?v=6bc2fdec';
 
 export const HEADS=[0,1,2,3,4,5,6,7,8,9,10,11,12];
 const GROUND=/slide|trip|dive|fall|agony|spread|getup|faceheld|slip/;

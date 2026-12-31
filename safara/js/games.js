@@ -1,8 +1,8 @@
 // The other jobs in refereeing, each one a short game of its own: the assistant's flag, the video room, a run of quick calls and a penalty shoot-out.
-import { make } from './scenarios.js';
-import { clamp } from './sim.js';
-import { truth, fact, grade, alts, brief, sameCall, NAMES } from './laws.js';
-import { POOL, SO } from './data.js';
+import { make } from './scenarios.js?v=6bc2fdec';
+import { clamp } from './sim.js?v=6bc2fdec';
+import { truth, fact, grade, alts, brief, sameCall, NAMES } from './laws.js?v=6bc2fdec';
+import { POOL, SO } from './data.js?v=6bc2fdec';
 
 const RND=a=>a[Math.floor(Math.random()*a.length)], SEED=()=>1+Math.floor(Math.random()*99999);
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
