@@ -935,9 +935,9 @@ body.ingame .cn-deco{display:none}
     </div>
   </div>
 </div>
-<script src="questions.js?v=95"></script>
+<script src="questions.js?v=96"></script>
 <script src="letters.js?v=5"></script>
-<script src="art.js?v=31"></script>
+<script src="art.js?v=32"></script>
 <script src="teams.js?v=5"></script>
 <script src="pics.js?v=1"></script>
 <script src="rebuspics.js?v=2"></script>
@@ -1111,6 +1111,7 @@ function mapSvg(id){const M=window.SJ_MAPS||{},BB=window.SJ_BB||{},R=window.SJ_R
 function fit(root){root.querySelectorAll('svg[data-fit]').forEach(s=>{try{const b=s.querySelector('path').getBBox(),p=Math.max(b.width,b.height)*.06;s.setAttribute('viewBox',`${b.x-p} ${b.y-p} ${b.width+2*p} ${b.height+2*p}`)}catch(e){}})}
 function art(c,i){
   const st=` style="--i:${i||0}"`;
+  const s0=(window.SJ_ART||{})[c.n];if(s0&&s0.startsWith('<image'))return `<div class="art ill"${st}><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s0}</svg></div>`;
   if(c.n==='أعلام')return `<div class="art"${st}><div class="fl">${['sa','jp','br','ca'].map(f=>`<img src="${flagSrc(f)}" alt="">`).join('')}</div></div>`;
   if(c.hex)return `<div class="art ill hexart"${st}><svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hexArt()}</svg></div>`;
   const s=(window.SJ_ART||{})[c.n];
