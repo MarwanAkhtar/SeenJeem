@@ -1,6 +1,6 @@
 // Motion library: captured human motion (CMU mocap + Rocketbox) plus hand-keyed football actions.
-import { NB, POSE, B, keyClip, mirrorClip, fk, STAND, V, sample, normalize } from './rig.js?v=d323dc2c';
-import { packed } from './people.js?v=d323dc2c';
+import { NB, POSE, B, keyClip, mirrorClip, fk, STAND, V, sample, normalize } from './rig.js';
+import { packed } from './people.js';
 export const clips = {}; let ready;
 export function loadMoves(){ return ready??=(async()=>{
   const [m,b]=await Promise.all([fetch('assets/moves.json').then(r=>r.json()),packed('assets/moves.data.json')]); const s=new Int16Array(b);
