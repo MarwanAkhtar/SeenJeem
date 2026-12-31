@@ -1,5 +1,5 @@
 // The website around the game: hero, how to play, fixtures, training categories, questions and footer.
-import { TEAMS, MATCHES, GAMES, POOL, LEVELS, level } from './data.js?v=d323dc2c';
+import { TEAMS, MATCHES, GAMES, POOL, LEVELS, level } from './data.js';
 
 export const LINK='https://marwanakhtar.github.io/SeenJeem/safara/';
 export const CATS=[

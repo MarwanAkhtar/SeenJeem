@@ -16,15 +16,8 @@ const goal=(x,y,w,h)=>{let n='';for(let i=1;i<7;i++)n+=`M${x+w*i/7} ${y}v${h}`;f
 const glove=(x,y,s,c,r=0,fx=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s*fx} ${s})" ${S}><path d="M-14 22V2c-8-2-12-10-8-13 4-2 7 2 9 5l0-14c0-6 7-6 7 0v-5c0-6 8-6 8 0v5c0-6 7-6 7 0v6c0-5 7-5 7 0V6c0 8-3 10-4 16z" fill="${c}"/><path d="M-15 22h28v9h-28z" fill="#fff"/><path d="M-6-14V-2M2-16V-2M9-10v9" fill="none"/></g>`;
 const face=(x,y,s,o={})=>at(x,y,s,`<g ${S}><circle r="22" fill="${o.skin||'#f3c19a'}"/><path d="M-22-2c-2-18 10-24 22-24s24 6 22 24c-6-8-12-11-22-11s-16 3-22 11z" fill="${o.hair||'#3b2417'}"/><path d="${o.mad?'M-13-5l9 4M13-5l-9 4':'M-12-4h7M12-4h-7'}" fill="none"/><path d="${o.mouth||'M-6 12h12'}" fill="none"/></g><circle cx="-8" cy="3" r="2.8" fill="${K}"/><circle cx="8" cy="3" r="2.8" fill="${K}"/>`);
 const whistle=(x,y,s,r=0)=>at(x,y,s,`<g ${S}><path d="M-6-16h42v15H16A21 21 0 1 1-6-16z" fill="#ffd34d"/><circle cx="-5" cy="6" r="8" fill="${K}"/><path d="M12-16v-8h10v8" fill="#ef6f4b"/></g>`,r);
-const MOOD={day:['#cfeafc','#fff2b8'],dusk:['#ffd9b8','#ff9f7a'],night:['#1b2a55','#34508f'],eve:['#f7b7c6','#b493d6'],rain:['#8ea2b8','#74889f'],cloud:['#d5dee6','#bcc8d3']};
+const MOOD={day:['#cfeafc','#fff2b8'],dusk:['#ffd9b8','#ff9f7a'],night:['#1b2a55','#34508f']};
 const lamps=`<g fill="#fff8d6" stroke="${K}" stroke-width="2"><rect x="26" y="16" width="26" height="12" rx="3"/><rect x="108" y="16" width="26" height="12" rx="3"/></g><path d="M39 28l-20 70h40zM121 28l-20 70h40z" fill="#fff8d6" opacity=".16"/>`;
-
-const cloud=(x,y,s,f)=>at(x,y,s,`<path d="M-24 12a11 11 0 0 1 2-22 15 15 0 0 1 28-5 12 12 0 0 1 17 12 8 8 0 0 1-1 15z" fill="${f}" ${S}/>`);
-// اللي ينرسم ورا القمصان على حسب الجو
-const WX={night:lamps,
- eve:`<circle cx="80" cy="46" r="22" fill="#ffd98a" ${S}/><path d="M22 34h30M106 26h34M30 46h16" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`,
- cloud:cloud(48,34,.95,'#fff')+cloud(114,28,.8,'#eef2f5'),
- rain:cloud(48,28,.95,'#c3cfdb')+cloud(114,24,.85,'#aebccb')+`<path d="M34 46l-4 12M56 46l-4 12M80 40l-4 12M104 42l-4 12M126 42l-4 12M24 70l-4 12M80 88l-3 9M140 66l-4 12M20 96l-3 9M144 92l-3 9" stroke="#e6f3ff" stroke-width="3.5" stroke-linecap="round"/>`};
 
 const A={
 sj:sky('#fde8d0','#f9d2a8')+`<g ${S}><rect x="28" y="54" width="48" height="48" rx="12" fill="#ef6f4b" transform="rotate(-7 52 78)"/><rect x="84" y="54" width="48" height="48" rx="12" fill="#5aa9e6" transform="rotate(7 108 78)"/></g>${txt(53,88,34,'ج')}${txt(107,89,34,'س')}${txt(80,48,34,'؟','#ffd34d')}`,
@@ -47,7 +40,7 @@ g_pens:sky('#dff3f1','#b9e4df')+`<g transform="translate(8 15) scale(.9)"><g ${S
 };
 window.SJ_MART={
   get:k=>A[k]||A.quick,has:k=>k in A,
-  // مباراة: قميصين بألوان الفريقين، والسما على حسب وقت المباراة والجو
-  match:(m,H,B)=>{const[a,b]=MOOD[m.mood]||MOOD.day;return sky(a,b)+(WX[m.mood]||'')+grass(100)+shirt(106,72,B.c,B.ink,'',7)+shirt(54,72,H.c,H.ink,'',-7)+bolt(80,66,1.2)},
+  // مباراة: قميصين بألوان الفريقين، والسما على حسب وقت المباراة
+  match:(m,H,B)=>{const[a,b]=MOOD[m.mood]||MOOD.day;return sky(a,b)+(m.mood==='night'?lamps:'')+grass(100)+shirt(106,72,B.c,B.ink,'',7)+shirt(54,72,H.c,H.ink,'',-7)+bolt(80,66,1.2)},
 };
 })();
