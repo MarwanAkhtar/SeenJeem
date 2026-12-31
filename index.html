@@ -816,8 +816,6 @@ body.ingame .cn-deco{display:none}
 .stt li{display:flex;justify-content:space-between;gap:8px;background:rgba(0,0,0,.2);border-radius:10px;padding:5px 10px;color:#fff;font-size:15px}
 .stt em{font-style:normal;color:var(--cn-gold);font-size:13px;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="menus.css?v=5">
-<script>if(/^#refs$/.test(location.hash))document.documentElement.classList.add('skipIntro')</script>
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><div class="rays"></div><div class="floaties"><i>؟</i><i>✦</i><i>٦٠٠</i><i>ج</i><i>✦</i><i>؟</i><i>٢٠٠</i><i>س</i><i>✦</i><i>٤٠٠</i></div></div>
@@ -835,7 +833,6 @@ body.ingame .cn-deco{display:none}
       <div class="marquee" id="marquee"><h1 class="logo3d"><span>سين</span><span>جيم</span></h1></div>
       <button id="go" class="cta big">يلّا نلعب!</button>
       <button class="small hide" id="resumeI">كمّل اللعبة السابقة</button>
-      <nav class="imenus" aria-label="القوائم"><button data-menu="sj" style="--cc:#b3121a"><span>سين جيم</span></button><button data-menu="refs" style="--cc:#2e7d32"><span>الحكام</span></button></nav>
       <button class="ghost histb" id="histI">📜 سجل القيمات</button>
       <button class="ghost histb" id="expI">📤 انسخ سجل الأسئلة اللي لعبناها</button>
     </div>
@@ -848,7 +845,6 @@ body.ingame .cn-deco{display:none}
   <span class="hbtns"><button id="fsB" class="ghost" aria-label="ملء الشاشة" title="ملء الشاشة (F)">⛶</button><button id="sndB" class="ghost" aria-label="الصوت">🔊</button><button id="histH" class="ghost">📜 السجل</button><button id="btnEnd" class="ghost hide">إنهاء اللعبة</button></span>
 </header>
 <main>
-<nav class="mnav hide" id="mnav" aria-label="القوائم"><button data-menu="sj">سين جيم</button><button data-menu="refs">الحكام</button></nav>
 
 <section id="setup" class="screen hide">
   <div class="setupTop"><div class="marquee mini" id="marquee2"><h2 class="logo3d sm" id="setupH"><span>لعبة</span><span>جديدة</span></h2></div></div>
@@ -872,18 +868,6 @@ body.ingame .cn-deco{display:none}
     <button id="rnd" class="ghost">عشوائي</button>
     <button id="start" class="cta">ابدأ اللعب</button>
   </div>
-</section>
-
-<section id="mRefs" class="screen hide">
-  <div class="setupTop"><div class="marquee mini mbulbs"><h2 class="logo3d sm"><span>قائمة</span><span>الحكام</span></h2></div>
-    <p class="mlead">أنت الحكم: مباراة كاملة، لعبة تحكيم سريعة، أو خمسة مواقف ورا بعض من نوع واحد.</p></div>
-  <div class="grp"><h3 class="stk">المباريات ⚽</h3></div>
-  <div class="picker" id="rkM"></div>
-  <div class="hide" id="rkGbox"><div class="grp"><h3 class="stk alt">ألعاب التحكيم 🚩</h3></div>
-  <div class="picker" id="rkG"></div></div>
-  <div class="grp"><h3 class="stk">فئات التدريب</h3></div>
-  <div class="picker" id="rkT"></div>
-  <div class="bar"><div class="dots" id="rkDots" aria-hidden="true"></div><span class="nx" id="rkNext"></span><span class="sp"></span><button id="rkQuick" class="ghost">مباراة سريعة</button><button id="rkStart" class="cta">ابدأ المباراة</button></div>
 </section>
 
 <section id="game" class="screen hide">
@@ -1141,7 +1125,7 @@ for(const id of ['n0','n1'])$(id).addEventListener('input',()=>{syncNames();stor
 $('secs').value=store.get('sj_secs',60);
 for(const [id,n] of [['marquee',34],['marquee2',26]]){const m=$(id);let h='';for(let k=0;k<n;k++){const t=k/n*4;let x,y;if(t<1){x=t;y=0}else if(t<2){x=1;y=t-1}else if(t<3){x=3-t;y=1}else{x=0;y=4-t}h+=`<b class="bulb" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;--k:${k}"></b>`}m.insertAdjacentHTML('beforeend',h)}
 function leaveIntro(){const it=$('intro');if(it.classList.contains('hide'))return;if(RM){it.classList.add('hide');return}it.classList.add('leave');setTimeout(()=>{it.classList.add('hide');it.classList.remove('leave')},800)}
-function toIntro(){closeQ();const it=$('intro');it.classList.remove('hide','leave');const g=store.get('sj2_game',null);$('resumeI').classList.toggle('hide',!(g&&g.cats));syncNames();scrollTo(0,0);dispatchEvent(new CustomEvent('sj:show',{detail:'intro'}))}
+function toIntro(){closeQ();const it=$('intro');it.classList.remove('hide','leave');const g=store.get('sj2_game',null);$('resumeI').classList.toggle('hide',!(g&&g.cats));syncNames();scrollTo(0,0)}
 $('go').onclick=()=>{doShow('setup');leaveIntro()};
 $('resumeI').onclick=()=>{S=store.get('sj2_game',null);if(S&&S.cats){boardIntro=true;doShow('game');renderGame();leaveIntro()}};
 $('home').onclick=toIntro;$('toIntro').onclick=toIntro;
@@ -1236,10 +1220,10 @@ function show(id){
 }
 function doShow(id){
   if(id==='hist')renderHist();
-  for(const s of ['setup','game','end','hist','mRefs']){const el=$(s);const on=s===id;el.classList.toggle('hide',!on);if(on){el.classList.remove('screen');void el.offsetWidth;el.classList.add('screen')}}
+  for(const s of ['setup','game','end','hist']){const el=$(s);const on=s===id;el.classList.toggle('hide',!on);if(on){el.classList.remove('screen');void el.offsetWidth;el.classList.add('screen')}}
   $('btnEnd').classList.toggle('hide',id!=='game');$('sb').classList.toggle('hide',id!=='game');document.body.classList.toggle('ingame',id==='game');
   if(id==='setup'){firstPick=true;renderPick();const g=store.get('sj2_game',null);$('resume').classList.toggle('hide',!(g&&g.cats))}
-  scrollTo(0,0);dispatchEvent(new CustomEvent('sj:show',{detail:id}));
+  scrollTo(0,0);
 }
 
 /* ---- اللوحة ---- */
@@ -1613,11 +1597,8 @@ function finish(){
 $('again').onclick=()=>{pick=[];show('setup')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeQ()});
 toIntro();
-window.SJ={show,doShow,leaveIntro,burst,center,toastMsg,SFX,DESC}; // لقوائم الألعاب في menus.js
 }
 </script>
-<script src="menus-art.js?v=5"></script>
-<script src="menus.js?v=5"></script>
 <script>addEventListener('load',()=>setTimeout(()=>{const m=document.createElement('script');m.src='maps.js?v=7';document.head.append(m)},300))</script>
 
 <script>
