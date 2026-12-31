@@ -1,6 +1,6 @@
 // Deterministic play engine: a scenario is a pure function of time, so the VAR room can scrub it freely.
-import { NB, POSE, B, V, Q, fk, sample, blend, blendUpper, normalize, reach, mirror, getQ } from './rig.js';
-import { clips } from './moves.js';
+import { NB, POSE, B, V, Q, fk, sample, blend, blendUpper, normalize, reach, mirror, getQ } from './rig.js?v=d323dc2c';
+import { clips } from './moves.js?v=d323dc2c';
 
 export const HZ=60; const TAU=Math.PI*2;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x, sm=x=>{x=clamp(x,0,1);return x*x*(3-2*x)}; export { clamp, sm };

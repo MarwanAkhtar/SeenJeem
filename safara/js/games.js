@@ -1,8 +1,8 @@
 // The other jobs in refereeing, each one a short game of its own: the assistant's flag, the video room, a run of quick calls and a penalty shoot-out.
-import { make } from './scenarios.js';
-import { clamp } from './sim.js';
-import { truth, fact, grade, alts, brief, sameCall, NAMES } from './laws.js';
-import { POOL, SO } from './data.js';
+import { make } from './scenarios.js?v=d323dc2c';
+import { clamp } from './sim.js?v=d323dc2c';
+import { truth, fact, grade, alts, brief, sameCall, NAMES } from './laws.js?v=d323dc2c';
+import { POOL, SO } from './data.js?v=d323dc2c';
 
 const RND=a=>a[Math.floor(Math.random()*a.length)], SEED=()=>1+Math.floor(Math.random()*99999);
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -25,7 +25,7 @@ export function games(K){
   const enter=sc=>{ const w=W(); w.load(sc); w.startReplay(); w.mark=false; w.sfx=true; };
   // the answer: a coloured strip with the ruling, over the frozen picture
   function reveal(ok,T,note,sub){ const d=add(`<div class="cl">${ok?IC.ok:IC.no}</div><div class="tx"><b>${T.title}</b><p>${note?`<em>${note}</em> `:''}${T.why}</p>${sub?`<small>${sub}</small>`:''}</div><button class="btn sm">التالي</button>`,'rv '+(ok?'ok':'bad')); snd.play(ok?'tick':'ooh',ok?.8:.3); return new Promise(r=>{ let over=false; const end=()=>{ if(over)return; over=true; d.remove(); live.key=null; act.tap=null; r(); }; d.querySelector('button').onclick=end; live.key=c=>{if(c==='Space'||c==='Enter')end()}; wait(ok?4.2:8).then(end); }); }
-  async function finish(m,{R,big,unit,title,line,rows}){ K.homeWorld(false); W().crowd=[.8,.7]; await fade(false); const best=store.get('best',{}),val=unit?big:R,old=best[m.game],rec=old===undefined||val>old; if(rec){best[m.game]=val;store.set('best',best)} snd.whistle('end'); snd.play(R>=6.5?'cheer':'boo',.6); const s=R>=9?3:R>=7.5?2:R>=6?1:0;
+  async function finish(m,{R,big,unit,title,line,rows}){ K.homeWorld(false); W().crowd=[.8,.7]; if(m.game==='pens')W().fx.party(1); await fade(false); const best=store.get('best',{}),val=unit?big:R,old=best[m.game],rec=old===undefined||val>old; if(rec){best[m.game]=val;store.set('best',best)} snd.whistle('end'); snd.play(R>=6.5?'cheer':'boo',.6); const s=R>=9?3:R>=7.5?2:R>=6?1:0;
     const x=add(`<div class="box rep"><div class="l"><p>${m.league}، المستوى ${m.L.n}</p><div class="num big">${unit?big:R.toFixed(1)}${unit?`<small>${unit}</small>`:''}</div>${unit?'':`<div class="stars">${[1,2,3].map(i=>IC.star.replace('<svg','<svg class="'+(s>=i?'on':'')+'"')).join('')}</div>`}<h2>${title}</h2><p>${line}</p><p>${rec?(old===undefined?'هذا أول رقم لك.':'رقم قياسي جديد لك.'):`أفضل رقم لك: <span class="num">${unit?old:(+old).toFixed(1)}</span>`}</p></div><div class="r">${rows.map((l,i)=>`<div class="rowd ${l.ok?'ok':'bad'}"><span class="num">${i+1}</span><span><b>${l.t}</b><small>${l.s}</small></span><span class="num">${l.p}</span></div>`).join('')}</div><div class="ac"><button class="btn gr" data-a="again">العب مرة ثانية</button><button class="btn" data-a="home">الرئيسية</button></div></div>`,'dlg'); const a=await guard(new Promise(r=>x.onclick=e=>{const b=e.target.closest('[data-a]');if(b)r(b.dataset.a)})); x.remove(); if(a==='again')K.again(m); }
   const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0, rate=p=>Math.round(clamp(1+p/100*9,1,10)*10)/10;
 

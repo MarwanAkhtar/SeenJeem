@@ -1,6 +1,6 @@
 // Match incidents. Canonical pitch: team 0 attacks towards +x, team 1 defends the goal at x=+52.5.
-import { Sim, toWorld, rng, clamp, BR, CTX } from './sim.js';
-import { clips, jointAt, B } from './moves.js';
+import { Sim, toWorld, rng, clamp, BR, CTX } from './sim.js?v=d323dc2c';
+import { clips, jointAt, B } from './moves.js?v=d323dc2c';
 // o.h (0..1) is how fine the margins are: 0 = easy to read, 1 = a matter of centimetres
 const mx=(o,a,b)=>a+(b-a)*(o.h||0), BOX=36; // outer edge of the penalty area line, which belongs to the area
 const TAU=Math.PI*2, rad=d=>d*Math.PI/180;

@@ -1,9 +1,10 @@
 // Realistic humans (Microsoft Rocketbox, MIT) drawn as skinned meshes with a custom, cheap skeleton.
 import * as THREE from 'three';
-import { NB, PAR, OFF, REST, B, initRig, fingers } from './rig.js';
+import { GU, hook } from './gfx.js?v=d323dc2c';
+import { NB, PAR, OFF, REST, B, initRig, fingers } from './rig.js?v=d323dc2c';
 
 const pend=[]; export const texturesReady=()=>Promise.all(pend);
-export function preload(kits,hds){ kits.forEach(k=>texture(`kit_${k}.webp`)); texture('body_n.webp',false); texture('body2_n.webp',false); texture('grass.webp'); texture('grass_n.webp',false); texture('ball.webp'); texture('ball_n.webp',false); hds.forEach(k=>headMaterials(k)); return Promise.all([texturesReady(),fans.promise]); }
+export function preload(kits,hds){ kits.forEach(k=>texture(`kit_${k}.webp`)); texture('body_n.webp',false); texture('body2_n.webp',false); texture('body_m.webp',false); texture('body2_m.webp',false); texture('grass.webp'); texture('grass_n.webp',false); texture('ball.webp'); texture('ball_n.webp',false); hds.forEach(k=>headMaterials(k)); return Promise.all([texturesReady(),fans.promise]); }
 export const fans={img:null}; fans.promise=new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{fans.img=i;r()};i.src='assets/fans.webp'});
 // binary data travels as base64 inside a json array
 export const packed=u=>fetch(u).then(r=>r.json()).then(([s])=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b.buffer});
@@ -37,6 +38,9 @@ function fingerPose(name){
 }
 class RigSkeleton extends THREE.Skeleton{
   constructor(){ const b=[]; for(let i=0;i<NB+30;i++)b.push(new THREE.Bone()); super(b,b.map(()=>new THREE.Matrix4())); this.dirty=true; }
+  // last frame's pose, so the camera knows how fast every limb moved
+  history(){ if(this.prevT)return this.prevT; const t=this.boneTexture; this.prev=new Float32Array(this.boneMatrices.length); this.prev.set(this.boneMatrices); this.prevT=new THREE.DataTexture(this.prev,t.image.width,t.image.height,THREE.RGBAFormat,THREE.FloatType); this.prevT.needsUpdate=true; return this.prevT; }
+  keep(){ if(!this.prevT)return; this.prev.set(this.boneMatrices); this.prevT.needsUpdate=true; }
   update(){ if(this.dirty&&this.boneTexture){this.boneTexture.needsUpdate=true;this.dirty=false} }
 }
 const wq=new Float32Array((NB+30)*4), wx=new Float32Array((NB+30)*3);
@@ -67,26 +71,42 @@ export function nameAtlas(list,color,edge){ // list: [{num,name}]
   const t=new THREE.CanvasTexture(c); t.flipY=false; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ANISO; return t;
 }
 const BLANK=(()=>{const d=new THREE.DataTexture(new Uint8Array([0,0,0,0]),1,1);d.needsUpdate=true;return d})();
+const WETSKIN='roughnessFactor=mix(roughnessFactor,roughnessFactor*.42,uWet*uRainK);diffuseColor.rgb*=mix(1.,mix(.62,.90,gSkin),uWet*uRainK);';
 function bodyMaterial(kit,layout,u){
-  const m=new THREE.MeshStandardMaterial({map:texture(`kit_${kit}.webp`),normalMap:texture(layout===2?'body2_n.webp':'body_n.webp',false),roughness:.78,metalness:0,side:THREE.DoubleSide}); m.shadowSide=THREE.FrontSide; m.normalScale.set(1.0,1.0);
-  m.onBeforeCompile=s=>{ Object.assign(s.uniforms,u);
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uSkin,uBoot;uniform sampler2D uNum;uniform float uCell;')
-     .replace('#include <map_fragment>',`vec4 sd=texture2D(map,vMapUv); float am=sd.a; float isSkin=smoothstep(.32,.4,am)*(1.-smoothstep(.62,.72,am)); float isBoot=1.-smoothstep(.22,.3,am);
+  const m=new THREE.MeshStandardMaterial({map:texture(`kit_${kit}.webp`),normalMap:texture(layout===2?'body2_n.webp':'body_n.webp',false),roughness:.78,metalness:0,side:THREE.DoubleSide}); m.shadowSide=THREE.FrontSide; m.normalScale.set(1.15,1.15); m.defines.SKINL=''; m.defines.GAO='';
+  const orm={value:texture(layout===2?'body2_m.webp':'body_m.webp',false)};
+  return hook(m,'body',s=>{ Object.assign(s.uniforms,u,{uOrm:orm,uRainK:GU.uRain});
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uSkin,uBoot;uniform sampler2D uNum,uOrm;uniform float uCell,uRainK;float isSkin=0.,isBoot=0.,kNear=0.;vec3 orm;')
+     .replace('#include <map_fragment>',`vec4 sd=texture2D(map,vMapUv); float am=sd.a; isSkin=smoothstep(.32,.4,am)*(1.-smoothstep(.62,.72,am)); isBoot=1.-smoothstep(.22,.3,am); orm=texture2D(uOrm,vMapUv).rgb;
       vec3 dc=sd.rgb*mix(vec3(1.),uSkin,isSkin)*mix(vec3(1.),uBoot,isBoot);
       if(uCell>=0.){ vec2 q=vec2((.62-vMapUv.x)/.24,(.425-vMapUv.y)/.24); vec2 cell=vec2(mod(uCell,4.),floor(uCell/4.));
         if(q.x>.01&&q.x<.99&&q.y>.01&&q.y<.99){ vec4 nc=texture2D(uNum,(cell+q)*.25); dc=mix(dc,nc.rgb,nc.a);} 
         vec2 r=vec2((vMapUv.x-.153)/.036,(vMapUv.y-.142)/.044); if(r.x>0.&&r.x<1.&&r.y>0.&&r.y<1.){ vec4 nc=texture2D(uNum,(cell+vec2(.12+r.x*.76,.29+r.y*.66))*.25); dc=mix(dc,nc.rgb,nc.a);} }
+      // knitted jersey: rows of tiny holes that fade out before they can shimmer
+      vec2 kn=vMapUv*vec2(300.,330.); float fw=max(fwidth(kn.x),fwidth(kn.y)); kNear=(1.-smoothstep(.16,.55,fw))*(1.-isSkin)*(1.-isBoot); kn.x+=.5*step(.5,fract(kn.y*.5)); vec2 kf=fract(kn)-.5; float hole=smoothstep(.36,.16,length(kf*vec2(1.,1.25)));
+      dc*=1.-hole*.34*kNear; dc*=.94+.12*texture2D(uDet,vMapUv*3.).b; if(isSkin>.5){dc*=.90+.20*texture2D(uDet,vMapUv*9.).b;dc=mix(vec3(dot(dc,vec3(.3,.6,.1))),dc,.86)*1.05;}
+      gSkin=isSkin; gThin=mix(orm.b*.30*(1.-isBoot),orm.b*.75,isSkin); gTr=mix(vec3(.75),vec3(1.,.26,.12),isSkin); gAO=mix(1.,orm.r,.92);
       diffuseColor.rgb*=dc;`)
-     .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(mix(roughness,.52,isSkin),.34,isBoot);'); };
-  m.customProgramCacheKey=()=>'body'; return m;
+     .replace('#include <roughnessmap_fragment>','float swt=texture2D(uDet,vMapUv*5.).b; float roughnessFactor=mix(mix(orm.g,mix(.60,.40,smoothstep(.35,.65,swt)),isSkin),.30+.25*swt,isBoot);'+WETSKIN)
+     .replace('#include <normal_fragment_maps>',`vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.; mapN.xy*=normalScale; mapN.xy+=kf*hole*1.5*kNear; mapN.xy+=(texture2D(uDet,vMapUv*22.).rg-.5)*mix(.10,.55,isSkin)*(1.-smoothstep(.0035,.016,fwidth(vMapUv.x)*4.)); normal=normalize(tbn*mapN);`)
+     .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+      { float fz=pow(1.-saturate(dot(normal,geometryViewDir)),3.); reflectedLight.indirectDiffuse+=(irradiance+iblIrradiance)*RECIPROCAL_PI*material.diffuseColor*fz*.55*(1.-isBoot)*(1.-isSkin); }`); });
 }
-// hair scatters light instead of mirroring it: anything as dark as hair loses its plastic shine
-const matte=(a,b)=>s=>{ s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',`float sk=smoothstep(${a.toFixed(3)},${b.toFixed(3)},dot(diffuseColor.rgb,vec3(.3,.59,.11))); float roughnessFactor=mix(.98,roughness,sk);`).replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.specularColor*=mix(.22,1.,sk); material.specularF90*=mix(.15,1.,sk);'); };
+// skin keeps its real highlights (forehead, nose, lips), eyes shine, hair scatters instead of mirroring
 const headMats={};
 function headMaterials(k){
-  if(headMats[k])return headMats[k]; const h=man.heads[k];
-  const a=new THREE.MeshStandardMaterial({map:texture(`h${k}.webp`),normalMap:texture(`h${k}_n.webp`,false),roughness:.56}); a.onBeforeCompile=matte(.013,.034); a.customProgramCacheKey=()=>'head'; const r=[a];
-  if(h.hair){const o=new THREE.MeshStandardMaterial({map:texture(`h${k}_o.webp`),roughness:.96,alphaTest:.38,side:THREE.DoubleSide});o.shadowSide=THREE.DoubleSide;o.onBeforeCompile=matte(9,10);o.customProgramCacheKey=()=>'hair';r.push(o)}
+  if(headMats[k])return headMats[k]; const h=man.heads[k], orm={value:texture(`h${k}_m.webp`,false)};
+  const a=new THREE.MeshStandardMaterial({map:texture(`h${k}.webp`),normalMap:texture(`h${k}_n.webp`,false),roughness:.56}); a.normalScale.set(1.1,1.1); a.defines.SKINL=''; a.defines.GAO='';
+  hook(a,'head',s=>{ Object.assign(s.uniforms,{uOrm:orm,uRainK:GU.uRain});
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uOrm;uniform float uRainK;vec3 orm;float sk=1.,eye=0.;')
+     .replace('#include <map_fragment>',`#include <map_fragment>
+      orm=texture2D(uOrm,vMapUv).rgb; eye=1.-smoothstep(.066,.074,length(vMapUv-vec2(.262,.932))); sk=max(smoothstep(.013,.034,dot(diffuseColor.rgb,vec3(.3,.59,.11))),eye); gSkin=sk*(1.-eye); gThin=orm.b*.85*sk*(1.-eye); gAO=orm.r; diffuseColor.rgb*=mix(1.,.93+.14*texture2D(uDet,vMapUv*7.).b,gSkin);`)
+     .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(.96,orm.g-.10*smoothstep(.42,.66,texture2D(uDet,vMapUv*6.).b)*gSkin,sk);`+WETSKIN)
+     .replace('#include <normal_fragment_maps>',`vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.; mapN.xy*=normalScale; mapN.xy+=(texture2D(uDet,vMapUv*8.).rg-.5)*.42*gSkin*(1.-smoothstep(.0015,.0075,fwidth(vMapUv.x)*3.)); normal=normalize(tbn*mapN);`)
+     .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.specularColor*=mix(.22,1.,sk); material.specularF90*=mix(.15,1.,sk);')
+     .replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.directSpecular=min(reflectedLight.directSpecular*mix(1.,.08,eye),vec3(.75)); reflectedLight.directDiffuse*=mix(1.,.72,eye);'); }); // a wet eye glints, it does not glow
+  const r=[a];
+  if(h.hair){const o=new THREE.MeshStandardMaterial({map:texture(`h${k}_o.webp`),roughness:.96,alphaTest:.38,side:THREE.DoubleSide});o.shadowSide=THREE.DoubleSide; o.defines.SKINL=''; hook(o,'hair',s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ngThin=.35;gTr=vec3(1.3,1.,.75);').replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.specularColor*=.22; material.specularF90*=.15;')}); r.push(o)}
   return headMats[k]=r;
 }
 const lum=c=>c[0]*.3+c[1]*.59+c[2]*.11;
@@ -104,5 +124,5 @@ export class Human{
   hand(l,r){ this.hl=fingerPose(l); this.hr=fingerPose(r); this.hn=[l,r]; }
   apply(pose){ writeBones(this.sk,pose,this.hl,this.hr,true); }
   joint(i,v){ const M=this.sk.boneMatrices,o=i*16,r=REST[i]; v.set(M[o]*r[0]+M[o+4]*r[1]+M[o+8]*r[2]+M[o+12],M[o+1]*r[0]+M[o+5]*r[1]+M[o+9]*r[2]+M[o+13],M[o+2]*r[0]+M[o+6]*r[1]+M[o+10]*r[2]+M[o+14]); return v.applyMatrix4(this.root.matrixWorld); }
-  dispose(){ this.sk.dispose(); this.bm.dispose(); }
+  dispose(){ this.sk.prevT?.dispose(); this.onDispose?.(); this.sk.dispose(); this.bm.dispose(); }
 }
