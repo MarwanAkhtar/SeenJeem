@@ -815,6 +815,16 @@ body.ingame .cn-deco{display:none}
 .stt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .stt li{display:flex;justify-content:space-between;gap:8px;background:rgba(0,0,0,.2);border-radius:10px;padding:5px 10px;color:#fff;font-size:15px}
 .stt em{font-style:normal;color:var(--cn-gold);font-size:13px;white-space:nowrap}
+
+/* ===== جوال: تخفيف الذاكرة (ما يأثر على اللابتوب) ===== */
+@media (hover:none) and (pointer:coarse){
+ .rays,.bgfx .rays{width:110vmax!important;height:110vmax!important;margin:-55vmax 0 0 -55vmax!important;animation:none!important}
+ body::before{animation:none!important;inset:0!important}
+ body::after{animation:none!important;mix-blend-mode:normal!important}
+ .screen,#setup,#game{animation:none!important}
+ .hit .shade,.endbg{animation:none!important;inset:0!important}
+ .endc li{backdrop-filter:none!important}
+}
 </style>
 </head>
 <body>
@@ -935,7 +945,7 @@ body.ingame .cn-deco{display:none}
     </div>
   </div>
 </div>
-<script src="questions.js?v=97"></script>
+<script src="questions.js?v=98"></script>
 <script src="letters.js?v=5"></script>
 <script src="art.js?v=32"></script>
 <script src="teams.js?v=5"></script>
